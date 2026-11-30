@@ -1,4 +1,5 @@
-// Correos con Resend (https://resend.com). Variables en Vercel:
+// Correos con Brevo (BREVO_API_KEY) o Resend (RESEND_API_KEY). Variables en Vercel:
+//   BREVO_API_KEY   -> clave de API de Brevo (tiene prioridad sobre Resend)
 //   RESEND_API_KEY  -> clave de API de Resend (si falta, no se envía nada y todo sigue funcionando)
 //   MAIL_FROM       -> remitente verificado, p. ej.  Bluzzo <pedidos@tudominio.com>
 //   MAIL_BCC        -> (opcional) tu correo, para recibir copia de cada confirmación
@@ -6,11 +7,20 @@ const cfg = require('../config.json');
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => 'S/ ' + (Number(n) % 1 ? Number(n).toFixed(2) : Number(n));
 
-exports.ok = () => !!(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
+// Proveedor: Brevo si existe BREVO_API_KEY (https://brevo.com); si no, Resend.
+const BREVO = () => !!process.env.BREVO_API_KEY;
+const remitente = () => { const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(process.env.MAIL_FROM || ''); return m ? { name: m[1].replace(/^"|"$/g, '') || 'Bluzzo', email: m[2] } : { name: 'Bluzzo', email: (process.env.MAIL_FROM || '').trim() }; };
+const brevoSend = (o) => fetch('https://api.brevo.com/v3/smtp/email', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', accept: 'application/json', 'api-key': process.env.BREVO_API_KEY },
+  body: JSON.stringify({ sender: remitente(), to: [{ email: o.to }], bcc: o.bcc ? [{ email: o.bcc }] : undefined, subject: o.subject, htmlContent: o.html, headers: o.headers })
+});
+exports.ok = () => !!((process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) && process.env.MAIL_FROM);
 
 exports.send = async ({ to, subject, html, bcc }) => {
   if (!exports.ok() || !to) return false;
   try {
+    if (BREVO()) { const r = await brevoSend({ to, bcc, subject, html }); return r.ok; }
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.RESEND_API_KEY },
@@ -76,6 +86,7 @@ exports.lote = async (items) => {
   for (let i = 0; i < items.length; i += 100) {
     const parte = items.slice(i, i + 100);
     try {
+      if (BREVO()) { for (const x of parte) { const r = await brevoSend({ to: x.to, subject: x.subject, html: x.html, headers: { 'List-Unsubscribe': '<' + exports.bajaUrl(x.to) + '>' } }); if (r.ok) ok++; else mal++; } continue; }
       const r = await fetch('https://api.resend.com/emails/batch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.RESEND_API_KEY }, body: JSON.stringify(parte.map((x) => ({ from: process.env.MAIL_FROM, to: [x.to], subject: x.subject, html: x.html, headers: { 'List-Unsubscribe': '<' + exports.bajaUrl(x.to) + '>' } }))) });
       if (r.ok) ok += parte.length; else mal += parte.length;
     } catch (e) { mal += parte.length; }
