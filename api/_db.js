@@ -57,7 +57,7 @@ exports.guardarDrop = async (o) => {
   _d = null;
 };
 // Packs: cada 5 = precioPack5 (si existe), luego cada 2 = precioPar, el suelto = precio
-exports.subtotalD = (d, qty) => { let r = qty, t = 0; if (d.precioPack5 > 0) { t += Math.floor(r / 5) * d.precioPack5; r %= 5; } return t + Math.floor(r / 2) * d.precioPar + (r % 2) * d.precio; };
+exports.subtotalD = (d, qty) => qty * d.precio; // precio único por unidad, sin packs
 
 // Supabase Storage (bucket público "comunidad")
 exports.subirObjeto = async (bucket, ruta, buf, tipo) => {

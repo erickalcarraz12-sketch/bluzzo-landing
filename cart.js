@@ -9,7 +9,7 @@
   function save(){try{localStorage.setItem(KEY,JSON.stringify({qty:qty,zona:zona}))}catch(e){}}
   function money(n){return 'S/ '+(n%1?n.toFixed(2):n)}
   var picker=1;
-  function sub(q){var t=0,p5=CFG.precioPack5||0;if(p5>0){t+=Math.floor(q/5)*p5;q%=5}return t+Math.floor(q/2)*(CFG.precioPar||CFG.precio*2)+(q%2)*CFG.precio}
+  function sub(q){return q*CFG.precio}
   function ahorro(q){return CFG.precio*q-sub(q)}
   function fillStatic(){
     $$('[data-price]').forEach(function(e){e.textContent=money(CFG.precio)});

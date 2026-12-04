@@ -215,3 +215,5 @@ body.inner main{background:transparent}
 .inner .disp{font-family:Figtree,sans-serif;text-transform:none;letter-spacing:-.02em}
 .inner h2.disp,.inner legend.disp{font-weight:600}
 .inner .rcl form,.inner .rwrap form{background:#fff}
+.sl-cards .card{flex:0 0 min(760px,100%);margin:0 auto}.ctrack{overflow:visible}
+@media(min-width:901px){.sl-cards .card{display:grid;grid-template-columns:1.2fr 1fr;flex-basis:100%}.sl-cards .card .ci{aspect-ratio:auto;min-height:420px}.sl-cards .card .cb{border-top:0;border-left:1px solid var(--sl-line);display:flex;flex-direction:column;justify-content:center}.sl-cards .card .cr{font-size:30px}.sl-cards .card h3{font-size:30px}.sl-cards .card p{font-size:19px}}
