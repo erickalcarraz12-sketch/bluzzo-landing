@@ -73,3 +73,49 @@ main#top{max-width:1280px;margin:0 auto;background:var(--sl-bg);border-left:1px 
 .sl-stage img{width:100%;height:100%;object-fit:contain;background:#f4f4f1}
 .sl-count{bottom:20px}
 @media(max-width:900px){.sl-gal{position:static}.sl-stage{max-height:none}.sl-cell{min-height:0;aspect-ratio:4/5}.sl-mid{aspect-ratio:auto}.sl-count{bottom:16px}}
+/* v4: todo coherente */
+.sl-gal .sl-stage{background:#f4f4f1}
+.sl-info .packs{display:grid;gap:10px;margin:0 0 18px}
+.sl-info .pk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid #cfcdc4;background:#fff;border-radius:0;padding:14px 16px;font:500 16px Figtree,sans-serif;cursor:pointer;position:relative;color:#111}
+.sl-info .pk.on{border-color:#111;box-shadow:inset 0 0 0 1px #111}
+.sl-info .pk .pkr{width:16px;height:16px;border:1.5px solid #111;border-radius:50%;flex:none}.sl-info .pk.on .pkr{background:radial-gradient(#111 45%,transparent 50%)}
+.sl-info .pk span{display:block}.sl-info .pk .pkp,.sl-info .pk .pkt{margin-left:auto}
+.sl-info .pk em.pkb{position:absolute;top:-9px;right:12px;background:#0826AA;color:#fff;font:600 10px Figtree;letter-spacing:.08em;padding:3px 8px;font-style:normal}
+.sl-info .cupos{margin:0 0 16px}.sl-info .cupos .cb{height:4px;background:#e3e2dc}.sl-info .cupos .cb i{display:block;height:100%;background:#111}.sl-info .cupos .cl{font:500 14px Figtree;margin-bottom:6px}
+.sl-esp{margin-top:26px;padding-top:22px;border-top:1px solid var(--sl-line)}
+.sl-esp label{display:block;font:500 15px Figtree,sans-serif;margin-bottom:10px}
+.sl-esp div{display:flex;gap:0}.sl-esp input{flex:1;border:1px solid #cfcdc4;border-right:0;border-radius:0;padding:14px 16px;font:400 15px Figtree,sans-serif;background:#fff}
+.sl-esp button{background:#fff;border:1px solid #111;border-radius:0;padding:0 22px;font:600 13px Figtree;letter-spacing:.08em;cursor:pointer}
+.sl-esp p{font:400 13px Figtree;margin:8px 0 0;color:#555}
+/* sorteo */
+.sl-sorteo{border-top:1px solid var(--sl-line);padding:100px 24px}
+.sl-sw{max-width:720px;margin:0 auto}
+.sl-sw h2{font:500 clamp(32px,4vw,50px)/1.05 Figtree,sans-serif;letter-spacing:-.025em;margin:0 0 22px;color:#111}
+.sl-lead{font:400 18px/1.6 Figtree,sans-serif;color:#333;margin:0 0 20px}
+.sorteo-l{margin:0 0 28px;padding-left:22px;font:400 16px/1.7 Figtree,sans-serif;color:#333}
+.sorteo-l b,.sl-lead b{font-weight:600;color:#111}
+/* footer */
+.foot.sl-foot{background:#fff!important;color:#111;border-top:1px solid var(--sl-line);max-width:1280px;margin:0 auto}
+.foot.sl-foot *{color:inherit}
+.foot.sl-foot::before,.foot.sl-foot::after{display:none!important}
+.sl-foot .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:60px 28px 36px}
+.sl-foot .fc{display:flex;flex-direction:column;gap:10px;font:400 15px Figtree,sans-serif}
+.sl-foot .fc b{font:600 13px Figtree;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:4px;color:#111}
+.sl-foot .lema{font:500 22px Figtree,sans-serif;text-transform:none;letter-spacing:-.01em;margin-top:14px}
+.sl-foot .fsub b{font:600 20px Figtree,sans-serif;text-transform:none}
+.sl-foot .fsub p{font:400 15px Figtree;color:#555;margin:8px 0 14px}
+.sl-foot .fsub form{display:flex;max-width:460px}.sl-foot .fsub input{flex:1;border:1px solid #cfcdc4;border-right:0;border-radius:0;padding:14px 16px;background:#fff;color:#111;font:400 15px Figtree}
+.sl-foot .fsub button{background:#111!important;color:#fff!important;border:0;border-radius:0!important;padding:0 24px;font:600 13px Figtree;letter-spacing:.08em;text-transform:uppercase}
+.sl-foot .flegal{font:400 12px Figtree;color:#777;border-top:1px solid var(--sl-line);padding-top:20px}
+@media(max-width:800px){.sl-foot .fgrid{grid-template-columns:1fr 1fr}}
+/* barra inferior */
+.bar{background:#fff!important;color:#111!important;border-top:1px solid var(--sl-line);box-shadow:none!important}
+.bar .t{font:600 16px Figtree!important;text-transform:none!important;letter-spacing:0!important;color:#111}.bar .s{font:400 12px Figtree;color:#666}
+.bar .btn{background:#111!important;color:#fff!important;border-radius:0!important;font:600 13px Figtree;letter-spacing:.08em;text-transform:uppercase}
+/* carrito */
+.drw{font-family:Figtree,sans-serif;border-radius:0}.drw header{border-bottom:1px solid var(--sl-line)}
+.drw .disp,.drw h3{font:600 18px Figtree,sans-serif!important;text-transform:uppercase;letter-spacing:.08em;color:#111!important}
+.drw .btn,.drw .pay{background:#111!important;color:#fff!important;border-radius:0!important;font:600 13px Figtree;letter-spacing:.08em;text-transform:uppercase}
+.sl-stage{aspect-ratio:auto;height:min(82vh,780px);max-height:none}
+.sl-stage img{object-fit:cover}
+@media(max-width:900px){.sl-stage{height:auto;aspect-ratio:4/5}}
