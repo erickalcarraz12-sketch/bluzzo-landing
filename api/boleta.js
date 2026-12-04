@@ -6,7 +6,7 @@ const db = require('./_db');
 const mail = require('./_mail');
 const cfg = require('../config.json');
 
-const AZUL = '#0038FF', MARINO = '#031447', GRIS = '#51608F', CLARO = '#EEF2FF', LINEA = '#D5DEFA';
+const AZUL = '#0826AA', MARINO = '#031447', GRIS = '#51608F', CLARO = '#EEF2FF', LINEA = '#D5DEFA';
 const s = (n) => 'S/ ' + Number(n).toFixed(2);
 const fecha = (d) => new Date(d).toLocaleString('es-PE', { timeZone: 'America/Lima', day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
