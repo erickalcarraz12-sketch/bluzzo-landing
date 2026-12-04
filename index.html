@@ -8,7 +8,7 @@
 
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=Reenie+Beanie&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=Figtree:wght@300;400;500;600;700&family=Reenie+Beanie&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#031447;background:#fff;padding-bottom:84px}
 a{text-decoration:none;color:inherit}
@@ -80,30 +80,52 @@ a{text-decoration:none;color:inherit}
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="slam.css">
 <link rel="canonical" href="https://bluzzo-toketap.vercel.app/"><meta property="og:url" content="https://bluzzo-toketap.vercel.app/"><meta property="og:site_name" content="Bluzzo"><meta property="og:locale" content="es_PE"><meta property="og:image" content="https://bluzzo-toketap.vercel.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bluzzo: papel azul, tinta blanca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bluzzo-toketap.vercel.app/img/og.jpg"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Bluzzo", "url": "https://bluzzo-toketap.vercel.app", "logo": "https://bluzzo-toketap.vercel.app/img/icon-512.png", "sameAs": ["https://www.instagram.com/bluzzo.pe/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+51926410751", "contactType": "customer service", "areaServed": "PE", "availableLanguage": "es"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Bluzzo Blueprint Notebook A5", "description": "Notebook A5 de tapa dura con hojas azul real y tinta blanca. Incluye bolígrafo de gel blanco de regalo.", "image": ["https://bluzzo-toketap.vercel.app/img/og.jpg", "https://bluzzo-toketap.vercel.app/img/cover.jpg"], "brand": {"@type": "Brand", "name": "Bluzzo"}, "sku": "BLZ-NB-A5", "offers": {"@type": "Offer", "url": "https://bluzzo-toketap.vercel.app/notebook", "priceCurrency": "PEN", "price": "99", "availability": "https://schema.org/PreOrder", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "Bluzzo"}}}</script></head><body>
 
-<header class="nav"><div class="wrap in"><a href="/" aria-label="Bluzzo, inicio"><img src="/img/logo.png" alt="Bluzzo" class="navlogo"></a><nav class="links" aria-label="Principal"><a href="#producto">Tienda</a><a href="#detalles">Nosotros</a><a href="#reserva" class="btn blanco">Separar</a><button type="button" class="cartbtn" data-cart-open aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt">0</span></button><button type="button" class="menubtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button></nav></div><div class="mpanel" id="mPanel"><a href="#producto">Tienda</a><a href="#detalles">Nosotros</a><a href="#reserva" class="btn blanco">Separar mi notebook</a></div></header>
+<header class="nav sl-nav"><div class="in">
+  <a href="#top" class="sl-mark" aria-label="Bluzzo, inicio"><img src="/img/marca-garabato.png" alt=""></a>
+  <a href="#top" class="sl-word" aria-label="Bluzzo"><img src="/img/logo-azul.png" alt="Bluzzo"></a>
+  <nav class="links" aria-label="Principal"><a href="#producto">TIENDA</a><a href="#detalles">NOSOTROS</a><button type="button" class="cartbtn" data-cart-open aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt">0</span></button><button type="button" class="menubtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button></nav>
+</div><div class="mpanel" id="mPanel"><a href="#producto">Tienda</a><a href="#detalles">Nosotros</a><a href="#reserva" class="btn blanco">Separar mi notebook</a></div></header>
 
 <main id="top">
 <section class="sl-hero">
-  <figure class="sl-side l"><img src="/img/sl-blu.webp" alt="Chico cubriéndose la cara con el notebook Bluzzo" fetchpriority="high"></figure>
-  <div class="sl-mid">
+  <figure class="sl-cell"><img src="/img/sl-blu.webp" alt="Chico cubriéndose la cara con el notebook Bluzzo" fetchpriority="high"></figure>
+  <div class="sl-cell sl-mid">
     <p class="sl-k">Primer drop · 50 unidades</p>
     <h1>El notebook blueprint.</h1>
     <p class="sl-sub">Tapa dura A5, hojas azul real y un bolígrafo de gel blanco de regalo. Para trazar tus ideas sobre el blu.</p>
-    <p class="sl-price"><b data-price>S/ 99</b> <s data-normal>S/ 110</s> <span>precio de lanzamiento</span></p>
-    <a href="#reserva" class="sl-btn">Separar mi notebook</a>
+    <a href="#producto" class="sl-btn">Ver el notebook</a>
   </div>
-  <figure class="sl-side r"><img src="/img/sl-afiche.webp" alt="Persona sosteniendo el afiche Primer drop de Bluzzo" loading="lazy"></figure>
+  <figure class="sl-cell"><img src="/img/sl-afiche.webp" alt="Persona sosteniendo el afiche Primer drop de Bluzzo" loading="lazy"></figure>
 </section>
 
 <section class="sl-prod" id="producto">
-  <figure class="sl-shopimg"><img src="/img/sl-modelo.webp" alt="Chico sentado con el notebook Bluzzo" loading="lazy"></figure>
-  <div class="sl-shop">
-    <h2>Tienda</h2>
-    <ul class="sl-list">
-      <li><div><h3>Notebook Bluzzo A5</h3><p>Tapa dura, hojas azul real, elástico y portalápices.</p></div><div class="sl-pr"><b data-price>S/ 99</b><a href="#reserva">Separar</a></div></li>
-      <li><div><h3>Bolígrafo de gel blanco</h3><p>Va de regalo con cada notebook.</p></div><div class="sl-pr"><b>Incluido</b></div></li>
-      <li><div><h3>Pack de 2</h3><p>Para ti y para quien piensa en planos.</p></div><div class="sl-pr"><b data-par>S/ 185</b><a href="#reserva">Separar</a></div></li>
-    </ul>
+  <div class="sl-gal" id="slGal">
+    <div class="sl-stagewrap"><div class="sl-stage"><img id="slMain" src="/img/sl-modelo.webp" alt="Chico sentado con el notebook Bluzzo"></div>
+    <div class="sl-count"><button type="button" id="slPrev" aria-label="Foto anterior">‹</button><span id="slNum">1 / 3</span><button type="button" id="slNext" aria-label="Foto siguiente">›</button></div></div>
+    <div class="sl-thumbs">
+      <button type="button" class="on" data-src="/img/sl-modelo.webp"><img src="/img/sl-modelo.webp" alt=""></button>
+      <button type="button" data-src="/img/sl-blu.webp"><img src="/img/sl-blu.webp" alt=""></button>
+      <button type="button" data-src="/img/sl-afiche.webp"><img src="/img/sl-afiche.webp" alt=""></button>
+    </div>
+  </div>
+  <div class="sl-info">
+    <h2>Bluzzo Blueprint Notebook</h2>
+    <p class="sl-by">Por Bluzzo</p>
+    <p class="sl-p"><b data-price>S/ 99</b> <s data-normal>S/ 110</s></p>
+    <hr>
+    <h3>Primer drop · 50 unidades</h3>
+    <button type="button" class="sl-black" data-add="1">AGREGAR AL CARRITO</button>
+    <p class="sl-legal">Edición limitada, solo por reserva. Entrega estimada: <span data-entrega>mediados de enero de 2027</span>. ¿Quieres llevar 2? <a href="#reserva">Pack de 2 · <span data-par>S/ 185</span></a></p>
+    <hr>
+    <h4>DETALLES</h4>
+    <ul class="sl-det"><li>Tapa dura A5 en azul real</li><li>Hojas azules totalmente lisas</li><li>Elástico y portalápiz</li><li>Bolígrafo de gel blanco de regalo</li></ul>
+    <hr>
+    <h4 id="preguntas">PREGUNTAS</h4>
+    <div class="sl-faq"><details><summary>¿Cuándo se entrega?</summary><div class="resp"><p>Entrega estimada: <span data-entrega>mediados de enero de 2027</span>. Te avisamos por mensaje en cuanto el primer drop esté listo.</p></div></details>
+<details><summary>¿Cómo separo el mío?</summary><div class="resp"><p>Agrega tu notebook al carrito, completa tus datos de entrega y paga en línea. Si prefieres, también puedes escribirnos por WhatsApp.</p></div></details>
+<details><summary>¿Puedo pagar con Yape?</summary><div class="resp"><p>Sí. En la ventana de pago eliges entre tarjeta y Yape.</p></div></details>
+<details><summary>¿Hacen envíos?</summary><div class="resp"><p>Sí, a todo el Perú. Lima Metropolitana <span data-envio-lima>S/ 10</span> y provincias <span data-envio-prov>S/ 18</span>. Los envíos a provincia son únicamente mediante la agencia Shalom.</p></div></details>
+<details><summary>¿Qué incluye?</summary><div class="resp"><p>El notebook A5 de tapa dura con hojas azules, elástico, portalápiz y bolígrafo de gel blanco de regalo.</p></div></details></div>
   </div>
 </section>
 
@@ -139,15 +161,8 @@ a{text-decoration:none;color:inherit}
 <section class="sec sorteo hielo" id="sorteo"><div class="wrap sorteo-in"><div><h2 class="disp">Muéstranos tu blu.</h2><p class="lead">Sube una historia en Instagram con tu Bluzzo y etiqueta a <b>@bluzzo.pe</b>. Cada mes sorteamos <b>un notebook gratis</b> entre quienes compraron, siguen la cuenta y subieron su historia.</p><ul class="sorteo-l"><li>Compra tu notebook. <b>Cada notebook comprado es una oportunidad más</b> de ganar.</li><li>Sigue a <b>@bluzzo.pe</b> en Instagram.</li><li>Sube una historia con tu Bluzzo y etiqueta a <b>@bluzzo.pe</b>.</li><li>Cada mes sorteamos un notebook entre los participantes. Avisamos al ganador por mensaje.</li></ul><a class="btn azul" href="https://www.instagram.com/bluzzo.pe/" target="_blank" rel="noopener">Ver @bluzzo.pe</a></div></div></section>
 <section class="sec comunidad hielo" id="comunidad" hidden><div class="wrap"><h2 class="disp">Comunidad Bluzzo.</h2><p class="lead">Así se ve el blu en manos de quienes ya lo usan. Sube tu historia con <b>@bluzzo.pe</b> y aparece aquí.</p><div class="cgal" id="cgal"></div></div></section>
 <section class="sec prueba claro" id="prueba" hidden><div class="wrap"><h2 class="disp">Lo que dicen.</h2><div class="tgrid" id="tgrid"></div></div></section>
-<section class="sec faq" id="preguntas"><div class="wrap">
-  <h2 class="disp">Preguntas frecuentes</h2>
-  <details><summary class="disp">¿Cuándo se entrega?</summary><div class="resp"><p>Entrega estimada: <span data-entrega>mediados de enero de 2027</span>. Te avisamos por mensaje en cuanto el primer drop esté listo.</p></div></details>
-  <details><summary class="disp">¿Cómo separo el mío?</summary><div class="resp"><p>Agrega tu notebook al carrito, completa tus datos de entrega y paga en línea. Si prefieres, también puedes escribirnos por WhatsApp.</p></div></details>
-  <details><summary class="disp">¿Puedo pagar con Yape?</summary><div class="resp"><p>Sí. En la ventana de pago eliges entre tarjeta y Yape.</p></div></details>
-  <details><summary class="disp">¿Hacen envíos?</summary><div class="resp"><p>Sí, a todo el Perú. Lima Metropolitana <span data-envio-lima>S/ 10</span> y provincias <span data-envio-prov>S/ 18</span>. Los envíos a provincia son únicamente mediante la agencia Shalom.</p></div></details>
-  <details><summary class="disp">¿Qué incluye?</summary><div class="resp"><p>El notebook A5 de tapa dura con hojas azules, elástico, portalápiz y bolígrafo de gel blanco de regalo.</p></div></details>
-</div></section>
-</main>
+</main><script>(function(){var m=document.getElementById('slMain');if(!m)return;var t=[].slice.call(document.querySelectorAll('.sl-thumbs button')),i=0,n=document.getElementById('slNum');function go(k){i=(k+t.length)%t.length;m.src=t[i].dataset.src;t.forEach(function(b,j){b.classList.toggle('on',j===i)});n.textContent=(i+1)+' / '+t.length}t.forEach(function(b,j){b.addEventListener('click',function(){go(j)})});document.getElementById('slPrev').onclick=function(){go(i-1)};document.getElementById('slNext').onclick=function(){go(i+1)}})();</script>
+
 
 <footer class="foot bp"><div class="wrap"><div class="fgrid">
   <div class="fb"><img src="/img/logo.png" alt="Bluzzo" style="height:34px;width:auto"><div class="disp lema">Tu idea sobre el blu.</div></div>
