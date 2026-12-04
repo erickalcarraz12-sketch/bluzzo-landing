@@ -204,3 +204,14 @@ main#top{max-width:none;border:0;background:transparent}
 .card b{white-space:nowrap}
 @media(max-width:900px){.d1{display:none}.card .cb{padding:22px 22px 26px}.card .cr,.card h3{font-size:20px}.sl-close{min-height:60vh}.sl-close .sl-c{padding-top:70px}.chead h2{font-size:34px}.carr button{width:52px;height:52px}}
 @media(max-width:900px){.frow a:nth-child(5){display:none}}
+/* ===== páginas internas (legales, contacto, reclamaciones) ===== */
+body.inner{background:#fafaf8 radial-gradient(#d8d6cd 1px,transparent 1.2px) 0 0/22px 22px}
+body.inner main{background:transparent}
+.inner .phead{position:relative;background:#0826AA!important;background-image:none!important;padding:150px 0 70px;overflow:hidden}
+.inner .phead::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.6px) 0 0/100px 100px;pointer-events:none}
+.inner .phead .wrap{max-width:1200px;margin:0 auto;padding:0 28px;position:relative}
+.inner .phead h1,.inner .phead .disp{font:600 clamp(40px,5.4vw,76px)/1 Figtree,sans-serif!important;letter-spacing:-.035em!important;text-transform:none!important;color:#fff;margin:0}
+.inner .sec{background:transparent!important}
+.inner .disp{font-family:Figtree,sans-serif;text-transform:none;letter-spacing:-.02em}
+.inner h2.disp,.inner legend.disp{font-weight:600}
+.inner .rcl form,.inner .rwrap form{background:#fff}

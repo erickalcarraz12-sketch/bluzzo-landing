@@ -71,12 +71,12 @@ exports.bienvenida = (c) => ({
   subject: 'Bienvenido a Bluzzo',
   html: wrap(`<h2 style="margin:0 0 6px;font-size:24px">¡Ya eres parte de Bluzzo!</h2>
 <p style="margin:0 0 14px">Gracias por suscribirte. Te escribiremos cuando abramos un nuevo drop, haya novedades o promociones, y para el sorteo mensual de <b>@bluzzo.pe</b>.</p>
-<a href="${BASE}/notebook" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Ver el notebook</a>`) + pie(c)
+<a href="${BASE}/#producto" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Ver el notebook</a>`) + pie(c)
 });
 
 exports.novedad = (c, mensaje, cta) => ({
   html: wrap(String(mensaje).split(/\n{2,}/).map((p) => '<p style="margin:0 0 14px">' + esc(p).replace(/\n/g, '<br>') + '</p>').join('') +
-    `<a href="${BASE}${cta || '/notebook'}" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Ver el notebook</a>`) + pie(c)
+    `<a href="${BASE}${cta || '/#producto'}" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Ver el notebook</a>`) + pie(c)
 });
 
 // Envío por lotes (Resend /emails/batch, hasta 100 por llamada)

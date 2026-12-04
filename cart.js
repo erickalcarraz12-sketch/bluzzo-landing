@@ -36,7 +36,7 @@
         return '<button type="button" role="radio" aria-checked="'+on+'" class="pk'+(on?' on':'')+'" data-pack="'+n+'">'+(n===ops[ops.length-1]&&n>=5?'<em class="pkb">MAYOR AHORRO</em>':'')+'<i class="pkr"></i><span class="pkn">'+n+' unidad'+(n>1?'es':'')+'</span>'+(a>0?'<span class="pks">Ahorras '+money(a)+'</span>':'')+'<span class="pkp"><b>'+money(s)+'</b>'+(a>0?'<s>'+money(CFG.precio*n)+'</s>':'<small>Precio unitario</small>')+'</span></button>'}).join('');
       var bb=$('#packBtn');if(bb)bb.textContent='Agregar '+picker+' unidad'+(picker>1?'es':'')+' al carrito · '+money(sub(picker))}
     var body=$('#cartBody'),foot=$('#cartFoot');if(!body)return;
-    if(!qty){body.innerHTML='<div class="empty"><div class="disp" style="font-size:28px;color:#0826AA;font-weight:700">Tu carrito está vacío</div><p>Agrega tu Bluzzo y recibe un bolígrafo blanco de regalo.</p><a href="#reserva" class="btn" style="background:#0826AA;color:#fff" data-cart-close>Ver el notebook</a></div>';foot.style.display='none';return}
+    if(!qty){body.innerHTML='<div class="empty"><div class="disp" style="font-size:28px;color:#0826AA;font-weight:700">Tu carrito está vacío</div><p>Agrega tu Bluzzo y recibe un bolígrafo blanco de regalo.</p><a href="#producto" class="btn" style="background:#0826AA;color:#fff" data-cart-close>Ver el notebook</a></div>';foot.style.display='none';return}
     foot.style.display='flex';
     var z='';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><span><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'>'+e.nombre+'</span><b>'+money(e.costo)+'</b></label>'});
     if(zona==='provincia')z+='<p class="zn-note">Envío a provincia únicamente por la agencia Shalom. En «Dirección de entrega» escribe la oficina de Shalom donde recogerás tu pedido.</p>';
@@ -90,7 +90,7 @@
         if(x.ok&&x.d.ok){var r=x.d;qty=0;cod=null;save();render();close();location.href='/gracias?ref='+encodeURIComponent(r.ref)+'&n='+r.cantidad+'&t='+encodeURIComponent(r.total)+'&b='+encodeURIComponent(r.b||'');return}
         resetBtn();
         if(x.d&&x.d.error==='pago_no_configurado'){fallback(f);return}
-        if(x.d&&x.d.error==='agotado'){msg((x.d.mensaje||'Este drop se agotó.')+' Déjanos tu correo y te avisamos del próximo.');setTimeout(function(){close();if($('#espera'))$('#espera').scrollIntoView({behavior:'smooth',block:'center'});else location.href='/notebook#espera'},1400);return}
+        if(x.d&&x.d.error==='agotado'){msg((x.d.mensaje||'Este drop se agotó.')+' Déjanos tu correo y te avisamos del próximo.');setTimeout(function(){close();if($('#espera'))$('#espera').scrollIntoView({behavior:'smooth',block:'center'});else location.href='/#espera'},1400);return}
         msg((x.d&&x.d.mensaje)||'No pudimos procesar el pago. Revisa tus datos o escríbenos por WhatsApp.')})
       .catch(function(){resetBtn();msg('No pudimos confirmar el pago. Si te cobraron, escríbenos por WhatsApp.')});
     }else if(Culqi.error){

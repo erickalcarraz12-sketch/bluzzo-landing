@@ -1,1 +1,1 @@
-{"cleanUrls":true,"functions":{"api/boleta.js":{"includeFiles":"img/logo.png"}}}
+{"cleanUrls": true, "functions": {"api/boleta.js": {"includeFiles": "img/logo.png"}}, "redirects": [{"source": "/notebook", "destination": "/#producto", "permanent": true}, {"source": "/historia", "destination": "/#detalles", "permanent": true}, {"source": "/galeria", "destination": "/", "permanent": true}, {"source": "/preguntas", "destination": "/#preguntas", "permanent": true}]}
