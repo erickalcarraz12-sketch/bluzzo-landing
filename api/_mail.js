@@ -30,31 +30,53 @@ exports.send = async ({ to, subject, html, bcc }) => {
   } catch (e) { return false; }
 };
 
-const wrap = (inner) => `<div style="background:#EEF2FF;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#031447">
-<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden">
-<div style="background:#0826AA;color:#fff;padding:26px 28px"><div style="font-size:30px;font-weight:700;letter-spacing:.02em">BLUZZO</div><div style="opacity:.85;font-size:13px">Tu idea sobre el blu</div></div>
-<div style="padding:26px 28px;font-size:16px;line-height:1.6">${inner}</div></div>
-<p style="text-align:center;font-size:12px;color:#51608F">Bluzzo · Lima, Perú · <a href="https://wa.me/${cfg.whatsapp}" style="color:#0826AA">WhatsApp</a></p></div>`;
+// ---- Diseño editorial: blanco, tipografía grande, filetes finos, azul Bluzzo ----
+// El azul va con degradado para que Gmail en modo oscuro no lo invierta a lila.
+const AZ = 'background-color:#0826AA;background-image:linear-gradient(#0826AA,#0826AA)';
+const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif";
+const H1 = (t) => `<h1 style="margin:0 0 16px;${F};font-size:36px;line-height:1.04;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;color:#0A0A0A">${t}</h1>`;
+const H2 = (t) => `<div style="margin:34px 0 4px;${F};font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0826AA">${t}</div>`;
+const P = (t) => `<p style="margin:0 0 18px;${F};font-size:15px;line-height:1.65;color:#3A3A3A">${t}</p>`;
+const btn = (href, txt) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 0"><tr><td bgcolor="#0826AA" style="${AZ}"><a href="${href}" style="display:inline-block;padding:17px 34px;${F};font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffffff;text-decoration:none">${txt}</a></td></tr></table>`;
+const paso = (n, t, d) => `<tr><td valign="top" width="44" style="padding:16px 0;border-bottom:1px solid #E6E6E6;${F};font-size:22px;font-weight:300;color:#0826AA">${n}</td><td style="padding:16px 0;border-bottom:1px solid #E6E6E6;${F};font-size:15px;line-height:1.5;color:#3A3A3A"><b style="color:#0A0A0A">${t}</b><br>${d}</td></tr>`;
+const pasos = (arr) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E6E6E6;margin:8px 0 0">${arr.map((x, i) => paso(String(i + 1).padStart(2, '0'), x[0], x[1])).join('')}</table>`;
+const bandaAzul = (t) => `<tr><td bgcolor="#0826AA" style="${AZ};padding:30px 32px 34px"><img src="${BASE}/img/logo-blanco.png" width="120" alt="Bluzzo" style="display:block;border:0;height:auto">${t ? `<div style="margin-top:34px;${F};font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffffff;opacity:.85">${t}</div>` : ''}</td></tr>`;
+const heroImg = () => `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${BASE}/img/og.jpg" width="560" alt="Bluzzo. Papel azul. Tinta blanca." style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>`;
+
+const wrap = (inner, top) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
+<body style="margin:0;padding:0;background:#ffffff">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;${F};color:#0A0A0A">
+${top || bandaAzul()}
+<tr><td style="padding:40px 32px 36px;background:#ffffff">${inner}</td></tr>
+<tr><td style="padding:26px 32px 36px;border-top:1px solid #E6E6E6;text-align:left;${F};font-size:11px;line-height:1.9;letter-spacing:.12em;text-transform:uppercase;color:#6B6B6B">
+  <img src="${BASE}/img/logo-azul.png" width="84" alt="Bluzzo" style="display:block;border:0;height:auto;margin:0 0 14px">
+  <a href="https://www.instagram.com/bluzzo.pe" style="color:#0A0A0A;text-decoration:none;font-weight:700">Instagram</a> &nbsp;&nbsp; <a href="https://wa.me/${cfg.whatsapp}" style="color:#0A0A0A;text-decoration:none;font-weight:700">WhatsApp</a> &nbsp;&nbsp; <a href="${BASE}" style="color:#0A0A0A;text-decoration:none;font-weight:700">Tienda</a><br>Bluzzo · Lima, Perú
+</td></tr>
+</table></td></tr></table></body></html>`;
 
 exports.confirmacionPedido = (p) => {
   const prov = /provincia/i.test(p.zona || '');
-  const fila = (a, b) => `<tr><td style="padding:7px 0;color:#51608F">${a}</td><td style="padding:7px 0;text-align:right;font-weight:700">${b}</td></tr>`;
-  const html = wrap(`<h2 style="margin:0 0 6px;font-size:24px">¡Pago recibido, ${esc((p.nombre || '').split(' ')[0])}!</h2>
-<p style="margin:0 0 18px">Tu notebook Bluzzo quedó reservado en el primer drop. Guarda este correo: tu referencia es <b>${esc(p.ref)}</b>.</p>
-<table style="width:100%;border-collapse:collapse;border-top:1px solid #E3E9FF;border-bottom:1px solid #E3E9FF">
-${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona))}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Total pagado', money(p.total))}${fila('Entrega estimada', esc(cfg.entrega))}</table>
-<p style="margin:18px 0 6px"><b>Datos de entrega</b></p>
-<p style="margin:0 0 18px;color:#2B3A66">${esc(p.nombre)} · ${esc(p.celular)}<br>${esc(p.direccion)}${p.ciudad ? ', ' + esc(p.ciudad) : ''}${prov ? '<br><i>Envío a provincia únicamente por la agencia Shalom.</i>' : ''}</p>
-<p style="margin:0 0 18px"><a href="${BASE}/api/boleta?ref=${encodeURIComponent(p.ref)}&t=${exports.firma('boleta:' + p.ref)}" style="color:#0826AA;font-weight:700">Descargar tu comprobante (PDF)</a></p>
-<p style="margin:0 0 18px">Te escribiremos por WhatsApp para confirmar tu dirección y avisarte cuando tu pedido esté listo para salir.</p>
-<a href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent('Hola, pagué mi Bluzzo. Referencia: ' + p.ref)}" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Escribir por WhatsApp</a>`);
+  const fila = (a, b, fuerte) => `<tr><td style="padding:12px 0;border-bottom:1px solid #E6E6E6;${F};font-size:14px;color:#6B6B6B">${a}</td><td style="padding:12px 0;border-bottom:1px solid #E6E6E6;text-align:right;${F};font-size:14px;font-weight:${fuerte ? 900 : 700};color:#0A0A0A">${b}</td></tr>`;
+  const html = wrap(`${H1('Pago recibido,<br>' + esc((p.nombre || '').split(' ')[0]) + '.')}
+${P('Tu notebook Bluzzo ya está reservado en el primer drop. Tu referencia es <b style="color:#0826AA">' + esc(p.ref) + '</b>: guárdala por si necesitas escribirnos.')}
+${H2('Tu pedido')}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #0A0A0A;margin-top:8px">
+${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona))}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
+${H2('Qué sigue')}
+${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop, con entrega ' + esc(cfg.entrega) + '.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
+${H2('Datos de entrega')}
+${P(esc(p.nombre) + ' · ' + esc(p.celular) + '<br>' + esc(p.direccion) + (p.ciudad ? ', ' + esc(p.ciudad) : '') + (prov ? '<br><i>Envío a provincia únicamente por la agencia Shalom.</i>' : ''))}
+${btn('https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent('Hola, pagué mi Bluzzo. Referencia: ' + p.ref), 'Escribir por WhatsApp')}
+<p style="margin:22px 0 0;${F};font-size:13px"><a href="${BASE}/api/boleta?ref=${encodeURIComponent(p.ref)}&t=${exports.firma('boleta:' + p.ref)}" style="color:#0826AA;font-weight:700">Descargar comprobante (PDF)</a></p>`, bandaAzul('Reserva confirmada · ' + esc(p.ref)));
   return { subject: 'Tu reserva Bluzzo está confirmada · ' + p.ref, html };
 };
 
 exports.confirmacionEspera = () => ({
-  subject: 'Te anotamos en la lista de espera de Bluzzo',
-  html: wrap(`<h2 style="margin:0 0 6px;font-size:24px">¡Listo, estás en la lista!</h2>
-<p style="margin:0">Te avisaremos a este correo antes que a nadie cuando abramos el próximo drop del Bluzzo Blueprint Notebook.</p>`)
+  subject: 'Estás en la lista de espera de Bluzzo',
+  html: wrap(`${H1('Estás<br>en la lista.')}
+${P('Te avisaremos a este correo antes que a nadie cuando abramos el próximo drop del <b style="color:#0A0A0A">Bluzzo Blueprint Notebook</b>: hojas azules tipo plano, tamaño A5, con bolígrafo de gel blanco de regalo.')}
+${btn(BASE + '/#producto', 'Ver el notebook')}`, heroImg())
 });
 
 exports.wrapPublic = (inner) => wrap(inner);
@@ -65,18 +87,20 @@ const BASE = (cfg.siteUrl || 'https://bluzzo-toketap.vercel.app').replace(/\/$/,
 const firma = (c) => crypto.createHmac('sha256', process.env.SUPABASE_SERVICE_KEY || 'x').update(String(c).toLowerCase()).digest('hex').slice(0, 32);
 exports.firma = firma;
 exports.bajaUrl = (c) => BASE + '/api/suscribir?c=' + encodeURIComponent(c) + '&t=' + firma(c);
-const pie = (c) => `<p style="text-align:center;font-size:12px;color:#51608F;margin:6px 0 0">Recibes este correo porque te suscribiste en Bluzzo. <a href="${exports.bajaUrl(c)}" style="color:#51608F">Darme de baja</a></p>`;
+const pie = (c) => `<p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #E6E6E6;${F};font-size:11px;line-height:1.6;color:#8A8A8A">Recibes este correo porque te suscribiste en Bluzzo. <a href="${exports.bajaUrl(c)}" style="color:#8A8A8A">Darme de baja</a></p>`;
 
 exports.bienvenida = (c) => ({
   subject: 'Bienvenido a Bluzzo',
-  html: wrap(`<h2 style="margin:0 0 6px;font-size:24px">¡Ya eres parte de Bluzzo!</h2>
-<p style="margin:0 0 14px">Gracias por suscribirte. Te escribiremos cuando abramos un nuevo drop, haya novedades o promociones, y para el sorteo mensual de <b>@bluzzo.pe</b>.</p>
-<a href="${BASE}/#producto" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Ver el notebook</a>`) + pie(c)
+  html: wrap(`${H1('Ya eres<br>parte de Bluzzo.')}
+${P('Gracias por suscribirte. Bluzzo es un notebook de hojas azules tipo plano, hecho para dibujar y anotar con bolígrafo de gel blanco: <i>tu idea sobre el blu</i>.')}
+${H2('Qué recibirás')}
+${pasos([['Aviso antes que nadie', 'Cuando abramos un nuevo drop, te escribimos primero.'], ['Novedades y promociones', 'Solo lo importante, sin llenarte la bandeja.'], ['Sorteo mensual', 'Participas en el sorteo de @bluzzo.pe.']])}
+<div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>${btn(BASE + '/#producto', 'Ver el notebook')}${pie(c)}`, heroImg())
 });
 
 exports.novedad = (c, mensaje, cta) => ({
-  html: wrap(String(mensaje).split(/\n{2,}/).map((p) => '<p style="margin:0 0 14px">' + esc(p).replace(/\n/g, '<br>') + '</p>').join('') +
-    `<a href="${BASE}${cta || '/#producto'}" style="display:inline-block;background:#0826AA;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700">Ver el notebook</a>`) + pie(c)
+  html: wrap(String(mensaje).split(/\n{2,}/).map((p) => P(esc(p).replace(/\n/g, '<br>'))).join('') +
+    btn(BASE + (cta || '/#producto'), 'Ver el notebook') + pie(c), heroImg())
 });
 
 // Envío por lotes (Resend /emails/batch, hasta 100 por llamada)
