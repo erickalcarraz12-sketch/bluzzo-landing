@@ -233,3 +233,4 @@ body.cart-open .drw{visibility:visible;transition:transform .3s cubic-bezier(.2,
  .nav .cartbtn{width:44px;height:44px}.nav .menubtn{width:44px;height:44px}
  .sl-mark img{width:30px}.sl-word img{height:26px;width:auto}
 }
+@media(max-width:900px){.sl-gal,.sl-prod .sl-gal{position:static!important;top:auto!important}}
