@@ -92,6 +92,13 @@ module.exports = async (req, res) => {
         if (f && f[0]) await db.borrarObjeto('comunidad', f[0].ruta);
         return res.status(200).json({ ok: true });
       }
+      if (b.accion === 'contacto_borrar') {
+        const esSub = b.tipo === 'subs';
+        const v = db.txt(b.valor, 200);
+        if (!v) return res.status(400).json({ error: 'valor' });
+        await db.q((esSub ? 'bluzzo_suscriptores?correo=eq.' : 'bluzzo_espera?contacto=eq.') + encodeURIComponent(v), { method: 'DELETE', prefer: 'return=minimal' });
+        return res.status(200).json({ ok: true });
+      }
       if (b.accion === 'difundir') {
         const mail = require('./_mail');
         const asunto = db.txt(b.asunto, 120), mensaje = db.txt(b.mensaje, 3000);

@@ -207,7 +207,7 @@ function zonaReporte(){var V2=vivos(),by={},ci={};V2.forEach(function(p){var z=/
  '<div class="hint" style="margin-top:10px"><b>Distritos / ciudades con más pedidos:</b><br>'+top.map(function(c){return esc(c.n)+' ('+c.p+')'}).join(' · ')+'</div></div>'}
 function rContactos(){var L=CT==='subs'?D.suscriptores:D.espera;
  $('#v-contactos').innerHTML='<div class="card"><div class="tools"><div class="seg"><button data-ct="subs" class="'+(CT==='subs'?'on':'')+'">Suscriptores ('+D.suscriptores.length+')</button><button data-ct="esp" class="'+(CT==='esp'?'on':'')+'">Lista de espera ('+D.espera.length+')</button></div><span class="grow"></span><button class="b g" id="cm2">Copiar correos</button><button class="b g" id="cx">Exportar CSV</button></div>'+
- (L.map(function(e){var c=CT==='subs'?e.correo:e.contacto,w=CT==='esp'&&e.tipo==='whatsapp';return '<div class="crow"><div><b>'+esc(c)+'</b><br><small>'+f(e.created_at)+(CT==='subs'?(e.origen?' · desde '+esc(e.origen):''):' · '+e.tipo)+'</small></div><div style="display:flex;gap:8px">'+(w?'<a class="b s g" target="_blank" rel="noopener" href="'+wa(c)+'">WhatsApp</a>':'')+'<button class="b s g" data-cp="'+esc(c)+'">Copiar</button></div></div>'}).join('')||'<div class="empty">Aún no hay '+(CT==='subs'?'suscriptores':'nadie en espera')+'.</div>')+'</div>'}
+ (L.map(function(e){var c=CT==='subs'?e.correo:e.contacto,w=CT==='esp'&&e.tipo==='whatsapp';return '<div class="crow"><div><b>'+esc(c)+'</b><br><small>'+f(e.created_at)+(CT==='subs'?(e.origen?' · desde '+esc(e.origen):''):' · '+e.tipo)+'</small></div><div style="display:flex;gap:8px">'+(w?'<a class="b s g" target="_blank" rel="noopener" href="'+wa(c)+'">WhatsApp</a>':'')+'<button class="b s g" data-cp="'+esc(c)+'">Copiar</button><button class="b s g" data-xd="'+esc(c)+'" style="color:#c0392b">Eliminar</button></div></div>'}).join('')||'<div class="empty">Aún no hay '+(CT==='subs'?'suscriptores':'nadie en espera')+'.</div>')+'</div>'}
 
 
 
@@ -296,6 +296,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a')
  if(t.id==='cup'){var fl=$('#cfile').files[0];if(!fl)return toast('Elige una foto');if(!$('#cok').checked)return toast('Confirma el permiso de la persona');t.disabled=true;t.textContent='Subiendo…';
   return reducir(fl).then(function(du){return act({accion:'comunidad_subir',data:du,usuario:$('#cuser').value,texto:$('#ctxt').value},'Foto publicada')}).catch(function(){toast('No se pudo subir')}).then(function(){t.disabled=false;t.textContent='Publicar'})}
  if(d.cv)return act({accion:'comunidad_visible',id:d.cv,visible:d.vis==='1'},d.vis==='1'?'Visible':'Oculta');
+ if(d.xd){if(confirm('¿Eliminar a '+d.xd+' de '+(CT==='subs'?'los suscriptores':'la lista de espera')+'? No se puede deshacer.'))act({accion:'contacto_borrar',tipo:CT==='subs'?'subs':'esp',valor:d.xd},'Eliminado');return}
  if(d.cd){if(confirm('¿Borrar esta foto definitivamente?'))act({accion:'comunidad_borrar',id:d.cd},'Foto borrada');return}
 
  if(t.id==='bpr'||t.id==='bgo'){var pr=t.id==='bpr',bd={accion:'difundir',asunto:$('#ba').value,mensaje:$('#bm').value,solo:$('#bs').value};
