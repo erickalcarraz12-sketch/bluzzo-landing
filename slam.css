@@ -234,3 +234,12 @@ body.cart-open .drw{visibility:visible;transition:transform .3s cubic-bezier(.2,
  .sl-mark img{width:30px}.sl-word img{height:26px;width:auto}
 }
 @media(max-width:900px){.sl-gal,.sl-prod .sl-gal{position:static!important;top:auto!important}}
+
+/* ===== v5.3: tarjeta de producto pequeña (estilo SLAM) y galería con deslizamiento ===== */
+.sl-cards .ctrack{overflow-x:auto;gap:24px}
+.sl-cards .card{flex:0 0 min(360px,78vw);margin:0;display:block}
+.sl-cards .card .ci{aspect-ratio:1/1;min-height:0}
+.sl-cards .card .cb{padding:22px 24px 26px;border-top:1px solid var(--sl-line);border-left:0;display:block}
+.sl-cards .card .cr,.sl-cards .card h3{font-size:20px}.sl-cards .card p{font-size:15px;margin-top:8px}
+@media(min-width:901px){.sl-cards .card{display:block;flex-basis:360px}.sl-cards .card .ci{aspect-ratio:1/1;min-height:0}.sl-cards .card .cb{border-left:0;border-top:1px solid var(--sl-line);display:block}.sl-cards .card .cr,.sl-cards .card h3{font-size:20px}.sl-cards .card p{font-size:15px}}
+.sl-gal .sl-stage{position:relative;overflow:hidden}.sl-gal .sl-stage img{position:absolute;inset:0;will-change:transform}
