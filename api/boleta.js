@@ -45,7 +45,7 @@ function pdf(p) {
     };
     const half = (W - 2 * M - 24) / 2;
     const e1 = col(M, half, 'Cliente', [p.nombre, p.email, 'Cel. ' + p.celular]);
-    const e2 = col(M + half + 24, half, 'Entrega', [p.zona, (p.direccion || '') + (p.ciudad ? ', ' + p.ciudad : ''), 'Estimada: ' + (p.entrega || cfg.entrega)]);
+    const e2 = col(M + half + 24, half, 'Entrega', [p.zona, (p.direccion || '') + (p.ciudad ? ', ' + p.ciudad : '')]);
     y = Math.max(e1, e2) + 22;
 
     // Tabla

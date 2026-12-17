@@ -15,6 +15,6 @@ module.exports = async (req, res) => {
     : !hay
     ? 'El drop ' + dr.n + ' de Bluzzo ya se agotó. Puedes dejar tu correo o WhatsApp en ' + site + ' para que te avisemos del próximo drop.'
     : (nivel === 'ultimos' ? 'Sí, aún hay cupos del drop ' + dr.n + ', pero quedan pocos. ' : 'Sí, aún hay cupos del drop ' + dr.n + '. ')
-      + 'Puedes reservar el tuyo en ' + site + (dr.entrega ? ' (entrega estimada: ' + dr.entrega + ')' : '') + '.';
+      + 'Puedes reservar el tuyo en ' + site + '.';
   res.status(200).json({ nivel, drop: dr.n, barra: Math.round(Math.max(0.12, pct) * 100), hay_cupos: hay, mensaje });
 };

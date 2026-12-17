@@ -64,7 +64,7 @@ ${H2('Tu pedido')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #0A0A0A;margin-top:8px">
 ${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona))}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
 ${H2('Qué sigue')}
-${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop, con entrega ' + esc(cfg.entrega) + '.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
+${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
 ${H2('Datos de entrega')}
 ${P(esc(p.nombre) + ' · ' + esc(p.celular) + '<br>' + esc(p.direccion) + (p.ciudad ? ', ' + esc(p.ciudad) : '') + (prov ? '<br><i>Envío a provincia únicamente por la agencia Shalom.</i>' : ''))}
 ${btn('https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent('Hola, pagué mi Bluzzo. Referencia: ' + p.ref), 'Escribir por WhatsApp')}
