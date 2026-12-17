@@ -1,26 +1,25 @@
 {
   "producto": "Bluzzo Blueprint Notebook A5",
-  "precio": 99,
+  "precio": 109,
   "maxPorPedido": 5,
   "envio": {
     "lima": {
       "nombre": "Lima Metropolitana",
-      "costo": 10
+      "costo": 0
     },
     "provincia": {
       "nombre": "Provincias (agencia Shalom)",
-      "costo": 18
+      "costo": 0
     }
   },
-  "entrega": "mediados de enero de 2027",
   "whatsapp": "51926410751",
   "culqiPublicKey": "pk_live_ybMkjHKafPEgAQPy",
   "supabaseUrl": "https://aqevmqkciboytdbmyzfj.supabase.co",
   "cuposTotal": 100,
-  "precioPar": 185,
-  "precioPack5": 445,
+  "precioPar": 218,
+  "precioPack5": 0,
   "metaPixelId": "1667689598388769",
-  "precioNormal": 110,
+  "precioNormal": 109,
   "proveedor": {
     "nombre": "Bluzzo",
     "ruc": "",

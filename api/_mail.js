@@ -62,7 +62,7 @@ exports.confirmacionPedido = (p) => {
 ${P('Tu notebook Bluzzo ya está reservado en el primer drop. Tu referencia es <b style="color:#0826AA">' + esc(p.ref) + '</b>: guárdala por si necesitas escribirnos.')}
 ${H2('Tu pedido')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #0A0A0A;margin-top:8px">
-${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona))}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
+${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona) + ' · gratis')}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
 ${H2('Qué sigue')}
 ${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
 ${H2('Datos de entrega')}
@@ -93,6 +93,8 @@ exports.bienvenida = (c) => ({
   subject: 'Bienvenido a Bluzzo',
   html: wrap(`${H1('Ya eres<br>parte de Bluzzo.')}
 ${P('Gracias por suscribirte. Bluzzo es un notebook de hojas azules tipo plano, hecho para dibujar y anotar con bolígrafo de gel blanco: <i>tu idea sobre el blu</i>.')}
+${H2('Tu cupón de bienvenida')}
+${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> en tu carrito y obtén <b>10% de descuento</b> en tu primera compra. Además, el envío es gratis.')}
 ${H2('Qué recibirás')}
 ${pasos([['Aviso antes que nadie', 'Cuando abramos un nuevo drop, te escribimos primero.'], ['Novedades y promociones', 'Solo lo importante, sin llenarte la bandeja.'], ['Sorteo mensual', 'Participas en el sorteo de @bluzzo.pe.']])}
 <div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>${btn(BASE + '/#producto', 'Ver el notebook')}${pie(c)}`, heroImg())

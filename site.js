@@ -59,11 +59,25 @@
       var ei=$('#espIn');if(ei){ei.placeholder='tucorreo@ejemplo.com';ei.type='email'}
       var bs=$('.bar');if(bs)bs.style.display='none'}
   }).catch(function(){})}
-  // botón flotante de WhatsApp (dudas antes de comprar)
-  if(!/^\/(resena|admin)/.test(location.pathname)){fetch('/config.json').then(function(r){return r.json()}).then(function(c){if(!c.whatsapp)return;var a=d.createElement('a');a.className='wafab';a.target='_blank';a.rel='noopener';
-    a.href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Hola, tengo una duda sobre Bluzzo.');a.setAttribute('aria-label','Escríbenos por WhatsApp');
-    a.innerHTML='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M5 5h22a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H15l-7 6v-6H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="10.500" cy="14" r="1.800" fill="#25D366"/><circle cx="16" cy="14" r="1.800" fill="#25D366"/><circle cx="21.500" cy="14" r="1.800" fill="#25D366"/></svg>';
-    d.body.appendChild(a)}).catch(function(){})}
+
+  // ventana de bienvenida: cupón de 10% por registrar el correo (en cada visita, salvo que ya esté registrado)
+  if(/^\/(index\.html)?$/.test(location.pathname)){try{if(localStorage.getItem('bz_sub'))throw 0;setTimeout(function(){
+    if(d.getElementById('bzPop'))return;var o=d.createElement('div');o.id='bzPop';o.className='bzpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','bzPopT');
+    o.innerHTML='<div class="bzp-c"><button type="button" class="bzp-x" aria-label="Cerrar">×</button><div class="bzp-b"><img src="/img/marca-garabato-blanco.png" alt=""></div><div class="bzp-f"><h2 id="bzPopT">10% en tu primer notebook.</h2><p>Regístrate y recibe tu cupón. También te avisamos primero de nuevos drops, novedades y actualizaciones.</p><form novalidate><input type="email" name="correo" placeholder="Tu correo" autocomplete="email" required><button type="submit">Quiero mi cupón</button></form><small class="bzp-m" role="status"></small></div></div>';
+    d.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});
+    function close(){o.classList.remove('on');setTimeout(function(){o.remove()},250);d.removeEventListener('keydown',esc)}
+    function esc(e){if(e.key==='Escape')close()}d.addEventListener('keydown',esc);
+    o.addEventListener('click',function(e){if(e.target===o||e.target.className==='bzp-x')close()});
+    var f=o.querySelector('form'),m=o.querySelector('.bzp-m'),inp=f.correo;setTimeout(function(){inp.focus()},400);
+    f.addEventListener('submit',function(e){e.preventDefault();var v=(inp.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent='Escribe un correo válido.';return}
+      m.textContent='Enviando…';f.querySelector('button').disabled=true;
+      fetch('/api/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:v,origen:'popup'})}).then(function(r){return r.json()}).then(function(j){
+        if(!j||!j.ok)throw 0;try{localStorage.setItem('bz_sub','1');localStorage.setItem('bz_cupon','BIENVENIDO10')}catch(x){}
+        if(window.bzTrack){try{bzTrack('Lead',{})}catch(x){}}
+        o.querySelector('.bzp-f').innerHTML='<h2>Listo. Este es tu cupón.</h2><div class="bzp-code">BIENVENIDO10</div><p>Se aplica solo en tu carrito. También te lo enviamos a tu correo. El envío es gratis.</p><button type="button" class="bzp-go">Ver el notebook</button>';
+        o.querySelector('.bzp-go').addEventListener('click',function(){close();var t=d.getElementById('producto');if(t)t.scrollIntoView({behavior:'smooth'})})
+      }).catch(function(){m.textContent='No pudimos registrarte. Inténtalo de nuevo.';f.querySelector('button').disabled=false})});
+  },2500)}catch(x){}}
   // reseñas aprobadas desde el panel
   var rv=$('#resenas');
   if(rv){fetch('/api/resena?tipo=resenas').then(function(r){return r.json()}).then(function(L){if(!L||!L.length)return;var g=$('#rgrid');
