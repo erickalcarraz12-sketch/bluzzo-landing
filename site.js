@@ -61,8 +61,9 @@
   }).catch(function(){})}
 
   // ventana de bienvenida: cupón de 10% por registrar el correo (en cada visita, salvo que ya esté registrado)
-  if(/^\/(index\.html)?$/.test(location.pathname)){try{if(localStorage.getItem('bz_sub'))throw 0;setTimeout(function(){
-    if(d.getElementById('bzPop'))return;var o=d.createElement('div');o.id='bzPop';o.className='bzpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','bzPopT');
+  if(/^\/(index\.html)?$/.test(location.pathname)){try{if(localStorage.getItem('bz_sub'))throw 0;var shownP=false,go=function(){
+    if(shownP||d.getElementById('bzPop')||d.body.classList.contains('cart-open'))return;shownP=true;try{var cq=JSON.parse(localStorage.getItem('bluzzo_cart_v1')||'{}');if(cq.qty>0)return}catch(e){}
+    var o=d.createElement('div');o.id='bzPop';o.className='bzpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','bzPopT');
     o.innerHTML='<div class="bzp-c"><button type="button" class="bzp-x" aria-label="Cerrar">×</button><div class="bzp-b"><img src="/img/marca-garabato-blanco.png" alt=""></div><div class="bzp-f"><h2 id="bzPopT">10% en tu primer notebook.</h2><p>Regístrate y recibe tu cupón. También te avisamos primero de nuevos drops, novedades y actualizaciones.</p><form novalidate><input type="email" name="correo" placeholder="Tu correo" autocomplete="email" required><button type="submit">Quiero mi cupón</button></form><small class="bzp-m" role="status"></small></div></div>';
     d.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});
     function close(){o.classList.remove('on');setTimeout(function(){o.remove()},250);d.removeEventListener('keydown',esc)}
@@ -77,7 +78,7 @@
         o.querySelector('.bzp-f').innerHTML='<h2>Listo. Este es tu cupón.</h2><div class="bzp-code">BIENVENIDO10</div><p>Se aplica solo en tu carrito. También te lo enviamos a tu correo. El envío es gratis.</p><button type="button" class="bzp-go">Ver el notebook</button>';
         o.querySelector('.bzp-go').addEventListener('click',function(){close();var t=d.getElementById('producto');if(t)t.scrollIntoView({behavior:'smooth'})})
       }).catch(function(){m.textContent='No pudimos registrarte. Inténtalo de nuevo.';f.querySelector('button').disabled=false})});
-  },2500)}catch(x){}}
+  };setTimeout(go,14000);d.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)go()});var scp=function(){if((scrollY+innerHeight)/d.documentElement.scrollHeight>.65){removeEventListener('scroll',scp);go()}};addEventListener('scroll',scp,{passive:true})}catch(x){}}
   // reseñas aprobadas desde el panel
   var rv=$('#resenas');
   if(rv){fetch('/api/resena?tipo=resenas').then(function(r){return r.json()}).then(function(L){if(!L||!L.length)return;var g=$('#rgrid');
