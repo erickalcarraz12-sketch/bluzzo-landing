@@ -266,3 +266,4 @@ body.cart-open .bzck{display:none!important}
 .drw .fg{display:flex!important;flex-direction:column;gap:10px;height:auto!important;min-height:0!important}.drw .fg>label{height:auto!important;min-height:0!important;flex:none!important}
 .drw form fieldset+fieldset{margin-top:22px}.drw .pay,.drw .pay *{font-family:Figtree,sans-serif!important}
 @media(min-width:521px){.drw .fg{flex-direction:row}.drw .fg>label{flex:1!important}}
+#detalles .agrid img{aspect-ratio:4/5;max-height:760px}
