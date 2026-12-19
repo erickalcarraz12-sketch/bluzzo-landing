@@ -28,7 +28,7 @@
   function shipCost(){return CFG.envio[zona].costo}
   function disc(){if(!cod)return 0;var st=sub(qty),d=cod.tipo==='porcentaje'?st*cod.valor/100:cod.valor;return Math.min(Math.round(d*100)/100,st)}
   function base(){return Math.round((sub(qty)-disc()+shipCost())*100)/100}
-  function fee(){return 0;var c=CFG.comision;if(!c||!(c.pct>0))return 0;var k=1+(c.igv||0)/100,r=c.pct/100*k,f=(c.fijo||0)*k;return Math.ceil(((base()+f)/(1-r)-base())*100-1e-9)/100}
+  function fee(){var c=CFG.comision;if(!c||!(c.pct>0))return 0;var k=1+(c.igv||0)/100,r=c.pct/100*k,f=(c.fijo||0)*k;return Math.ceil(((base()+f)/(1-r)-base())*100-1e-9)/100}
   function total(){return Math.round((base()+fee())*100)/100}
   function render(){
     var cb=$('.cartbtn');if(cb){cb.classList.toggle('has',qty>0);$('.cnt',cb).textContent=qty}
@@ -55,7 +55,7 @@
       '<details class="nota"><summary>Agregar una nota</summary><textarea name="notas" rows="2" placeholder="Referencia, horario, algo que debamos saber"></textarea></details>'+
       '<label class="chk"><input type="checkbox" name="boletin"><span>Quiero recibir novedades y nuevos drops por correo.</span></label></fieldset></form>';
     Object.keys(keep).forEach(function(n){var i=$('#cartForm [name="'+n+'"]');if(i)i.value=keep[n]});var nb=$('#cartForm [name="boletin"]');if(nb)nb.checked=!!kb;
-    $('#tSub').textContent=money(sub(qty));$('#tEnv').textContent=shipCost()>0?money(shipCost()):'Gratis';$('#tTot').textContent=money(total());
+    $('#tSub').textContent=money(sub(qty));$('#tEnv').textContent=shipCost()>0?money(shipCost()):'Gratis';var cr=$('#tComRow');if(cr){cr.style.display=fee()>0?'flex':'none';$('#tCom').textContent=money(fee())}$('#tTot').textContent=money(total());
     var dr=$('#tDescRow');if(dr){dr.style.display=cod?'flex':'none';if(cod){$('#tDescL').textContent='Cupón '+cod.codigo;$('#tDesc').textContent='− '+money(disc())}}
     var ok=$('#cpnOk'),lk=$('#cpnOpen');if(ok&&lk){ok.hidden=!cod;if(cod){$('#cpnCode').textContent=cod.codigo+' aplicado';$('#cpnForm').hidden=true;$('#codeMsg').textContent=''}lk.hidden=!!cod||!$('#cpnForm').hidden}
     var ci=$('#codeIn');if(ci&&cod){ci.value=cod.codigo}
