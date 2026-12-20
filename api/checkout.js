@@ -26,6 +26,12 @@ module.exports = async (req, res) => {
   const dir = txt(c.direccion, 100);
   if (!token || !email || !(qty >= 1 && qty <= dr.maxPorPedido) || !zona) return res.status(400).json({ error: 'pedido_invalido' });
   if (!nombre || cel.length < 9 || !dir) return res.status(400).json({ error: 'datos_incompletos' });
+  // Costo de envío: Lima depende del distrito (se recalcula aquí, nunca se confía en el navegador)
+  let envioCosto = zona.costo;
+  if (b.zona === 'lima') {
+    envioCosto = (zona.distritos || {})[txt(c.ciudad, 60)];
+    if (envioCosto == null) return res.status(400).json({ error: 'distrito_invalido', mensaje: 'Elige tu distrito para calcular el envío.' });
+  }
 
   const subtotal = db.subtotalD(dr, qty);
   if (dr.pausado) return res.status(409).json({ error: 'agotado', mensaje: 'Nuevo drop pronto: por ahora no se puede reservar. Déjanos tu correo y te avisamos primero.' });
@@ -39,7 +45,7 @@ module.exports = async (req, res) => {
       descuento = a.descuento; codigo = a.codigo;
     } catch (e) { /* si la base falla no bloqueamos la venta */ }
   }
-  const base = Math.round((subtotal - descuento + zona.costo) * 100) / 100;
+  const base = Math.round((subtotal - descuento + envioCosto) * 100) / 100;
   const comision = fee.calc(base);                       // comisión de Culqi trasladada al cliente
   const total = Math.round((base + comision) * 100) / 100; // soles
   const ref = 'BLZ-' + Date.now().toString(36).toUpperCase();
@@ -75,7 +81,7 @@ module.exports = async (req, res) => {
       if (db.ok()) {
         try {
           await db.q('bluzzo_pedidos', { method: 'POST', prefer: 'return=minimal', body: {
-            ref, cantidad: qty, precio_unit: dr.precio, drop_n: dr.n, descuento, envio: zona.costo, comision, total, zona: zona.nombre,
+            ref, cantidad: qty, precio_unit: dr.precio, drop_n: dr.n, descuento, envio: envioCosto, comision, total, zona: zona.nombre,
             nombre, celular: cel, email, direccion: dir, ciudad: txt(c.ciudad, 60), notas: txt(c.notas, 150),
             codigo: codigo || null, culqi_id: d.id } });
           if (codigo) { const cu = await db.q('bluzzo_codigos?select=usos&codigo=eq.' + encodeURIComponent(codigo)); if (cu && cu[0]) await db.q('bluzzo_codigos?codigo=eq.' + encodeURIComponent(codigo), { method: 'PATCH', prefer: 'return=minimal', body: { usos: cu[0].usos + 1 } }); }
@@ -102,7 +108,7 @@ module.exports = async (req, res) => {
       try { await require('./_push').notificar({ titulo: '🛒 Nuevo pedido · S/ ' + total, cuerpo: nombre + ' · ' + qty + ' notebook' + (qty > 1 ? 's' : '') + ' · ' + zona.nombre, url: '/admin', tag: ref }); } catch (e) { /* ignorar */ }
       // correo de confirmación (si hay RESEND_API_KEY); nunca bloquea la respuesta de un pago ya hecho
       try {
-        const m = mail.confirmacionPedido({ ref, nombre, celular: cel, direccion: dir, ciudad: txt(c.ciudad, 60), cantidad: qty, zona: zona.nombre, descuento, comision, total });
+        const m = mail.confirmacionPedido({ ref, nombre, celular: cel, direccion: dir, ciudad: txt(c.ciudad, 60), cantidad: qty, zona: zona.nombre, envio: envioCosto, descuento, comision, total });
         await mail.send({ to: email, subject: m.subject, html: m.html, bcc: process.env.MAIL_BCC });
       } catch (e) { /* ignorar */ }
       return res.status(200).json({ ok: true, ref, id: d.id, total, comision, descuento, cantidad: qty, b: mail.firma('boleta:' + ref) });

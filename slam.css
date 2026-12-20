@@ -390,3 +390,7 @@ body.pago .pg{padding-top:130px}
 .drw .ln .th:after{content:none}
 .drw .ln .th{width:62px;height:84px}
 .pg-lines .ln .th{width:52px;height:70px}
+.pg-l .f select{width:100%;box-sizing:border-box;height:56px;padding:22px 40px 6px 14px;border:1px solid #cfd2da;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;font:400 16px Figtree,sans-serif;color:#111;appearance:none;-webkit-appearance:none}
+.pg-l .f select:focus{outline:0;border-color:#0826AA;box-shadow:0 0 0 3px rgba(8,38,170,.18)}
+.pg-l .f select:focus+span,.pg-l .f select:valid+span{top:17px;transform:translateY(-50%);font-size:12px;color:#555}
+.pg-l .f select:focus+span{color:#0826AA}

@@ -62,7 +62,7 @@ exports.confirmacionPedido = (p) => {
 ${P('Tu notebook Bluzzo ya está reservado en el primer drop. Tu referencia es <b style="color:#0826AA">' + esc(p.ref) + '</b>: guárdala por si necesitas escribirnos.')}
 ${H2('Tu pedido')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #0A0A0A;margin-top:8px">
-${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona) + ' · gratis')}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
+${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona) + ' · ' + (Number(p.envio) > 0 ? money(p.envio) : 'gratis'))}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
 ${H2('Qué sigue')}
 ${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
 ${H2('Datos de entrega')}
@@ -94,7 +94,7 @@ exports.bienvenida = (c) => ({
   html: wrap(`${H1('Ya eres<br>parte de Bluzzo.')}
 ${P('Gracias por suscribirte. Bluzzo es un notebook de hojas azules tipo plano, hecho para dibujar y anotar con bolígrafo de gel blanco: <i>tu idea sobre el blu</i>.')}
 ${H2('Tu cupón de bienvenida')}
-${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> en tu carrito y obtén <b>10% de descuento</b> en tu primera compra. Además, el envío es gratis.')}
+${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> en tu carrito y obtén <b>10% de descuento</b> en tu primera compra. El envío se calcula según tu distrito.')}
 ${H2('Qué recibirás')}
 ${pasos([['Aviso antes que nadie', 'Cuando abramos un nuevo drop, te escribimos primero.'], ['Novedades y promociones', 'Solo lo importante, sin llenarte la bandeja.']])}
 <div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>${btn(BASE + '/#producto', 'Ver el notebook')}${pie(c)}`, heroImg())
@@ -105,7 +105,7 @@ exports.carritoAbandonado = (c, nombre) => ({
   html: wrap(`${H1('Tu notebook<br>sigue esperándote.')}
 ${P((nombre ? esc(String(nombre).split(/\s+/)[0]) + ', dejaste' : 'Dejaste') + ' un Bluzzo en tu carrito. Se vende por tandas y hasta agotar stock, así que no queremos que te quedes sin el tuyo.')}
 ${H2('Un empujoncito')}
-${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> y llévate <b>10% de descuento</b>. El envío es gratis y el bolígrafo de gel blanco va de regalo.')}
+${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> y llévate <b>10% de descuento</b>. El bolígrafo de gel blanco va de regalo con tu notebook.')}
 <div style="height:10px;line-height:10px;font-size:0">&nbsp;</div>${btn(BASE + '/?cupon=BIENVENIDO10#producto', 'Volver a mi carrito')}
 <p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #E6E6E6;${F};font-size:11px;line-height:1.6;color:#8A8A8A">Recibes este único recordatorio porque dejaste tu correo al iniciar una compra en Bluzzo. <a href="${exports.bajaUrl(c)}" style="color:#8A8A8A">No quiero más correos</a></p>`, heroImg())
 });

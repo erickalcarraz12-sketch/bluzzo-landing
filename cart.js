@@ -2,12 +2,12 @@
   var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:109,precioPar:218,precioPack5:0,precioNormal:109,maxPorPedido:5,
     envio:{lima:{nombre:'Lima Metropolitana',costo:0},provincia:{nombre:'Provincias (agencia Shalom)',costo:0}},
     whatsapp:'51926410751',culqiPublicKey:'',comision:{pct:4.2,fijo:0.3,igv:18}};
-  var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='lima',busy=false,cod=null;
+  var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='lima',busy=false,cod=null,dist='',resetCity=false;
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');qty=Math.max(0,Math.min(CFG.maxPorPedido,parseInt(d.qty,10)||0));if(CFG.envio[d.zona])zona=d.zona}catch(e){}}
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');qty=Math.max(0,Math.min(CFG.maxPorPedido,parseInt(d.qty,10)||0));if(CFG.envio[d.zona])zona=d.zona;dist=typeof d.dist==='string'?d.dist:''}catch(e){}}
   function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
   try{var qc=new URLSearchParams(location.search).get('cupon');if(qc)localStorage.setItem('bz_cupon',qc.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,30))}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify({qty:qty,zona:zona}))}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({qty:qty,zona:zona,dist:dist}))}catch(e){}}
   function money(n){return 'S/ '+(n%1?n.toFixed(2):n)}
   var picker=1;
   function sub(q){return q*CFG.precio}
@@ -25,7 +25,10 @@
     $$('[data-envio-prov]').forEach(function(e){e.textContent=money(CFG.envio.provincia.costo)});
   }
   function payTxt(){return PAGE?'Pagar '+money(total()):'Proceder al pago'}
-  function shipCost(){return CFG.envio[zona].costo}
+  function distMap(){return (CFG.envio.lima&&CFG.envio.lima.distritos)||{}}
+  function shipKnown(){return zona!=='lima'||(!!dist&&distMap()[dist]!=null)}
+  function shipCost(){if(zona==='lima'){var m=distMap();return dist&&m[dist]!=null?m[dist]:0}return CFG.envio[zona].costo}
+  function limaDesde(){var v=Object.keys(distMap()).map(function(k){return distMap()[k]});return v.length?Math.min.apply(null,v):0}
   function disc(){if(!cod)return 0;var st=sub(qty),d=cod.tipo==='porcentaje'?st*cod.valor/100:cod.valor;return Math.min(Math.round(d*100)/100,st)}
   function base(){return Math.round((sub(qty)-disc()+shipCost())*100)/100}
   function fee(){var c=CFG.comision;if(!c||!(c.pct>0))return 0;var k=1+(c.igv||0)/100,r=c.pct/100*k,f=(c.fijo||0)*k;return Math.ceil(((base()+f)/(1-r)-base())*100-1e-9)/100}
@@ -40,9 +43,9 @@
     var body=$('#cartBody'),foot=$('#cartFoot');if(!body)return;
     if(!qty){body.innerHTML='<div class="empty"><div class="disp" style="font-size:28px;color:#0826AA;font-weight:700">Tu carrito está vacío</div><p>Agrega tu Bluzzo y recibe un bolígrafo blanco de regalo.</p><a href="'+(PAGE?'/':'')+'#producto" class="btn" style="background:#0826AA;color:#fff" data-cart-close>Ver el notebook</a></div>';foot.style.display='none';var pp0=$('.pg-pay');if(pp0)pp0.style.display='none';return}
     foot.style.display='flex';var pp1=$('.pg-pay');if(pp1)pp1.style.display='';
-    var z='<div class="zs">';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'><b>'+(k==='lima'?'Lima':'Provincias')+'</b><small>'+(e.costo>0?money(e.costo):'Envío gratis')+'</small></label>'});z+='</div>';
+    var z='<div class="zs">';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'><b>'+(k==='lima'?'Lima':'Provincias')+'</b><small>'+(k==='lima'?(limaDesde()>0?'Desde '+money(limaDesde())+' según distrito':'Según tu distrito'):(e.costo>0?money(e.costo):'Envío gratis'))+'</small></label>'});z+='</div>';
     if(zona==='provincia')z+='<p class="zn-note">Enviamos con la agencia Shalom. Escribe abajo la oficina de Shalom donde recogerás tu pedido.</p>';
-    var keep={},kb=$('#cartForm [name="boletin"]');kb=kb&&kb.checked;$$('#cartForm [name]').forEach(function(i){if(i.type!=='radio'&&i.type!=='checkbox')keep[i.name]=i.value});
+    var keep={},kb=$('#cartForm [name="boletin"]');kb=kb&&kb.checked;$$('#cartForm [name]').forEach(function(i){if(i.type!=='radio'&&i.type!=='checkbox')keep[i.name]=i.value});if(resetCity){delete keep.ciudad;resetCity=false}
     var lines=
       '<div class="ln"><div class="th"></div><div class="in"><b>'+CFG.producto+'</b><small>Tapa dura azul · hojas lisas azul real'+(ahorro(qty)>0?'</small><small style="color:#0826AA;font-weight:600">'+(qty>=5&&CFG.precioPack5>0?'Pack de 5 por '+money(CFG.precioPack5):'Promo 2 por '+money(CFG.precioPar))+' · ahorras '+money(ahorro(qty)):'')+'</small><div style="margin-top:8px;display:flex;width:max-content" class="stp"><button type="button" data-q="-1" aria-label="Menos">−</button><span>'+qty+'</span><button type="button" data-q="1" aria-label="Más"'+(qty>=CFG.maxPorPedido?' disabled':'')+'>+</button></div><button class="lnr" type="button" data-q="-99">Quitar</button></div><div class="pr">'+money(sub(qty))+'</div></div>'+
       '<div class="ln" style="background:#EEF2FF;border-color:#EEF2FF"><div class="in"><b>Bolígrafo de gel blanco × '+qty+'</b><small>De regalo con tu notebook</small></div><div class="pr" style="color:#0826AA">Gratis</div></div>';
@@ -59,12 +62,12 @@
       '<label class="f"><input type="text" name="nombre" autocomplete="name" required placeholder=" "><span>Nombre completo</span></label>'+
       '<label class="f"><input type="tel" name="celular" autocomplete="tel" inputmode="tel" required placeholder=" "><span>Celular</span></label>'+
       '<label class="f"><input type="text" name="direccion" autocomplete="street-address" required placeholder=" "><span>'+(zona==='provincia'?'Oficina de Shalom o dirección':'Dirección')+'</span></label>'+
-      '<label class="f"><input type="text" name="ciudad" autocomplete="address-level2" placeholder=" "><span>Distrito y ciudad</span></label>'+
+      (zona==='lima'?'<label class="f"><select name="ciudad" required autocomplete="address-level2"><option value=""></option>'+Object.keys(distMap()).map(function(n){return '<option value="'+n+'"'+(n===dist?' selected':'')+'>'+n+(distMap()[n]>0?' · '+money(distMap()[n]):'')+'</option>'}).join('')+'</select><span>Distrito</span></label>':'<label class="f"><input type="text" name="ciudad" autocomplete="address-level2" placeholder=" "><span>Ciudad y departamento</span></label>')+
       '<details class="nota"><summary>Agregar una nota</summary><textarea name="notas" rows="2" placeholder="Referencia, horario, algo que debamos saber"></textarea></details></fieldset>'+
       '<fieldset class="pg-pf"><legend>Pago</legend><p class="pg-pn">Pagas con tarjeta o Yape en una ventana segura de Culqi. Aquí no guardamos los datos de tu tarjeta.</p></fieldset></form>';
     }
     Object.keys(keep).forEach(function(n){var i=$('#cartForm [name="'+n+'"]');if(i)i.value=keep[n]});var nb=$('#cartForm [name="boletin"]');if(nb)nb.checked=!!kb;
-    $('#tSub').textContent=money(sub(qty));$('#tEnv').textContent=shipCost()>0?money(shipCost()):'Gratis';var cr=$('#tComRow');if(cr){cr.style.display=fee()>0?'flex':'none';$('#tCom').textContent=money(fee())}$('#tTot').textContent=money(total());
+    $('#tSub').textContent=money(sub(qty));$('#tEnv').textContent=!shipKnown()?'Según tu distrito':(shipCost()>0?money(shipCost()):'Gratis');var cr=$('#tComRow');if(cr){cr.style.display=fee()>0?'flex':'none';$('#tCom').textContent=money(fee())}$('#tTot').textContent=money(total());
     var dr=$('#tDescRow');if(dr){dr.style.display=cod?'flex':'none';if(cod){$('#tDescL').textContent='Cupón '+cod.codigo;$('#tDesc').textContent='− '+money(disc())}}
     var ok=$('#cpnOk'),lk=$('#cpnOpen');if(ok&&lk){ok.hidden=!cod;if(cod){$('#cpnCode').textContent=cod.codigo+' aplicado';$('#cpnForm').hidden=true;$('#codeMsg').textContent=''}lk.hidden=!!cod||!$('#cpnForm').hidden}
     var ci=$('#codeIn');if(ci&&cod){ci.value=cod.codigo}
@@ -80,9 +83,9 @@
   function close(){document.body.classList.remove('cart-open')}
   function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
   function data(){var f={};$$('#cartForm [name]').forEach(function(i){if(i.type==='checkbox')f[i.name]=i.checked?'1':'';else if(i.type!=='radio')f[i.name]=i.value.trim()});return f}
-  function valid(f){if(!f.nombre)return 'Escribe tu nombre.';if((f.celular||'').replace(/\D/g,'').length<9)return 'Escribe un celular válido (9 dígitos).';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return 'Escribe un correo válido para tu comprobante.';if(!f.direccion)return 'Escribe tu dirección de entrega.';return ''}
+  function valid(f){if(!f.nombre)return 'Escribe tu nombre.';if((f.celular||'').replace(/\D/g,'').length<9)return 'Escribe un celular válido (9 dígitos).';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return 'Escribe un correo válido para tu comprobante.';if(!f.direccion)return 'Escribe tu dirección de entrega.';if(zona==='lima'&&!shipKnown())return 'Elige tu distrito para calcular el envío.';if(zona!=='lima'&&!f.ciudad)return 'Escribe tu ciudad y departamento.';return ''}
   function waText(f){var t=CFG.envio[zona],tot=total();
-    return 'Hola, quiero separar mi Bluzzo.\n\n• '+qty+' × '+CFG.producto+' (bolígrafo blanco de regalo)\n• Envío gratis: '+t.nombre+'\n• '+(cod?'Código '+cod.codigo+' (− '+money(disc())+')\n• ':'')+(fee()>0?'Cargo por pago en línea: '+money(fee())+'\n• ':'')+'Total: '+money(tot)+'\n\nNombre: '+(f.nombre||'')+'\nCelular: '+(f.celular||'')+'\nDirección: '+(f.direccion||'')+(f.ciudad?', '+f.ciudad:'')+(f.notas?'\nNotas: '+f.notas:'')}
+    return 'Hola, quiero separar mi Bluzzo.\n\n• '+qty+' × '+CFG.producto+' (bolígrafo blanco de regalo)\n• Envío '+(shipCost()>0?money(shipCost()):'gratis')+': '+t.nombre+'\n• '+(cod?'Código '+cod.codigo+' (− '+money(disc())+')\n• ':'')+(fee()>0?'Cargo por pago en línea: '+money(fee())+'\n• ':'')+'Total: '+money(tot)+'\n\nNombre: '+(f.nombre||'')+'\nCelular: '+(f.celular||'')+'\nDirección: '+(f.direccion||'')+(f.ciudad?', '+f.ciudad:'')+(f.notas?'\nNotas: '+f.notas:'')}
   function toWA(f){window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(waText(f||data())),'_blank','noopener')}
   var culqiReady=false;
   function loadCulqi(cb){
@@ -142,7 +145,7 @@
     else if(t.id==='cpnRm'){cod=null;try{localStorage.removeItem('bz_cupon')}catch(e){}$('#codeIn').value='';$('#codeMsg').textContent='';render()}
   });
   document.addEventListener('keydown',function(ev){if(ev.target&&ev.target.id==='codeIn'&&ev.key==='Enter'){ev.preventDefault();applyCode()}});
-  document.addEventListener('change',function(ev){if(ev.target.name==='zona'){zona=ev.target.value;save();render()}if(ev.target.name==='email'){var ev2=(ev.target.value||'').trim();if(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ev2)&&qty>0){var nf=$('#cartForm [name="nombre"]');try{fetch('/api/carrito',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ev2,nombre:nf?nf.value:'',qty:qty,zona:zona}),keepalive:true}).catch(function(){})}catch(e){}}}});
+  document.addEventListener('change',function(ev){if(ev.target.name==='zona'){zona=ev.target.value;dist='';resetCity=true;save();render()}if(ev.target.name==='ciudad'&&zona==='lima'){dist=ev.target.value;save();render()}if(ev.target.name==='email'){var ev2=(ev.target.value||'').trim();if(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ev2)&&qty>0){var nf=$('#cartForm [name="nombre"]');try{fetch('/api/carrito',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ev2,nombre:nf?nf.value:'',qty:qty,zona:zona}),keepalive:true}).catch(function(){})}catch(e){}}}});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();if(ev.key==='Enter'&&ev.target.id==='codeIn'){ev.preventDefault();applyCode()}});
   document.addEventListener('submit',function(ev){ev.preventDefault();pay()});
   fetch('/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch('/config.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(c){CFG=c}).catch(function(){}).then(function(){load();fillStatic();render();if(PAGE)autoCoupon()});
