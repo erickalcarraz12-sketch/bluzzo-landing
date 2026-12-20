@@ -319,3 +319,8 @@ body.cart-open .bzck{display:none!important}
 .sl-info .sl-p{display:flex;align-items:baseline;gap:14px;margin:6px 0 20px}.sl-info .sl-p b{font:800 54px/1 Figtree,sans-serif;letter-spacing:-.03em}.sl-info .sl-p s{font:500 24px Figtree,sans-serif;color:#8E8C84}@media(max-width:480px){.sl-info .sl-p b{font-size:46px}}
 
 .sl-hero2 .htxt .d4{position:relative;border:2px solid rgba(255,255,255,.7);border-radius:50%;transform:rotate(-4deg);color:#fff;display:inline-block;top:auto;right:auto;margin:0 0 26px 6px;font-size:60px;padding:8px 32px 10px;line-height:1.05;white-space:nowrap}
+
+.story h2{margin-bottom:24px}.story p{font-size:18.5px;margin:0 0 18px;max-width:520px}
+.story .sig{margin:30px 0 34px;display:flex;flex-direction:column;line-height:1}.story .sig span{font:400 26px 'Reenie Beanie',cursive;color:#555;transform:rotate(-2deg);transform-origin:left}
+.story .sig b{margin-top:2px;font:400 54px/1 'Reenie Beanie',cursive;color:#0826AA;transform:rotate(-3deg);transform-origin:left;letter-spacing:.01em}
+@media(max-width:640px){.story p{font-size:17px}.story .sig b{font-size:46px}}
