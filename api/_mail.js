@@ -41,7 +41,7 @@ const btn = (href, txt) => `<table role="presentation" cellpadding="0" cellspaci
 const paso = (n, t, d) => `<tr><td valign="top" width="44" style="padding:16px 0;border-bottom:1px solid #E6E6E6;${F};font-size:22px;font-weight:300;color:#0826AA">${n}</td><td style="padding:16px 0;border-bottom:1px solid #E6E6E6;${F};font-size:15px;line-height:1.5;color:#3A3A3A"><b style="color:#0A0A0A">${t}</b><br>${d}</td></tr>`;
 const pasos = (arr) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E6E6E6;margin:8px 0 0">${arr.map((x, i) => paso(String(i + 1).padStart(2, '0'), x[0], x[1])).join('')}</table>`;
 const bandaAzul = (t) => `<tr><td bgcolor="#0826AA" style="${AZ};padding:30px 32px 34px"><img src="${BASE}/img/logo-blanco.png" width="120" alt="Bluzzo" style="display:block;border:0;height:auto">${t ? `<div style="margin-top:34px;${F};font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffffff;opacity:.85">${t}</div>` : ''}</td></tr>`;
-const heroImg = () => `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${BASE}/img/email-hero.jpg" width="560" alt="Bluzzo. Tu idea sobre el blu." style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>`;
+const heroImg = () => bandaAzul();
 
 const wrap = (inner, top, sinWa) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
 <body style="margin:0;padding:0;background:#ffffff">
