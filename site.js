@@ -5,7 +5,7 @@
   function ready(){requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('ready')})})}
   if(d.fonts&&d.fonts.ready){var t=setTimeout(ready,900);d.fonts.ready.then(function(){clearTimeout(t);ready()})}else ready();
   // nav sólida al bajar
-  var nav=$('.nav');function onScroll(){nav.classList.toggle('solid',window.scrollY>40||b.classList.contains('menu-open'))}
+  var nav=$('.nav');function onScroll(){if(nav)nav.classList.toggle('solid',window.scrollY>40||b.classList.contains('menu-open'))}
   var mb=$('#menuBtn');if(mb){mb.addEventListener('click',function(){var o=b.classList.toggle('menu-open');mb.setAttribute('aria-expanded',o);onScroll()});$$('#mPanel a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('menu-open')})})}
   onScroll();addEventListener('scroll',onScroll,{passive:true});
   // revelados (solo fotos, garabato, pasos)

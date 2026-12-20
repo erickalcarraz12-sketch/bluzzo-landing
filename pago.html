@@ -5,15 +5,11 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/cart.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/slam.css">
+<link rel="stylesheet" href="/cart.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/slam.css"><link rel="stylesheet" href="/pago.css">
 <link rel="canonical" href="https://bluzzo-toketap.vercel.app/pago"><meta property="og:url" content="https://bluzzo-toketap.vercel.app/pago"><meta property="og:site_name" content="Bluzzo"><meta property="og:locale" content="es_PE"><meta property="og:image" content="https://bluzzo-toketap.vercel.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bluzzo: papel azul, tinta blanca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bluzzo-toketap.vercel.app/img/og.jpg"></head><body class="pago inner">
-<header class="nav sl-nav"><div class="in">
-  <a href="/" class="sl-mark" aria-label="Bluzzo, inicio"><img class="b" src="/img/marca-garabato.png" alt=""><img class="w" src="/img/marca-garabato-blanco.png" alt=""></a>
-  <a href="/" class="sl-word" aria-label="Bluzzo"><img class="b" src="/img/logo-azul.png" alt="Bluzzo"><img class="w" src="/img/logo-blanco.png" alt=""></a>
-  <nav class="links" aria-label="Principal"><a href="/#producto">TIENDA</a><a href="/#detalles">NOSOTROS</a><button type="button" class="cartbtn" data-cart-open aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt">0</span></button><button type="button" class="menubtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button></nav>
-</div><div class="mpanel" id="mPanel"><a href="/#producto">Tienda</a><a href="/#detalles">Nosotros</a><a href="/#producto" class="btn blanco">Separar mi notebook</a></div></header>
 <main id="top"><div class="pg">
-<a class="pg-back" href="/#producto">← Seguir viendo el notebook</a>
+<div class="pg-top"><a href="/" class="pg-logo" aria-label="Bluzzo, inicio"><img src="/img/logo-azul.png" alt="Bluzzo"></a><span class="pg-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro</span></div>
+<a class="pg-back" href="/#producto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Seguir viendo el notebook</a>
 <h1 class="disp pg-h">Finalizar compra</h1>
 <div class="pg-g">
 <div class="pg-l" id="cartBody"></div>
@@ -38,7 +34,9 @@
 <span class="pm pm-c" aria-label="Medios de pago aceptados"><i class="pv"><img src="/img/pay-visa.webp" alt="Visa" height="14"></i><i class="pc"><img src="/img/pay-mc.webp" alt="Mastercard" height="20"></i><i class="py"><img src="/img/pay-yape.webp" alt="Yape" height="22"></i></span>
 </footer>
 </aside>
-</div></div></main>
+</div></div>
+<div class="pg-bar" id="pgBar" hidden><div><small>Total</small><b id="barTot"></b></div><button type="button" id="barPay">Pagar ahora</button></div>
+</main>
 <footer class="sl-foot2"><div class="sl-c frow2"><nav aria-label="Pie"><a href="https://www.instagram.com/bluzzo.pe/">Instagram</a><a href="https://wa.me/51926410751">WhatsApp</a><a href="/contacto">Contacto</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/cambios">Cambios y devoluciones</a><a href="/reclamaciones">Libro de Reclamaciones</a></nav><span>Con gratitud, el equipo Bluzzo</span></div><p class="fl">© 2026 Bluzzo. Imágenes de diseño conceptual: el producto final puede tener pequeñas variaciones.</p></footer>
 <script src="/track.js" defer></script>
 <script src="/cart.js"></script>

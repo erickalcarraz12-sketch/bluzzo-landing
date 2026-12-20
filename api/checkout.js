@@ -54,7 +54,7 @@ module.exports = async (req, res) => {
     metadata: {
       ref, cantidad: String(qty), envio: zona.nombre, comision: String(comision), codigo, descuento: String(descuento),
       nombre, celular: cel, direccion: dir,
-      ciudad: txt(c.ciudad, 60), notas: txt(c.notas, 150)
+      ciudad: txt(c.ciudad, 60), notas: txt(c.notas, 250)
     },
     antifraud_details: {
       first_name: partes[0].slice(0, 50),
@@ -77,7 +77,7 @@ module.exports = async (req, res) => {
         try {
           await db.q('bluzzo_pedidos', { method: 'POST', prefer: 'return=minimal', body: {
             ref, cantidad: qty, precio_unit: dr.precio, drop_n: dr.n, descuento, envio: envioCosto, comision, total, zona: zona.nombre,
-            nombre, celular: cel, email, direccion: dir, ciudad: txt(c.ciudad, 60), notas: txt(c.notas, 150),
+            nombre, celular: cel, email, direccion: dir, ciudad: txt(c.ciudad, 60), notas: txt(c.notas, 250),
             codigo: codigo || null, culqi_id: d.id } });
           if (codigo) { const cu = await db.q('bluzzo_codigos?select=usos&codigo=eq.' + encodeURIComponent(codigo)); if (cu && cu[0]) await db.q('bluzzo_codigos?codigo=eq.' + encodeURIComponent(codigo), { method: 'PATCH', prefer: 'return=minimal', body: { usos: cu[0].usos + 1 } }); }
         } catch (e) { /* el pago ya está hecho: queda registrado en Culqi con la misma referencia */ }
