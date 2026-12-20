@@ -319,3 +319,6 @@ body.cart-open .bzck{display:none!important}
 .pg-l .zp s{font-weight:500;color:#7482AD;margin-right:4px}
 
 .sl-info .sl-p{display:flex;align-items:baseline;gap:14px;margin:6px 0 20px}.sl-info .sl-p b{font:800 54px/1 Figtree,sans-serif;letter-spacing:-.03em}.sl-info .sl-p s{font:500 24px Figtree,sans-serif;color:#8E8C84}@media(max-width:480px){.sl-info .sl-p b{font-size:46px}}
+
+.sl-hero2 .hoff{display:inline-block;margin:0 0 22px;padding:10px 18px;background:#FBF7EE;color:#0826AA;font:800 22px/1 Figtree,sans-serif;letter-spacing:-.01em}
+@media(max-width:480px){.sl-hero2 .hoff{font-size:18px;padding:9px 14px;margin-bottom:16px}}
