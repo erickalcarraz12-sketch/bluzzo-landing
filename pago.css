@@ -120,7 +120,8 @@ body.pago{
 @media(max-width:860px){
   .pg{padding:16px 16px 110px}
   .pg-top{margin-bottom:18px}
-  .pg-g{grid-template-columns:1fr;gap:20px}
+  .pg-g{grid-template-columns:minmax(0,1fr);gap:20px}
+  .pg-g>*{min-width:0}
   .pg-r{position:static;padding:22px}
   .pg-l{padding:6px 20px 26px;border-radius:20px}
   .pg-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linea);box-shadow:0 -10px 30px -12px rgba(8,38,170,.3)}
