@@ -386,3 +386,7 @@ body.pago .nav.solid .sl-mark img.w,body.pago .nav.solid .sl-word img.w{display:
 body.pago .pg-r{top:100px}
 body.pago .pg{padding-top:130px}
 @media(max-width:860px){body.pago .pg{padding-top:112px}}
+.drw .ln .th,.pg-lines .ln .th{background:#fff url(/img/cart-thumb.webp) center/cover no-repeat;box-shadow:0 2px 8px rgba(3,20,71,.2);border-radius:3px}
+.drw .ln .th:after{content:none}
+.drw .ln .th{width:62px;height:84px}
+.pg-lines .ln .th{width:52px;height:70px}
