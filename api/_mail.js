@@ -56,7 +56,7 @@ ${top || bandaAzul()}
 </table></td></tr></table></body></html>`;
 
 exports.confirmacionPedido = (p) => {
-  const prov = /provincia/i.test(p.zona || '');
+  const prov = /agencia|shalom/i.test(p.zona || '');
   const fila = (a, b, fuerte) => `<tr><td style="padding:12px 0;border-bottom:1px solid #E6E6E6;${F};font-size:14px;color:#6B6B6B">${a}</td><td style="padding:12px 0;border-bottom:1px solid #E6E6E6;text-align:right;${F};font-size:14px;font-weight:${fuerte ? 900 : 700};color:#0A0A0A">${b}</td></tr>`;
   const html = wrap(`${H1('Pago recibido,<br>' + esc((p.nombre || '').split(' ')[0]) + '.')}
 ${P('Tu notebook Bluzzo ya está reservado en el primer drop. Tu referencia es <b style="color:#0826AA">' + esc(p.ref) + '</b>: guárdala por si necesitas escribirnos.')}
@@ -66,7 +66,7 @@ ${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo
 ${H2('Qué sigue')}
 ${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
 ${H2('Datos de entrega')}
-${P(esc(p.nombre) + ' · ' + esc(p.celular) + '<br>' + esc(p.direccion) + (p.ciudad ? ', ' + esc(p.ciudad) : '') + (prov ? '<br><i>Envío a provincia únicamente por la agencia Shalom.</i>' : ''))}
+${P(esc(p.nombre) + ' · ' + esc(p.celular) + '<br>' + esc(p.direccion) + (p.ciudad ? ', ' + esc(p.ciudad) : '') + (prov ? '<br><i>Recojo en agencia Shalom: te avisamos cuando tu pedido llegue a la agencia.</i>' : ''))}
 ${btn('https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent('Hola, pagué mi Bluzzo. Referencia: ' + p.ref), 'Escribir por WhatsApp')}
 <p style="margin:22px 0 0;${F};font-size:13px"><a href="${BASE}/api/boleta?ref=${encodeURIComponent(p.ref)}&t=${exports.firma('boleta:' + p.ref)}" style="color:#0826AA;font-weight:700">Descargar comprobante (PDF)</a></p>`, bandaAzul('Reserva confirmada · ' + esc(p.ref)));
   return { subject: 'Tu reserva Bluzzo está confirmada · ' + p.ref, html };
@@ -94,7 +94,7 @@ exports.bienvenida = (c) => ({
   html: wrap(`${H1('Ya eres<br>parte de Bluzzo.')}
 ${P('Gracias por suscribirte. Bluzzo es un notebook de hojas azules tipo plano, hecho para dibujar y anotar con bolígrafo de gel blanco: <i>tu idea sobre el blu</i>.')}
 ${H2('Tu cupón de bienvenida')}
-${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> en tu carrito y obtén <b>10% de descuento</b> en tu primera compra. El envío se calcula según tu distrito.')}
+${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> en tu carrito y obtén <b>10% de descuento</b> en tu primera compra. El envío lo eliges al pagar: recojo en agencia Shalom o a domicilio.')}
 ${H2('Qué recibirás')}
 ${pasos([['Aviso antes que nadie', 'Cuando abramos un nuevo drop, te escribimos primero.'], ['Novedades y promociones', 'Solo lo importante, sin llenarte la bandeja.']])}
 <div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>${btn(BASE + '/#producto', 'Ver el notebook')}${pie(c)}`, heroImg())

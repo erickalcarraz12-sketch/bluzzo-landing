@@ -1,8 +1,8 @@
 (function(){
   var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:109,precioPar:218,precioPack5:0,precioNormal:109,maxPorPedido:5,
-    envio:{lima:{nombre:'Lima Metropolitana',costo:0},provincia:{nombre:'Provincias (agencia Shalom)',costo:0}},
+    envio:{agencia:{nombre:'Recojo en agencia Shalom',costo:15},domicilio:{nombre:'Envío a domicilio',costo:30}},
     whatsapp:'51926410751',culqiPublicKey:'',comision:{pct:4.2,fijo:0.3,igv:18}};
-  var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='lima',busy=false,cod=null,dist='',resetCity=false;
+  var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='agencia',busy=false,cod=null,dist='',resetCity=false;
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');qty=Math.max(0,Math.min(CFG.maxPorPedido,parseInt(d.qty,10)||0));if(CFG.envio[d.zona])zona=d.zona;dist=typeof d.dist==='string'?d.dist:''}catch(e){}}
   function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
@@ -21,8 +21,6 @@
     $$('[data-ahorro]').forEach(function(e){e.textContent=money(2*CFG.precio-CFG.precioPar)});
     $$('script[type="application/ld+json"]').forEach(function(s){try{var j=JSON.parse(s.textContent);if(j['@type']==='Product'&&j.offers){j.offers.price=String(CFG.precio);s.textContent=JSON.stringify(j)}}catch(e){}});
     
-    $$('[data-envio-lima]').forEach(function(e){e.textContent=money(CFG.envio.lima.costo)});
-    $$('[data-envio-prov]').forEach(function(e){e.textContent=money(CFG.envio.provincia.costo)});
   }
   function payTxt(){return PAGE?'Pagar '+money(total()):'Proceder al pago'}
   function distMap(){return (CFG.envio.lima&&CFG.envio.lima.distritos)||{}}
@@ -43,8 +41,8 @@
     var body=$('#cartBody'),foot=$('#cartFoot');if(!body)return;
     if(!qty){body.innerHTML='<div class="empty"><div class="disp" style="font-size:28px;color:#0826AA;font-weight:700">Tu carrito está vacío</div><p>Agrega tu Bluzzo y recibe un bolígrafo blanco de regalo.</p><a href="'+(PAGE?'/':'')+'#producto" class="btn" style="background:#0826AA;color:#fff" data-cart-close>Ver el notebook</a></div>';foot.style.display='none';var pp0=$('.pg-pay');if(pp0)pp0.style.display='none';return}
     foot.style.display='flex';var pp1=$('.pg-pay');if(pp1)pp1.style.display='';
-    var z='<div class="zs">';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'><b>'+(k==='lima'?'Lima':'Provincias')+'</b><small>'+(k==='lima'?(limaDesde()>0?'Desde '+money(limaDesde())+' según distrito':'Según tu distrito'):(e.costo>0?money(e.costo):'Envío gratis'))+'</small></label>'});z+='</div>';
-    if(zona==='provincia')z+='<p class="zn-note">Enviamos con la agencia Shalom. Escribe abajo la oficina de Shalom donde recogerás tu pedido.</p>';
+    var z='<div class="zs">';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'><b>'+(k==='agencia'?'Recojo en agencia Shalom':'A domicilio')+'</b><small>'+money(e.costo)+(k==='agencia'?' · Lima y provincias':' · a tu puerta')+'</small></label>'});z+='</div>';
+    if(zona==='agencia')z+='<p class="zn-note">Recoges tu pedido en la agencia de Shalom que elijas, en Lima o provincias. Escribe abajo la ciudad y la agencia.</p>';
     var keep={},kb=$('#cartForm [name="boletin"]');kb=kb&&kb.checked;$$('#cartForm [name]').forEach(function(i){if(i.type!=='radio'&&i.type!=='checkbox')keep[i.name]=i.value});if(resetCity){delete keep.ciudad;resetCity=false}
     var lines=
       '<div class="ln"><div class="th"></div><div class="in"><b>'+CFG.producto+'</b><small>Tapa dura azul · hojas lisas azul real'+(ahorro(qty)>0?'</small><small style="color:#0826AA;font-weight:600">'+(qty>=5&&CFG.precioPack5>0?'Pack de 5 por '+money(CFG.precioPack5):'Promo 2 por '+money(CFG.precioPar))+' · ahorras '+money(ahorro(qty)):'')+'</small><div style="margin-top:8px;display:flex;width:max-content" class="stp"><button type="button" data-q="-1" aria-label="Menos">−</button><span>'+qty+'</span><button type="button" data-q="1" aria-label="Más"'+(qty>=CFG.maxPorPedido?' disabled':'')+'>+</button></div><button class="lnr" type="button" data-q="-99">Quitar</button></div><div class="pr">'+money(sub(qty))+'</div></div>'+
@@ -61,8 +59,8 @@
       '<fieldset><legend>Entrega</legend>'+z+
       '<label class="f"><input type="text" name="nombre" autocomplete="name" required placeholder=" "><span>Nombre completo</span></label>'+
       '<label class="f"><input type="tel" name="celular" autocomplete="tel" inputmode="tel" required placeholder=" "><span>Celular</span></label>'+
-      '<label class="f"><input type="text" name="direccion" autocomplete="street-address" required placeholder=" "><span>'+(zona==='provincia'?'Oficina de Shalom o dirección':'Dirección')+'</span></label>'+
-      (zona==='lima'?'<label class="f"><select name="ciudad" required autocomplete="address-level2"><option value=""></option>'+Object.keys(distMap()).map(function(n){return '<option value="'+n+'"'+(n===dist?' selected':'')+'>'+n+(distMap()[n]>0?' · '+money(distMap()[n]):'')+'</option>'}).join('')+'</select><span>Distrito</span></label>':'<label class="f"><input type="text" name="ciudad" autocomplete="address-level2" placeholder=" "><span>Ciudad y departamento</span></label>')+
+      '<label class="f"><input type="text" name="direccion" autocomplete="street-address" required placeholder=" "><span>'+(zona==='agencia'?'Agencia Shalom donde recogerás':'Dirección de entrega')+'</span></label>'+
+      (zona==='lima'?'<label class="f"><select name="ciudad" required autocomplete="address-level2"><option value=""></option>'+Object.keys(distMap()).map(function(n){return '<option value="'+n+'"'+(n===dist?' selected':'')+'>'+n+(distMap()[n]>0?' · '+money(distMap()[n]):'')+'</option>'}).join('')+'</select><span>Distrito</span></label>':'<label class="f"><input type="text" name="ciudad" autocomplete="address-level2" placeholder=" "><span>'+(zona==='agencia'?'Ciudad y departamento':'Distrito y ciudad')+'</span></label>')+
       '<details class="nota"><summary>Agregar una nota</summary><textarea name="notas" rows="2" placeholder="Referencia, horario, algo que debamos saber"></textarea></details></fieldset>'+
       '<fieldset class="pg-pf"><legend>Pago</legend><p class="pg-pn">Pagas con tarjeta o Yape en una ventana segura de Culqi. Aquí no guardamos los datos de tu tarjeta.</p></fieldset></form>';
     }
@@ -83,7 +81,7 @@
   function close(){document.body.classList.remove('cart-open')}
   function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
   function data(){var f={};$$('#cartForm [name]').forEach(function(i){if(i.type==='checkbox')f[i.name]=i.checked?'1':'';else if(i.type!=='radio')f[i.name]=i.value.trim()});return f}
-  function valid(f){if(!f.nombre)return 'Escribe tu nombre.';if((f.celular||'').replace(/\D/g,'').length<9)return 'Escribe un celular válido (9 dígitos).';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return 'Escribe un correo válido para tu comprobante.';if(!f.direccion)return 'Escribe tu dirección de entrega.';if(zona==='lima'&&!shipKnown())return 'Elige tu distrito para calcular el envío.';if(zona!=='lima'&&!f.ciudad)return 'Escribe tu ciudad y departamento.';return ''}
+  function valid(f){if(!f.nombre)return 'Escribe tu nombre.';if((f.celular||'').replace(/\D/g,'').length<9)return 'Escribe un celular válido (9 dígitos).';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return 'Escribe un correo válido para tu comprobante.';if(!f.direccion)return 'Escribe tu dirección de entrega.';if(zona==='lima'&&!shipKnown())return 'Elige tu distrito para calcular el envío.';if(!f.ciudad)return zona==='agencia'?'Escribe la ciudad y departamento donde recogerás.':'Escribe tu distrito y ciudad.';return ''}
   function waText(f){var t=CFG.envio[zona],tot=total();
     return 'Hola, quiero separar mi Bluzzo.\n\n• '+qty+' × '+CFG.producto+' (bolígrafo blanco de regalo)\n• Envío '+(shipCost()>0?money(shipCost()):'gratis')+': '+t.nombre+'\n• '+(cod?'Código '+cod.codigo+' (− '+money(disc())+')\n• ':'')+(fee()>0?'Cargo por pago en línea: '+money(fee())+'\n• ':'')+'Total: '+money(tot)+'\n\nNombre: '+(f.nombre||'')+'\nCelular: '+(f.celular||'')+'\nDirección: '+(f.direccion||'')+(f.ciudad?', '+f.ciudad:'')+(f.notas?'\nNotas: '+f.notas:'')}
   function toWA(f){window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(waText(f||data())),'_blank','noopener')}
