@@ -52,14 +52,14 @@
       body.innerHTML=
       '<form id="cartForm" novalidate>'+
       '<fieldset><legend>Contacto</legend>'+
-      '<label class="f">Correo<input type="email" name="email" autocomplete="email" inputmode="email" required></label>'+
+      '<label class="f"><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder=" "><span>Correo</span></label>'+
       '<label class="chk"><input type="checkbox" name="boletin"><span>Quiero recibir novedades y nuevos drops por correo.</span></label>'+
       '<small class="rec">Si no terminas tu compra, te escribiremos un solo recordatorio.</small></fieldset>'+
       '<fieldset><legend>Entrega</legend>'+z+
-      '<label class="f">Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>'+
-      '<label class="f">Celular<input type="tel" name="celular" autocomplete="tel" inputmode="tel" required></label>'+
-      '<label class="f">'+(zona==='provincia'?'Oficina de Shalom o dirección':'Dirección')+'<input type="text" name="direccion" autocomplete="street-address" required></label>'+
-      '<label class="f">Distrito y ciudad<input type="text" name="ciudad" autocomplete="address-level2"></label>'+
+      '<label class="f"><input type="text" name="nombre" autocomplete="name" required placeholder=" "><span>Nombre completo</span></label>'+
+      '<label class="f"><input type="tel" name="celular" autocomplete="tel" inputmode="tel" required placeholder=" "><span>Celular</span></label>'+
+      '<label class="f"><input type="text" name="direccion" autocomplete="street-address" required placeholder=" "><span>'+(zona==='provincia'?'Oficina de Shalom o dirección':'Dirección')+'</span></label>'+
+      '<label class="f"><input type="text" name="ciudad" autocomplete="address-level2" placeholder=" "><span>Distrito y ciudad</span></label>'+
       '<details class="nota"><summary>Agregar una nota</summary><textarea name="notas" rows="2" placeholder="Referencia, horario, algo que debamos saber"></textarea></details></fieldset>'+
       '<fieldset class="pg-pf"><legend>Pago</legend><p class="pg-pn">Pagas con tarjeta o Yape en una ventana segura de Culqi. Aquí no guardamos los datos de tu tarjeta.</p></fieldset></form>';
     }
