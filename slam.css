@@ -195,7 +195,7 @@ main#top{max-width:none;border:0;background:transparent}
 .fl{max-width:1200px;margin:0 auto;padding:0 28px 28px;font:400 12px Figtree;color:#777}
 @media(max-width:900px){
  .sl-hero2{padding:110px 0 60px;min-height:0}.hgrid{grid-template-columns:1fr;gap:36px}.hfr{justify-self:center;max-width:380px}
- .d1{font-size:22px}.sl-hero2 .htxt .d2{font-size:38px;padding:4px 22px 6px;margin-bottom:18px}.d3{display:none}
+ .d1{font-size:22px}.sl-hero2 .d2{font-size:34px;right:4%;top:258px;padding:2px 18px 4px}.sl-hero2 .htxt .d4{font-size:38px;padding:4px 22px 6px;margin-bottom:18px}.d3{display:none}
  .agrid{grid-template-columns:1fr;gap:36px}.frow{grid-template-columns:repeat(2,1fr)}.sl-prod{margin:60px 16px 0}.sl-about{padding:70px 0}
 }
 /* v5.1 fixes */
@@ -320,4 +320,4 @@ body.cart-open .bzck{display:none!important}
 
 .sl-info .sl-p{display:flex;align-items:baseline;gap:14px;margin:6px 0 20px}.sl-info .sl-p b{font:800 54px/1 Figtree,sans-serif;letter-spacing:-.03em}.sl-info .sl-p s{font:500 24px Figtree,sans-serif;color:#8E8C84}@media(max-width:480px){.sl-info .sl-p b{font-size:46px}}
 
-.sl-hero2 .htxt .d2{position:relative;display:inline-block;top:auto;right:auto;margin:0 0 26px 6px;font-size:60px;padding:8px 32px 10px;line-height:1.05;white-space:nowrap}
+.sl-hero2 .htxt .d4{position:relative;border:2px solid rgba(255,255,255,.7);border-radius:50%;transform:rotate(-4deg);color:#fff;display:inline-block;top:auto;right:auto;margin:0 0 26px 6px;font-size:60px;padding:8px 32px 10px;line-height:1.05;white-space:nowrap}
