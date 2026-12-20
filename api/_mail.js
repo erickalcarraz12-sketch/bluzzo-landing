@@ -41,9 +41,9 @@ const btn = (href, txt) => `<table role="presentation" cellpadding="0" cellspaci
 const paso = (n, t, d) => `<tr><td valign="top" width="44" style="padding:16px 0;border-bottom:1px solid #E6E6E6;${F};font-size:22px;font-weight:300;color:#0826AA">${n}</td><td style="padding:16px 0;border-bottom:1px solid #E6E6E6;${F};font-size:15px;line-height:1.5;color:#3A3A3A"><b style="color:#0A0A0A">${t}</b><br>${d}</td></tr>`;
 const pasos = (arr) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E6E6E6;margin:8px 0 0">${arr.map((x, i) => paso(String(i + 1).padStart(2, '0'), x[0], x[1])).join('')}</table>`;
 const bandaAzul = (t) => `<tr><td bgcolor="#0826AA" style="${AZ};padding:30px 32px 34px"><img src="${BASE}/img/logo-blanco.png" width="120" alt="Bluzzo" style="display:block;border:0;height:auto">${t ? `<div style="margin-top:34px;${F};font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffffff;opacity:.85">${t}</div>` : ''}</td></tr>`;
-const heroImg = () => `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${BASE}/img/og.jpg" width="560" alt="Bluzzo. Papel azul. Tinta blanca." style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>`;
+const heroImg = () => `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${BASE}/img/email-hero.jpg" width="560" alt="Bluzzo. Tu idea sobre el blu." style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>`;
 
-const wrap = (inner, top) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
+const wrap = (inner, top, sinWa) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
 <body style="margin:0;padding:0;background:#ffffff">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;${F};color:#0A0A0A">
@@ -51,7 +51,7 @@ ${top || bandaAzul()}
 <tr><td style="padding:40px 32px 36px;background:#ffffff">${inner}</td></tr>
 <tr><td style="padding:26px 32px 36px;border-top:1px solid #E6E6E6;text-align:left;${F};font-size:11px;line-height:1.9;letter-spacing:.12em;text-transform:uppercase;color:#6B6B6B">
   <img src="${BASE}/img/logo-azul.png" width="84" alt="Bluzzo" style="display:block;border:0;height:auto;margin:0 0 14px">
-  <a href="https://www.instagram.com/bluzzo.pe" style="color:#0A0A0A;text-decoration:none;font-weight:700">Instagram</a> &nbsp;&nbsp; <a href="https://wa.me/${cfg.whatsapp}" style="color:#0A0A0A;text-decoration:none;font-weight:700">WhatsApp</a> &nbsp;&nbsp; <a href="${BASE}" style="color:#0A0A0A;text-decoration:none;font-weight:700">Tienda</a><br>Bluzzo · Lima, Perú
+  <a href="https://www.instagram.com/bluzzo.pe" style="color:#0A0A0A;text-decoration:none;font-weight:700">Instagram</a>${sinWa ? '' : ` &nbsp;&nbsp; <a href="https://wa.me/${cfg.whatsapp}" style="color:#0A0A0A;text-decoration:none;font-weight:700">WhatsApp</a>`} &nbsp;&nbsp; <a href="${BASE}" style="color:#0A0A0A;text-decoration:none;font-weight:700">Tienda</a><br>Bluzzo · Lima, Perú
 </td></tr>
 </table></td></tr></table></body></html>`;
 
@@ -64,11 +64,11 @@ ${H2('Tu pedido')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #0A0A0A;margin-top:8px">
 ${fila('Notebooks', esc(p.cantidad) + ' × ' + esc(cfg.producto))}${fila('Regalo', 'Bolígrafo de gel blanco por notebook')}${fila('Envío', esc(p.zona) + ' · ' + (Number(p.envio) > 0 ? money(p.envio) : 'gratis'))}${p.descuento ? fila('Descuento', '− ' + money(p.descuento)) : ''}${p.comision > 0 ? fila('Cargo por pago en línea', money(p.comision)) : ''}${fila('Entrega estimada', esc(cfg.entrega))}${fila('Total pagado', money(p.total), true)}</table>
 ${H2('Qué sigue')}
-${pasos([['Confirmamos tu dirección', 'Te escribimos por WhatsApp para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
+${pasos([['Confirmamos tu dirección', 'Pronto nos comunicaremos contigo para verificar tus datos de entrega.'], ['Producimos tu notebook', 'Se imprime el lote del primer drop.'], ['Te avisamos cuando sale', 'Recibes el aviso de envío y listo: a dibujar tu idea sobre el blu.']])}
 ${H2('Datos de entrega')}
 ${P(esc(p.nombre) + ' · ' + esc(p.celular) + '<br>' + esc(p.direccion) + (p.ciudad ? ', ' + esc(p.ciudad) : '') + (prov ? '<br><i>Recojo en agencia Shalom: te avisamos cuando tu pedido llegue a la agencia.</i>' : ''))}
-${btn('https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent('Hola, pagué mi Bluzzo. Referencia: ' + p.ref), 'Escribir por WhatsApp')}
-<p style="margin:22px 0 0;${F};font-size:13px"><a href="${BASE}/api/boleta?ref=${encodeURIComponent(p.ref)}&t=${exports.firma('boleta:' + p.ref)}" style="color:#0826AA;font-weight:700">Descargar comprobante (PDF)</a></p>`, bandaAzul('Reserva confirmada · ' + esc(p.ref)));
+${P('<b style="color:#0A0A0A">Pronto nos comunicaremos contigo</b> para confirmar tu dirección y coordinar la entrega de tu notebook.')}
+<p style="margin:22px 0 0;${F};font-size:13px"><a href="${BASE}/api/boleta?ref=${encodeURIComponent(p.ref)}&t=${exports.firma('boleta:' + p.ref)}" style="color:#0826AA;font-weight:700">Descargar comprobante (PDF)</a></p>`, bandaAzul('Reserva confirmada · ' + esc(p.ref)), true);
   return { subject: 'Tu reserva Bluzzo está confirmada · ' + p.ref, html };
 };
 

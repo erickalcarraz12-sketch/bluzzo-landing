@@ -142,7 +142,7 @@
     });
   }
   function showThanks(s){
-    var t={ok:'<b>¡Pago recibido!</b> Tu notebook Bluzzo quedó reservado. Te escribimos por WhatsApp para coordinar la entrega.'}[s];if(!t)return;
+    var t={ok:'<b>¡Pago recibido!</b> Tu notebook Bluzzo quedó reservado. Pronto nos comunicaremos contigo para coordinar la entrega.'}[s];if(!t)return;
     var d=document.createElement('div');d.className='thx';d.innerHTML=t+'<button type="button">Cerrar</button>';document.body.appendChild(d);
     d.querySelector('button').onclick=function(){d.remove()};
   }
