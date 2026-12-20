@@ -382,5 +382,7 @@ body.pago .nav.solid .cartbtn{background:transparent;border-color:#fff;color:#ff
 body.pago .nav.solid .menubtn i{background:#fff!important}
 body.pago .nav.solid .sl-mark img.b,body.pago .nav.solid .sl-word img.b{display:none}
 body.pago .nav.solid .sl-mark img.w,body.pago .nav.solid .sl-word img.w{display:block}
-body.pago .pg{padding-top:36px}
+
 body.pago .pg-r{top:100px}
+body.pago .pg{padding-top:130px}
+@media(max-width:860px){body.pago .pg{padding-top:112px}}
