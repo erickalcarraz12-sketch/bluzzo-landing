@@ -1,6 +1,6 @@
 {
   "producto": "Bluzzo Blueprint Notebook A5",
-  "precio": 109,
+  "precio": 99,
   "maxPorPedido": 5,
   "envio": {
     "agencia": {
@@ -16,10 +16,10 @@
   "culqiPublicKey": "pk_live_ybMkjHKafPEgAQPy",
   "supabaseUrl": "https://aqevmqkciboytdbmyzfj.supabase.co",
   "cuposTotal": 100,
-  "precioPar": 218,
+  "precioPar": 198,
   "precioPack5": 0,
   "metaPixelId": "1667689598388769",
-  "precioNormal": 109,
+  "precioNormal": 99,
   "proveedor": {
     "nombre": "Bluzzo",
     "ruc": "",
