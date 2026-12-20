@@ -375,3 +375,12 @@ body.pago .sl-nav{background:#0826AA!important;position:fixed}
 .pg-pay .pay{border-radius:12px!important;height:56px}
 .pg-pay .pm i{border-radius:8px}
 .pg-back{font-weight:500}
+body.pago .nav,body.pago .nav.solid{position:sticky;top:0;background:#0826AA!important;border-bottom:0;color:#fff!important}
+body.pago .nav .in,body.pago .nav.solid .in{height:76px}
+body.pago .nav.solid .links a:not(.btn){color:#fff}
+body.pago .nav.solid .cartbtn{background:transparent;border-color:#fff;color:#fff}
+body.pago .nav.solid .menubtn i{background:#fff!important}
+body.pago .nav.solid .sl-mark img.b,body.pago .nav.solid .sl-word img.b{display:none}
+body.pago .nav.solid .sl-mark img.w,body.pago .nav.solid .sl-word img.w{display:block}
+body.pago .pg{padding-top:36px}
+body.pago .pg-r{top:100px}
