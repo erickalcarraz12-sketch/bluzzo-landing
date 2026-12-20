@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
   const dir = txt(c.direccion, 100);
   if (!token || !email || !(qty >= 1 && qty <= dr.maxPorPedido) || !zona) return res.status(400).json({ error: 'pedido_invalido' });
   if (!nombre || cel.length < 9 || !dir) return res.status(400).json({ error: 'datos_incompletos' });
-  const envioCosto = zona.costo; // el costo sale siempre de config.json, no del navegador
+  const envioCosto = (cfg.envioGratisDesde > 0 && qty >= cfg.envioGratisDesde) ? 0 : zona.costo; // sale siempre de config.json, no del navegador
 
   const subtotal = db.subtotalD(dr, qty);
   if (dr.pausado) return res.status(409).json({ error: 'agotado', mensaje: 'Nuevo drop pronto: por ahora no se puede reservar. Déjanos tu correo y te avisamos primero.' });

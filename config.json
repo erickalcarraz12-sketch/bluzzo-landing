@@ -16,10 +16,11 @@
   "culqiPublicKey": "pk_live_ybMkjHKafPEgAQPy",
   "supabaseUrl": "https://aqevmqkciboytdbmyzfj.supabase.co",
   "cuposTotal": 100,
-  "precioPar": 198,
+  "precioPar": 169,
   "precioPack5": 0,
   "metaPixelId": "1667689598388769",
   "precioNormal": 99,
+  "envioGratisDesde": 2,
   "proveedor": {
     "nombre": "Bluzzo",
     "ruc": "",

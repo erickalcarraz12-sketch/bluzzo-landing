@@ -1,5 +1,5 @@
 (function(){
-  var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:99,precioPar:198,precioPack5:0,precioNormal:99,maxPorPedido:5,
+  var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:99,precioPar:169,precioPack5:0,precioNormal:99,envioGratisDesde:2,maxPorPedido:5,
     envio:{agencia:{nombre:'Recojo en agencia Shalom',costo:15},domicilio:{nombre:'Envío a domicilio',costo:30}},
     whatsapp:'51926410751',culqiPublicKey:'',comision:{pct:4.2,fijo:0.3,igv:18}};
   var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='agencia',busy=false,cod=null,dist='',resetCity=false;
@@ -10,7 +10,8 @@
   function save(){try{localStorage.setItem(KEY,JSON.stringify({qty:qty,zona:zona,dist:dist}))}catch(e){}}
   function money(n){return 'S/ '+(n%1?n.toFixed(2):n)}
   var picker=1;
-  function sub(q){return q*CFG.precio}
+  function sub(q){var t=0,p5=CFG.precioPack5||0;if(p5>0){t+=Math.floor(q/5)*p5;q%=5}return t+Math.floor(q/2)*(CFG.precioPar||CFG.precio*2)+(q%2)*CFG.precio}
+  function free(){return CFG.envioGratisDesde>0&&qty>=CFG.envioGratisDesde}
   function ahorro(q){return CFG.precio*q-sub(q)}
   function fillStatic(){
     $$('[data-price]').forEach(function(e){e.textContent=money(CFG.precio)});
@@ -25,7 +26,7 @@
   function payTxt(){return PAGE?'Pagar '+money(total()):'Proceder al pago'}
   function distMap(){return (CFG.envio.lima&&CFG.envio.lima.distritos)||{}}
   function shipKnown(){return zona!=='lima'||(!!dist&&distMap()[dist]!=null)}
-  function shipCost(){if(zona==='lima'){var m=distMap();return dist&&m[dist]!=null?m[dist]:0}return CFG.envio[zona].costo}
+  function shipCost(){return free()?0:CFG.envio[zona].costo}
   function limaDesde(){var v=Object.keys(distMap()).map(function(k){return distMap()[k]});return v.length?Math.min.apply(null,v):0}
   function disc(){if(!cod)return 0;var st=sub(qty),d=cod.tipo==='porcentaje'?st*cod.valor/100:cod.valor;return Math.min(Math.round(d*100)/100,st)}
   function base(){return Math.round((sub(qty)-disc()+shipCost())*100)/100}
@@ -44,12 +45,12 @@
     foot.style.display='flex';var pp1=$('.pg-pay');if(pp1)pp1.style.display='';
     var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
     var IC={agencia:SV+'<path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',domicilio:SV+'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>'};
-    var z='<div class="zs" role="radiogroup" aria-label="Forma de entrega">';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'><i class="zi">'+IC[k]+'</i><span class="zt"><b>'+(k==='agencia'?'Recojo en agencia Shalom':'A domicilio')+'</b><small>'+(k==='agencia'?'Lima y provincias':'Te lo llevamos a tu puerta')+'</small></span><span class="zp">'+money(e.costo)+'</span><em class="zk" aria-hidden="true"></em></label>'});z+='</div>';
+    var z='<div class="zs" role="radiogroup" aria-label="Forma de entrega">';Object.keys(CFG.envio).forEach(function(k){var e=CFG.envio[k];z+='<label class="zn'+(k===zona?' on':'')+'"><input type="radio" name="zona" value="'+k+'"'+(k===zona?' checked':'')+'><i class="zi">'+IC[k]+'</i><span class="zt"><b>'+(k==='agencia'?'Recojo en agencia Shalom':'A domicilio')+'</b><small>'+(k==='agencia'?'Lima y provincias':'Te lo llevamos a tu puerta')+'</small></span><span class="zp">'+(free()?'<s>'+money(e.costo)+'</s> Gratis':money(e.costo))+'</span><em class="zk" aria-hidden="true"></em></label>'});z+='</div>';
     if(zona==='agencia')z+='<p class="zn-note">'+SV+'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Recoges tu pedido en la agencia de Shalom que elijas. Escribe abajo la ciudad y el nombre de la agencia.</span></p>';
     var keep={},kb=$('#cartForm [name="boletin"]');kb=kb&&kb.checked;$$('#cartForm [name]').forEach(function(i){if(i.type!=='radio'&&i.type!=='checkbox')keep[i.name]=i.value});if(resetCity){delete keep.ciudad;resetCity=false}
     var lines=
-      '<div class="ln"><div class="th"></div><div class="in"><b>'+CFG.producto+'</b><small>Tapa dura azul · hojas lisas azul real'+(ahorro(qty)>0?'</small><small style="color:#0826AA;font-weight:600">'+(qty>=5&&CFG.precioPack5>0?'Pack de 5 por '+money(CFG.precioPack5):'Promo 2 por '+money(CFG.precioPar))+' · ahorras '+money(ahorro(qty)):'')+'</small><div style="margin-top:8px;display:flex;width:max-content" class="stp"><button type="button" data-q="-1" aria-label="Menos">−</button><span>'+qty+'</span><button type="button" data-q="1" aria-label="Más"'+(qty>=CFG.maxPorPedido?' disabled':'')+'>+</button></div><button class="lnr" type="button" data-q="-99">Quitar</button></div><div class="pr">'+money(sub(qty))+'</div></div>'+
-      '<div class="ln gift" style="background:#EEF2FF;border-color:#EEF2FF"><div class="in"><b>Bolígrafo de gel blanco × '+qty+'</b><small>De regalo con tu notebook</small></div><div class="pr" style="color:#0826AA">Gratis</div></div>';
+      '<div class="ln"><div class="th"></div><div class="in"><b>'+CFG.producto+'</b><small>Tapa dura azul · hojas lisas azul real'+(ahorro(qty)>0?'</small><small style="color:#0826AA;font-weight:600">'+(qty>=5&&CFG.precioPack5>0?'Pack de 5 por '+money(CFG.precioPack5):'Promo 2 por '+money(CFG.precioPar))+' · ahorras '+money(ahorro(qty))+(free()?' · envío gratis':''):'')+'</small><div style="margin-top:8px;display:flex;width:max-content" class="stp"><button type="button" data-q="-1" aria-label="Menos">−</button><span>'+qty+'</span><button type="button" data-q="1" aria-label="Más"'+(qty>=CFG.maxPorPedido?' disabled':'')+'>+</button></div><button class="lnr" type="button" data-q="-99">Quitar</button></div><div class="pr">'+money(sub(qty))+'</div></div>'+
+      (qty===1&&CFG.envioGratisDesde>1&&CFG.precioPar?'<button type="button" class="nudge" data-q="1">+ Agrega otro: llévate 2 por '+money(CFG.precioPar)+' y el envío es gratis</button>':'')+'<div class="ln gift" style="background:#EEF2FF;border-color:#EEF2FF"><div class="in"><b>Bolígrafo de gel blanco × '+qty+'</b><small>De regalo con tu notebook</small></div><div class="pr" style="color:#0826AA">Gratis</div></div>';
     if(!PAGE){body.innerHTML=lines}
     else{
       var sl=$('#sumLines');if(sl)sl.innerHTML=lines;
