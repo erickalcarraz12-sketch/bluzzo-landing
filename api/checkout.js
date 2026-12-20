@@ -81,6 +81,7 @@ module.exports = async (req, res) => {
           if (codigo) { const cu = await db.q('bluzzo_codigos?select=usos&codigo=eq.' + encodeURIComponent(codigo)); if (cu && cu[0]) await db.q('bluzzo_codigos?codigo=eq.' + encodeURIComponent(codigo), { method: 'PATCH', prefer: 'return=minimal', body: { usos: cu[0].usos + 1 } }); }
         } catch (e) { /* el pago ya está hecho: queda registrado en Culqi con la misma referencia */ }
       }
+      if (db.ok()) { try { await db.q('bluzzo_carritos?correo=eq.' + encodeURIComponent(email.toLowerCase()), { method: 'PATCH', prefer: 'return=minimal', body: { comprado: true } }); } catch (e) { /* ignorar */ } }
       if (db.ok() && String(c.boletin) === '1') { // suscripción marcada por el cliente en el formulario
         try {
           const nuevo = await db.q('bluzzo_suscriptores?on_conflict=correo', { method: 'POST', prefer: 'resolution=ignore-duplicates,return=representation', body: { correo: email.toLowerCase(), origen: 'compra' } });

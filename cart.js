@@ -53,6 +53,7 @@
       '<label class="f">'+(zona==='provincia'?'Oficina de Shalom o dirección':'Dirección')+'<input type="text" name="direccion" autocomplete="street-address" required></label>'+
       '<label class="f">Distrito y ciudad<input type="text" name="ciudad" autocomplete="address-level2"></label>'+
       '<details class="nota"><summary>Agregar una nota</summary><textarea name="notas" rows="2" placeholder="Referencia, horario, algo que debamos saber"></textarea></details>'+
+      '<small class="rec">Si no terminas tu compra, te escribiremos un solo recordatorio.</small>'+
       '<label class="chk"><input type="checkbox" name="boletin"><span>Quiero recibir novedades y nuevos drops por correo.</span></label></fieldset></form>';
     Object.keys(keep).forEach(function(n){var i=$('#cartForm [name="'+n+'"]');if(i)i.value=keep[n]});var nb=$('#cartForm [name="boletin"]');if(nb)nb.checked=!!kb;
     $('#tSub').textContent=money(sub(qty));$('#tEnv').textContent=shipCost()>0?money(shipCost()):'Gratis';var cr=$('#tComRow');if(cr){cr.style.display=fee()>0?'flex':'none';$('#tCom').textContent=money(fee())}$('#tTot').textContent=money(total());
@@ -132,7 +133,7 @@
     else if(t.id==='cpnRm'){cod=null;try{localStorage.removeItem('bz_cupon')}catch(e){}$('#codeIn').value='';$('#codeMsg').textContent='';render()}
   });
   document.addEventListener('keydown',function(ev){if(ev.target&&ev.target.id==='codeIn'&&ev.key==='Enter'){ev.preventDefault();applyCode()}});
-  document.addEventListener('change',function(ev){if(ev.target.name==='zona'){zona=ev.target.value;save();render()}});
+  document.addEventListener('change',function(ev){if(ev.target.name==='zona'){zona=ev.target.value;save();render()}if(ev.target.name==='email'){var ev2=(ev.target.value||'').trim();if(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ev2)&&qty>0){var nf=$('#cartForm [name="nombre"]');try{fetch('/api/carrito',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ev2,nombre:nf?nf.value:'',qty:qty,zona:zona}),keepalive:true}).catch(function(){})}catch(e){}}}});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();if(ev.key==='Enter'&&ev.target.id==='codeIn'){ev.preventDefault();applyCode()}});
   document.addEventListener('submit',function(ev){ev.preventDefault();pay()});
   fetch('/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch('/config.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(c){CFG=c}).catch(function(){}).then(function(){load();fillStatic();render()});
