@@ -324,3 +324,5 @@ body.cart-open .bzck{display:none!important}
 .story .sig{margin:30px 0 34px;display:flex;flex-direction:column;line-height:1}.story .sig span{font:400 26px 'Reenie Beanie',cursive;color:#555;transform:rotate(-2deg);transform-origin:left}
 .story .sig b{margin-top:2px;font:400 54px/1 'Reenie Beanie',cursive;color:#0826AA;transform:rotate(-3deg);transform-origin:left;letter-spacing:.01em}
 @media(max-width:640px){.story p{font-size:17px}.story .sig b{font-size:46px}}
+
+.sl-follow{padding:30px 0 90px}.sl-follow .fsub{font:400 19px/1.5 Figtree,sans-serif;color:#333;margin:0 0 22px}
