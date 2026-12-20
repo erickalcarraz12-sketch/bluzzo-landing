@@ -150,6 +150,7 @@ main#top{max-width:none;border:0;background:transparent}
 .cream:hover{background:#fff}
 .hfr{margin:0;padding:10px;outline:2px solid rgba(255,255,255,.85);outline-offset:0;transform:rotate(.6deg);max-width:470px;justify-self:end;background:transparent}
 .hfr img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.hfr video{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#0b0b0b}
 /* tarjetas */
 .sl-cards{padding:110px 0 40px}
 .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
