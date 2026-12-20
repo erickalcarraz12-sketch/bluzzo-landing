@@ -1,5 +1,5 @@
 (function(){
-  var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:99,precioPar:169,precioPack5:0,precioNormal:99,envioGratisDesde:2,maxPorPedido:5,
+  var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:99,precioPar:169,precioPack5:0,precioNormal:129,envioGratisDesde:2,maxPorPedido:5,
     envio:{agencia:{nombre:'Recojo en agencia Shalom',costo:15},domicilio:{nombre:'Envío a domicilio',costo:30}},
     whatsapp:'51926410751',culqiPublicKey:'',comision:{pct:4.2,fijo:0.3,igv:18}};
   var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='agencia',busy=false,cod=null,dist='',resetCity=false;
@@ -37,9 +37,10 @@
     var cb=$('.cartbtn');if(cb){cb.classList.toggle('has',qty>0);$('.cnt',cb).textContent=qty}
     var pk=$('#packs');if(pk){
       var ops=[1,2];if(CFG.precioPack5>0&&CFG.precioPack5<5*CFG.precio)ops.push(5);ops=ops.filter(function(n){return n<=CFG.maxPorPedido});if(ops.indexOf(picker)<0)picker=1;
-      pk.innerHTML=ops.map(function(n){var s=sub(n),a=ahorro(n),on=n===picker;
-        return '<button type="button" role="radio" aria-checked="'+on+'" class="pk'+(on?' on':'')+'" data-pack="'+n+'">'+(n===ops[ops.length-1]&&n>=5?'<em class="pkb">MAYOR AHORRO</em>':'')+'<i class="pkr"></i><span class="pkn">'+n+' unidad'+(n>1?'es':'')+'</span>'+(a>0?'<span class="pks">Ahorras '+money(a)+'</span>':'')+'<span class="pkp"><b>'+money(s)+'</b>'+(a>0?'<s>'+money(CFG.precio*n)+'</s>':'<small>Precio unitario</small>')+'</span></button>'}).join('');
-      var bb=$('#packBtn');if(bb)bb.textContent='Agregar '+picker+' unidad'+(picker>1?'es':'')+' al carrito · '+money(sub(picker))}
+      var nm=CFG.precioNormal>CFG.precio?CFG.precioNormal:CFG.precio;
+      pk.innerHTML=ops.map(function(n){var s=sub(n),ref=nm*n,pc=ref>s?Math.round((1-s/ref)*100):0,on=n===picker;
+        return '<button type="button" role="radio" aria-checked="'+on+'" class="opt'+(on?' on':'')+'" data-pack="'+n+'">'+'<i class="ok"></i><span class="ot"><b>'+n+' notebook'+(n>1?'s':'')+'</b><small>'+(n>=2&&CFG.envioGratisDesde>0&&n>=CFG.envioGratisDesde?'Envío gratis · bolígrafo de regalo en cada uno':'Con bolígrafo de gel blanco de regalo')+'</small></span><span class="op"><b>'+money(s)+'</b>'+(ref>s?'<s>'+money(ref)+'</s>':'')+'</span></button>'}).join('');
+      var bb=$('#packBtn');if(bb)bb.textContent='Agregar al carrito · '+money(sub(picker))}
     var body=$('#cartBody'),foot=$('#cartFoot');if(!body)return;
     if(!qty){body.innerHTML='<div class="empty"><div class="disp" style="font-size:28px;color:#0826AA;font-weight:700">Tu carrito está vacío</div><p>Agrega tu Bluzzo y recibe un bolígrafo blanco de regalo.</p><a href="'+(PAGE?'/':'')+'#producto" class="btn" style="background:#0826AA;color:#fff" data-cart-close>Ver el notebook</a></div>';foot.style.display='none';var pp0=$('.pg-pay');if(pp0)pp0.style.display='none';return}
     foot.style.display='flex';var pp1=$('.pg-pay');if(pp1)pp1.style.display='';
