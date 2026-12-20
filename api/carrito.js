@@ -2,6 +2,7 @@
 const db = require('./_db');
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') return require('./_carritos_cron')(req, res); // la tarea diaria de Vercel entra por aquí
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const b = db.body(req);
   const correo = db.txt(b.email, 100).toLowerCase();
