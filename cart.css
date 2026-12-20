@@ -64,3 +64,6 @@ body.cart-open{overflow:hidden}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:1.4;color:#2B3A66;cursor:pointer}.chk input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:#0826AA}
 
 .drw .rec{display:block;margin:-2px 0 2px;font:400 12.5px Figtree,sans-serif;color:#666}
+
+html.pay-lock,html.pay-lock body{overflow:hidden!important;height:100%;touch-action:none;overscroll-behavior:none}
+html,body{max-width:100%;overflow-x:clip}

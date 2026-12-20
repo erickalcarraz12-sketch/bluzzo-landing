@@ -85,7 +85,9 @@
   function autoCoupon(){try{var sc=localStorage.getItem('bz_cupon');var ci=$('#codeIn');if(sc&&!cod&&qty&&ci){ci.value=sc;applyCode()}}catch(e){}}
   function open(){document.body.classList.add('cart-open');render();autoCoupon()}
   function close(){document.body.classList.remove('cart-open')}
-  function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
+  function lockPay(){var h=document.documentElement;h.classList.add('pay-lock');var seen=0,miss=0,n=0,t=setInterval(function(){n++;var fr=[].slice.call(document.querySelectorAll('iframe')).some(function(i){var r=i.getBoundingClientRect();return /culqi/i.test(i.src||i.id||i.name||'')&&r.width>50&&r.height>50});if(fr){seen=1;miss=0}else if(seen||n>24){miss++}if(miss>=3||n>1500){clearInterval(t);unlockPay()}},400)}
+function unlockPay(){document.documentElement.classList.remove('pay-lock')}
+function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
   function data(){var f={};$$('#cartForm [name]').forEach(function(i){if(i.type==='checkbox')f[i.name]=i.checked?'1':'';else if(i.type!=='radio')f[i.name]=i.value.trim()});f.nombre=[f.nombre1,f.nombre2,f.apellidos].filter(Boolean).join(' ');f.notas=[f.referencia?'Ref: '+f.referencia:'',f.notas||''].filter(Boolean).join(' | ');return f}
   var bad='';
   function valid(f){bad='';
@@ -115,7 +117,7 @@
     if(!window.Culqi)return;
     if(Culqi.token){
       var tk=Culqi.token,f=pending||data();
-      msg('Confirmando tu pago…',true);try{Culqi.close()}catch(e){}
+      msg('Confirmando tu pago…',true);try{Culqi.close()}catch(e){}unlockPay();
       fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk.id,email:tk.email||f.email,qty:qty,zona:zona,codigo:cod?cod.codigo:'',cliente:f,ck:(function(){try{return localStorage.getItem('bzc')==='1'?'1':'0'}catch(e){return'0'}})(),fbp:ck('_fbp'),fbc:ck('_fbc')})})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
       .then(function(x){
@@ -126,7 +128,7 @@
         msg((x.d&&x.d.mensaje)||'No pudimos procesar el pago. Revisa tus datos o escríbenos por WhatsApp.')})
       .catch(function(){resetBtn();msg('No pudimos confirmar el pago. Si te cobraron, escríbenos por WhatsApp.')});
     }else if(Culqi.error){
-      resetBtn();msg(Culqi.error.user_message||'No se pudo procesar la tarjeta.');
+      unlockPay();resetBtn();msg(Culqi.error.user_message||'No se pudo procesar la tarjeta.');
     }
   };
   function pay(){
@@ -138,7 +140,7 @@
       Culqi.publicKey=CFG.culqiPublicKey;
       Culqi.settings({title:'Bluzzo',currency:'PEN',amount:Math.round(total()*100),description:qty+' × '+CFG.producto});
       Culqi.options({lang:'es',modal:true,installments:false,paymentMethods:{tarjeta:true,yape:true,bancaMovil:false,agente:false,billetera:false,cuotealo:false},style:{logo:'https://bluzzo-toketap.vercel.app/img/icon-192.png',bannerColor:'#0826AA',buttonBackground:'#111111',buttonText:'Pagar',buttonTextColor:'#FFFFFF',priceColor:'#0826AA',menuColor:'#0826AA',linksColor:'#0826AA'}});
-      try{Culqi.open()}catch(e){msg('No se pudo abrir el pago ('+(e&&e.message||'error')+'). Prueba de nuevo o coordina por WhatsApp.')}resetBtn();
+      lockPay();try{Culqi.open()}catch(e){unlockPay();msg('No se pudo abrir el pago ('+(e&&e.message||'error')+'). Prueba de nuevo o coordina por WhatsApp.')}resetBtn();
     });
   }
   function showThanks(s){
