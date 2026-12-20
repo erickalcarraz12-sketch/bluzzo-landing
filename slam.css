@@ -394,3 +394,12 @@ body.pago .pg{padding-top:130px}
 .pg-l .f select:focus{outline:0;border-color:#0826AA;box-shadow:0 0 0 3px rgba(8,38,170,.18)}
 .pg-l .f select:focus+span,.pg-l .f select:valid+span{top:17px;transform:translateY(-50%);font-size:12px;color:#555}
 .pg-l .f select:focus+span{color:#0826AA}
+
+/* /pago: sin banner azul arriba, enlace a agencias Shalom */
+body.pago .nav,body.pago .sl-nav{display:none!important}
+body.pago .pg{padding-top:36px}
+body.pago .pg-r{top:24px}
+@media(max-width:860px){body.pago .pg{padding-top:24px}}
+.pg-l .f .ver-ag{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:600 13px Figtree,sans-serif;color:#0826AA;text-decoration:underline;white-space:nowrap}
+.pg-l .f:has(.ver-ag) input{padding-right:200px}
+@media(max-width:560px){.pg-l .f .ver-ag{position:static;transform:none;display:block;padding:8px 4px 0}.pg-l .f:has(.ver-ag) input{padding-right:14px}}
