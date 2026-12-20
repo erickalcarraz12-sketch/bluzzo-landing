@@ -137,7 +137,7 @@
       if(err||!window.Culqi){resetBtn();msg('No se pudo cargar la ventana de pago de Culqi. Si usas Brave u otro bloqueador, desactívalo para este sitio y vuelve a intentar, o usa «Prefiero coordinar por WhatsApp».');return}
       Culqi.publicKey=CFG.culqiPublicKey;
       Culqi.settings({title:'Bluzzo',currency:'PEN',amount:Math.round(total()*100),description:qty+' × '+CFG.producto});
-      Culqi.options({lang:'es',modal:true,installments:false,paymentMethods:{tarjeta:true,yape:true,bancaMovil:false,agente:false,billetera:false,cuotealo:false}});
+      Culqi.options({lang:'es',modal:true,installments:false,paymentMethods:{tarjeta:true,yape:true,bancaMovil:false,agente:false,billetera:false,cuotealo:false},style:{logo:'https://bluzzo-toketap.vercel.app/img/logo-blanco.png',bannerColor:'#0826AA',buttonBackground:'#111111',buttonText:'Pagar',buttonTextColor:'#FFFFFF',priceColor:'#0826AA',menuColor:'#0826AA',linksColor:'#0826AA'}});
       try{Culqi.open()}catch(e){msg('No se pudo abrir el pago ('+(e&&e.message||'error')+'). Prueba de nuevo o coordina por WhatsApp.')}resetBtn();
     });
   }
