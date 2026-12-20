@@ -82,7 +82,7 @@ function pdf(p) {
     // Mensaje
     doc.roundedRect(M, y, W - 2 * M, 70, 12).fill(CLARO);
     doc.fillColor(MARINO).font('Helvetica-Bold').fontSize(12).text('Gracias por reservar tu Bluzzo.', M + 18, y + 14);
-    doc.fillColor(GRIS).font('Helvetica').fontSize(10).text('Te escribiremos por WhatsApp para confirmar tu dirección y avisarte cuando tu pedido esté en camino. Sigue a @bluzzo.pe y sube una historia con tu Bluzzo para participar en el sorteo mensual.', M + 18, y + 32, { width: W - 2 * M - 36 });
+    doc.fillColor(GRIS).font('Helvetica').fontSize(10).text('Te escribiremos por WhatsApp para confirmar tu dirección y avisarte cuando tu pedido esté en camino. Sigue a @bluzzo.pe y súbenos una historia con tu Bluzzo.', M + 18, y + 32, { width: W - 2 * M - 36 });
 
     // Pie
     const pr = cfg.proveedor || {};

@@ -96,7 +96,7 @@ ${P('Gracias por suscribirte. Bluzzo es un notebook de hojas azules tipo plano, 
 ${H2('Tu cupón de bienvenida')}
 ${P('Usa el código <b style="font-size:20px;letter-spacing:1px">BIENVENIDO10</b> en tu carrito y obtén <b>10% de descuento</b> en tu primera compra. Además, el envío es gratis.')}
 ${H2('Qué recibirás')}
-${pasos([['Aviso antes que nadie', 'Cuando abramos un nuevo drop, te escribimos primero.'], ['Novedades y promociones', 'Solo lo importante, sin llenarte la bandeja.'], ['Sorteo mensual', 'Participas en el sorteo de @bluzzo.pe.']])}
+${pasos([['Aviso antes que nadie', 'Cuando abramos un nuevo drop, te escribimos primero.'], ['Novedades y promociones', 'Solo lo importante, sin llenarte la bandeja.']])}
 <div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>${btn(BASE + '/#producto', 'Ver el notebook')}${pie(c)}`, heroImg())
 });
 
