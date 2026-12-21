@@ -64,13 +64,13 @@ var MK={w:900,h:673,sw:57.0,pad:18.9,p:["M116 95L112 98L109 101L106 104L102 107L
   }
   // ---- versión 2 ----
   root.classList.add('bzi2');
-  el.innerHTML='<div class="lw">'+LG+'</div><div class="sl">'+CH+'<i class="pen"></i><svg class="ul" viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M198 4C100 13 45 3 2 9"/></svg></div>';
+  el.innerHTML='<div class="lw">'+LG.replace('logo-blanco.png','logo-blanco-solo.png')+'</div><div class="sl">'+CH+'<i class="pen"></i><svg class="ul" viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M198 4C100 13 45 3 2 9"/></svg></div>';
   root.classList.add('bzi-lock');root.appendChild(el);
   function navLogo(){
     var c=document.querySelectorAll('img[src*="logo-blanco"],img[src*="logo-azul"]');
     for(var i=0;i<c.length;i++){var m=c[i];if(el.contains(m))continue;
       var r=m.getBoundingClientRect(),s=getComputedStyle(m);
-      if(r.width>20&&r.top>=-5&&r.top<140&&s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>.5)return /blanco/.test(m.getAttribute('src'))?r:null}
+      if(r.width>20&&r.top>=-5&&r.top<140&&s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>.5)return /blanco/.test(m.getAttribute('src'))?{left:r.left,top:r.top,width:r.width,height:r.height*152/196}:null}
     return null}
   function finish(){setTimeout(function(){el.remove();root.classList.remove('bzi2','bzi-in')},400)}
   function fly(){
