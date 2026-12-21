@@ -1,0 +1,45 @@
+html.bzi-lock,html.bzi-lock body{overflow:hidden!important}
+#bzi{position:fixed;inset:0;z-index:99999;background:#0826AA;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bzi.out{opacity:0;transition:opacity .55s ease;pointer-events:none}
+#bzi img.lg{width:min(300px,62vw);height:auto;display:block}
+#bzi .sl{font-family:'Reenie Beanie','Caveat',cursive;font-size:clamp(34px,8vw,46px);line-height:1;margin-top:14px}
+
+/* 1 · Se escribe sola */
+#bzi.v1 .lg{clip-path:inset(0 100% 0 0);animation:w1 1.2s cubic-bezier(.5,.05,.3,1) .25s forwards}
+#bzi.v1 .sl{clip-path:inset(0 100% 0 0);animation:w1 1.3s cubic-bezier(.5,.05,.3,1) 1.35s forwards}
+@keyframes w1{to{clip-path:inset(0 0 0 0)}}
+
+/* 2 · El notebook se abre */
+#bzi.v2{background:transparent;perspective:1900px;align-items:stretch;justify-content:stretch}
+#bzi.v2 .cv{position:absolute;inset:0;background:#0826AA;transform-origin:left center;transform-style:preserve-3d;animation:o2 1.5s cubic-bezier(.65,0,.25,1) .75s forwards;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:12px 0 40px rgba(0,10,60,.45)}
+#bzi.v2 .band{position:absolute;top:0;bottom:0;right:11%;width:14px;background:#111}
+#bzi.v2 .shade{position:absolute;inset:0;background:rgba(0,10,60,.55);animation:s2 1.5s ease .75s forwards}
+@keyframes o2{to{transform:rotateY(-124deg)}}
+@keyframes s2{to{opacity:0}}
+
+/* 3 · Del plano a la tienda */
+#bzi.v3 svg{width:min(360px,80vw);height:auto;overflow:visible}
+#bzi.v3 .st{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:d3 .9s cubic-bezier(.45,.05,.3,1) forwards}
+#bzi.v3 .tx{fill:#fff;font:600 11px 'Figtree',sans-serif;letter-spacing:.08em;opacity:0;animation:f3 .5s ease forwards}
+#bzi.v3 .lg{opacity:0;animation:f3 .7s ease 2.1s forwards;margin-top:26px;width:min(200px,50vw)}
+@keyframes d3{to{stroke-dashoffset:0}}
+@keyframes f3{to{opacity:1}}
+
+/* 4 · Cortina azul */
+#bzi.v4{background:#0826AA;border-radius:0 0 50% 50%/0 0 7vh 7vh;animation:c4 1s cubic-bezier(.76,0,.24,1) 1.25s forwards}
+#bzi.v4 .lg{opacity:0;animation:f4 .6s ease .15s forwards}
+@keyframes f4{to{opacity:1}}
+@keyframes c4{to{transform:translateY(-104%)}}
+#bzi.v4.out{opacity:1;transition:none}
+
+/* 5 · Titular que se revela (sin pantalla encima) */
+html.bzi5 .sl-hero2 h1{visibility:hidden}
+html.bzi5 .sl-hero2 h1.go{visibility:visible}
+html.bzi5 .sl-hero2 h1 .w{display:inline-block;white-space:nowrap}
+html.bzi5 .sl-hero2 h1 .c{display:inline-block;opacity:0;transform:translateY(.55em);animation:c5 .75s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*38ms + .35s)}
+html.bzi5 .sl-hero2 .hsub,html.bzi5 .sl-hero2 .hdrop,html.bzi5 .sl-hero2 .cream{opacity:0;animation:f5 .8s ease 1.5s forwards}
+html.bzi5 .sl-hero2 .hfr video{animation:z5 2.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes c5{to{opacity:1;transform:none}}
+@keyframes f5{to{opacity:1}}
+@keyframes z5{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#bzi{display:none}}
