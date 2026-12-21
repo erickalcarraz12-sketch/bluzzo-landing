@@ -1,23 +1,30 @@
-// Animación de entrada. Hoy solo se ve con ?intro=1..5 (para probar). Para activar una por defecto: DEFAULT = n
+// Animación de entrada. Hoy solo se ve con ?intro=1 o ?intro=3 (para probar). Para activar una por defecto: DEFAULT = n
 (function(){
-  var DEFAULT=0,q=new URLSearchParams(location.search),p=parseInt(q.get('intro'),10),forced=p>=1&&p<=5,v=forced?p:DEFAULT;
+  var DEFAULT=0,q=new URLSearchParams(location.search),p=parseInt(q.get('intro'),10),forced=p===1||p===3,v=forced?p:DEFAULT;
   if(!v)return;
   try{if(!forced&&sessionStorage.getItem('bzi'))return;sessionStorage.setItem('bzi','1')}catch(e){}
   if(!forced&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var root=document.documentElement,LG='<img class="lg" src="/img/logo-blanco.png" alt="Bluzzo">';
-  if(v===5){root.classList.add('bzi5');
-    var go=function(){var h=document.querySelector('.sl-hero2 h1');if(!h)return;var i=0,out='';
-      h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map(function(l){return l.split(' ').map(function(w){return '<span class="w">'+w.split('').map(function(c){return '<span class="c" style="--i:'+(i++)+'">'+c+'</span>'}).join('')+'</span>'}).join(' ')}).join('<br>');
-      h.classList.add('go');setTimeout(function(){root.classList.remove('bzi5')},3800)};
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();return}
   var el=document.createElement('div');el.id='bzi';el.className='v'+v;el.setAttribute('aria-hidden','true');
-  var H={1:LG+'<div class="sl">Tu idea sobre el blu</div>',
-    2:'<div class="cv">'+LG+'<div class="sl">Tu idea sobre el blu</div><i class="band"></i></div><div class="shade"></div>',
-    3:'<svg viewBox="0 0 240 250" aria-hidden="true"><g><path class="st" pathLength="1" style="animation-delay:.2s" d="M70 40h100a4 4 0 0 1 4 4v170a4 4 0 0 1-4 4H70a4 4 0 0 1-4-4V44a4 4 0 0 1 4-4z"/><path class="st" pathLength="1" style="animation-delay:.9s" d="M148 40v178"/><path class="st" pathLength="1" style="animation-delay:1.15s" d="M66 22h108M66 17v10M174 17v10"/><path class="st" pathLength="1" style="animation-delay:1.35s" d="M42 40v178M37 40h10M37 218h10"/><circle class="st" pathLength="1" style="animation-delay:1.6s" cx="118" cy="130" r="22"/></g><text class="tx" style="animation-delay:1.8s" x="120" y="13" text-anchor="middle">14,8 cm</text><text class="tx" style="animation-delay:1.9s" x="30" y="132" text-anchor="middle" transform="rotate(-90 30 132)">21 cm</text></svg>'+LG,
-    4:LG};
+  var SL='Tu idea sobre el blu',CH=SL.split('').map(function(c,i){return '<span class="ch" style="--i:'+i+'">'+c+'</span>'}).join('');
+  function P(d,t,x){return '<path class="st '+(x||'')+'" pathLength="1" style="animation-delay:'+t+'s" d="'+d+'"/>'}
+  var H={1:LG+'<div class="sl">'+CH+'<svg class="ul" viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9C45 3 100 13 198 4"/></svg></div>',
+    3:'<svg viewBox="0 0 260 260" aria-hidden="true">'
+      +'<rect class="fl" x="60" y="44" width="120" height="176" rx="5"/>'
+      +P('M65 44h110a5 5 0 0 1 5 5v166a5 5 0 0 1-5 5H65a5 5 0 0 1-5-5V49a5 5 0 0 1 5-5z',.15,'th')
+      +P('M74 44v176',.75)+P('M80 44v176',.85)
+      +P('M158 44v176M164 44v176',1.0)
+      +P('M60 66h8M60 86h8M60 106h8M60 126h8M60 146h8M60 166h8M60 186h8M60 206h8',1.2)
+      +P('M200 70a4 4 0 0 1 8 0v118l-4 12-4-12z',1.35,'th')+P('M200 84h8',1.7)
+      +P('M60 28h120M60 23v10M180 23v10',1.5,'dm')
+      +P('M38 44v176M33 44h10M33 220h10',1.65,'dm')
+      +'<text class="tx" style="animation-delay:1.9s" x="120" y="17" text-anchor="middle">14,8 cm</text>'
+      +'<text class="tx" style="animation-delay:2s" x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">21 cm</text>'
+      +'<image class="lgi" href="/img/logo-blanco.png" x="89" y="123.3" width="62" height="17.4" preserveAspectRatio="xMidYMid meet"/>'
+      +'</svg>',};
   el.innerHTML=H[v];
-  var T={1:3000,2:2500,3:3300,4:2400}[v],done=false;
+  var T={1:4300,3:4000}[v],done=false;
   function end(){if(done)return;done=true;el.classList.add('out');root.classList.remove('bzi-lock');setTimeout(function(){el.remove()},650)}
   root.classList.add('bzi-lock');root.appendChild(el);
-  el.addEventListener('click',end);setTimeout(end,T);setTimeout(end,6000);
+  el.addEventListener('click',end);setTimeout(end,T);setTimeout(end,7500);
 })();
