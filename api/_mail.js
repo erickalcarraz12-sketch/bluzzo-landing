@@ -83,7 +83,7 @@ exports.wrapPublic = (inner) => wrap(inner);
 
 // ---- Boletín: bienvenida y avisos masivos, con enlace de baja ----
 const crypto = require('crypto');
-const BASE = (cfg.siteUrl || 'https://bluzzo-toketap.vercel.app').replace(/\/$/, '');
+const BASE = (cfg.siteUrl || 'https://bluzzo.shop').replace(/\/$/, '');
 const firma = (c) => crypto.createHmac('sha256', process.env.SUPABASE_SERVICE_KEY || 'x').update(String(c).toLowerCase()).digest('hex').slice(0, 32);
 exports.firma = firma;
 exports.bajaUrl = (c) => BASE + '/api/suscribir?c=' + encodeURIComponent(c) + '&t=' + firma(c);

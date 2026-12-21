@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /gracias
 Disallow: /api/
 
-Sitemap: https://bluzzo-toketap.vercel.app/sitemap.xml
+Sitemap: https://bluzzo.shop/sitemap.xml
