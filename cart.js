@@ -8,6 +8,13 @@
   function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
   try{var qc=new URLSearchParams(location.search).get('cupon');if(qc)localStorage.setItem('bz_cupon',qc.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,30))}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify({qty:qty,zona:zona,dist:dist}))}catch(e){}}
+  var LOC=null;
+  function locTxt(n){try{return '≈ '+new Intl.NumberFormat(undefined,{style:'currency',currency:LOC.moneda,maximumFractionDigits:LOC.tasa>20?0:2,currencyDisplay:'code'}).format(n*LOC.tasa)}catch(e){return ''}}
+  function addLoc(){
+    if(!LOC||!LOC.tasa)return;
+    $$('[data-price],#tSub,#tTot,#barTot,.opt .op>b,.ln .pr').forEach(function(e){var m=/S\/\s*([\d.]+)/.exec(e.textContent);if(m)e.setAttribute('data-loc',locTxt(parseFloat(m[1])))});
+    var tt=$('#tTot');if(tt&&!$('#locNote')){var n=document.createElement('p');n.id='locNote';n.className='loc-note';n.textContent='Los precios en tu moneda son referenciales. El cobro se hace en soles (PEN) y tu banco hace la conversión.';tt.parentNode.parentNode.appendChild(n)}
+  }
   function money(n){return 'S/ '+(n%1?n.toFixed(2):n)}
   var picker=1;
   function sub(q){var t=0,p5=CFG.precioPack5||0;if(p5>0){t+=Math.floor(q/5)*p5;q%=5}return t+Math.floor(q/2)*(CFG.precioPar||CFG.precio*2)+(q%2)*CFG.precio}
@@ -20,6 +27,7 @@
     $$('[data-par]').forEach(function(e){e.textContent=money(CFG.precioPar)});
     var p5=CFG.precioPack5||0;$$('[data-pack5]').forEach(function(e){e.textContent=money(p5)});$$('[data-ahorro5]').forEach(function(e){e.textContent=money(5*CFG.precio-p5)});$$('.pack5').forEach(function(e){e.hidden=!(p5>0&&p5<5*CFG.precio)});
     $$('[data-ahorro]').forEach(function(e){e.textContent=money(2*CFG.precio-CFG.precioPar)});
+    addLoc();
     $$('script[type="application/ld+json"]').forEach(function(s){try{var j=JSON.parse(s.textContent);if(j['@type']==='Product'&&j.offers){j.offers.price=String(CFG.precio);s.textContent=JSON.stringify(j)}}catch(e){}});
     
   }
@@ -77,6 +85,7 @@
     var ci=$('#codeIn');if(ci&&cod){ci.value=cod.codigo}
     var pb=$('#cartPay');if(pb&&!busy)pb.textContent=payTxt();var bt=$('#barTot');if(bt){bt.textContent=money(total());var bw=$('#pgBar');if(bw)bw.hidden=!qty}
   }
+  var _r=render;render=function(){_r.apply(this,arguments);addLoc()};
   function setQty(n){qty=Math.max(0,Math.min(CFG.maxPorPedido,n));save();render()}
   function applyCode(){var i=$('#codeIn'),m=$('#codeMsg'),v=(i.value||'').trim();if(!v){cod=null;render();m.textContent='';return}
     m.textContent='Validando…';m.className='cm';
@@ -168,5 +177,6 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
   document.addEventListener('submit',function(ev){ev.preventDefault();pay()});
   fetch('/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch('/config.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(c){CFG=c}).catch(function(){}).then(function(){load();fillStatic();render();if(PAGE)autoCoupon()});
   load();fillStatic();render();
+  fetch('/api/config?geo=1',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(g){if(g&&g.tasa){LOC=g;addLoc()}}).catch(function(){});
   if(PAGE&&window.IntersectionObserver){var pb0=$('#cartPay'),bar0=$('#pgBar');if(pb0&&bar0)new IntersectionObserver(function(es){bar0.classList.toggle('off',es[0].isIntersecting)}).observe(pb0)}
 })();
