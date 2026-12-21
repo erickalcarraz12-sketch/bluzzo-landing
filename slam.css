@@ -326,3 +326,36 @@ body.cart-open .bzck{display:none!important}
 @media(max-width:640px){.story p{font-size:17px}.story .sig b{font-size:46px}}
 
 @media(max-width:480px){.pm{gap:6px}.pm i{min-width:48px;padding:0 8px}}
+
+/* Acordeones: detalles de la libreta y preguntas */
+.sl-info .acc{border-top:1px solid var(--sl-line)}
+.sl-info .acc+.acc{border-top:0}
+.sl-info .acc:last-of-type{border-bottom:1px solid var(--sl-line)}
+.sl-info .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;font:500 22px Figtree,sans-serif;letter-spacing:.005em;transition:color .25s;-webkit-tap-highlight-color:transparent}
+.sl-info .acc>summary::-webkit-details-marker{display:none}
+.sl-info .acc>summary:hover{color:#0826AA}
+.sl-info .acc>summary:focus-visible{outline:2px solid #0826AA;outline-offset:4px}
+.acc-i{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #cfcdc4;transition:transform .55s cubic-bezier(.3,1.5,.5,1),background-color .3s,border-color .3s}
+.acc-i::before,.acc-i::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%);border-radius:1px}
+.acc-i::before{width:12px;height:1.8px}.acc-i::after{width:1.8px;height:12px;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+.sl-info .acc>summary:hover .acc-i{border-color:#0826AA}
+.acc.is-open>summary .acc-i{transform:rotate(180deg);background:#0826AA;border-color:#0826AA;color:#fff}
+.acc.is-open>summary .acc-i::after{transform:translate(-50%,-50%) scaleY(0)}
+.acc>.resp{overflow:hidden}
+.acc>.resp>.sl-spec{padding-bottom:24px}
+.acc .sl-spec div:first-child{border-top:0}
+.acc .sl-spec div:last-child{border-bottom:0}
+.acc>.resp>.sl-faq{padding-bottom:10px}
+.acc .sl-faq details:first-child{border-top:0}.acc .sl-faq details:last-child{border-bottom:0}
+/* preguntas internas: mismo lenguaje */
+.sl-faq summary::after{content:"";flex:none;width:14px;height:14px;font-size:0;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.sl-faq details[open] summary::after{content:"";transform:none}
+.sl-faq details.is-open>summary::after{transform:rotate(135deg)}
+.sl-faq summary{align-items:center;transition:color .25s}.sl-faq summary:hover{color:#0826AA}
+.sl-faq details>.resp{overflow:hidden}
+/* entrada escalonada de lo que hay dentro */
+@keyframes accRow{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.acc.is-open .sl-spec div,.acc.is-open .sl-faq>details{animation:accRow .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms + .12s)}
+.sl-spec div:nth-child(2),.sl-faq>details:nth-child(2){--i:1}.sl-spec div:nth-child(3),.sl-faq>details:nth-child(3){--i:2}.sl-spec div:nth-child(4),.sl-faq>details:nth-child(4){--i:3}.sl-spec div:nth-child(5),.sl-faq>details:nth-child(5){--i:4}.sl-spec div:nth-child(6){--i:5}.sl-spec div:nth-child(7){--i:6}.sl-spec div:nth-child(8){--i:7}
+@media (max-width:640px){.sl-info .acc>summary{font-size:20px;padding:20px 0}}
+@media (prefers-reduced-motion:reduce){.acc.is-open .sl-spec div,.acc.is-open .sl-faq>details{animation:none}.acc-i,.acc-i::after,.sl-faq summary::after{transition:none}}
