@@ -48,4 +48,18 @@ html.bzi2.bzi-in .sl-hero2 .hsub{--k:3}
 html.bzi2.bzi-in .sl-hero2 .cream{--k:4}
 @keyframes in2{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes in2f{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+/* 3 · Se traza el garabato por toda la pantalla */
+#bzi.v3{display:block;transition:background .8s ease .12s}
+#bzi.v3 .mk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;will-change:transform}
+#bzi.v3 .sg{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+#bzi.v3.go .sg{animation:sg3 var(--d,1s) cubic-bezier(.4,.1,.5,1) var(--t,0s) forwards}
+@keyframes sg3{0%{opacity:0}2%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+#bzi.v3 .full{opacity:0}
+#bzi.v3.fly .full,#bzi.v3.full-in .full{opacity:1;transition:opacity .35s}
+#bzi.v3 .pn{fill:#9fd0ff;opacity:0;filter:blur(3px)}
+#bzi.v3 .pn2{fill:#fff;opacity:0}
+#bzi.v3.fly{background:transparent;pointer-events:none}
+#bzi.v3.fly .mk{transition:transform .95s cubic-bezier(.7,0,.2,1)}
+#bzi.v3.fade .mk{opacity:0;transition:opacity .6s}
+#bzi.v3 .pn,#bzi.v3 .pn2{transition:none}
 @media (prefers-reduced-motion:reduce){#bzi{display:none}}
