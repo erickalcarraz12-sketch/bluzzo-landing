@@ -104,11 +104,13 @@ a{text-decoration:none;color:inherit}
 
 <section class="sl-prod" id="producto">
   <div class="sl-gal" id="slGal">
-    <div class="sl-stagewrap"><div class="sl-stage"><img id="slMain" src="/img/sl-g2.webp" alt="Notebook Bluzzo azul con elástico negro"></div>
-    <div class="sl-count"><button type="button" id="slPrev" aria-label="Foto anterior">‹</button><span id="slNum">1 / 5</span><button type="button" id="slNext" aria-label="Foto siguiente">›</button></div></div>
+    <div class="sl-stagewrap"><div class="sl-stage"><img id="slMain" src="/img/sl-portada.webp" alt="Portada del notebook Bluzzo: tapa azul con el logo, elástico negro y portalápiz"></div>
+    <div class="sl-count"><button type="button" id="slPrev" aria-label="Foto anterior">‹</button><span id="slNum">1 / 7</span><button type="button" id="slNext" aria-label="Foto siguiente">›</button></div></div>
     <div class="sl-thumbs">
-      <button type="button" class="on" data-src="/img/sl-g2.webp"><img src="/img/sl-g2.webp" alt=""></button>
-      <button type="button" data-src="/img/sl-g3.webp"><img src="/img/sl-g3.webp" alt=""></button>
+      <button type="button" class="on" data-src="/img/sl-portada.webp"><img src="/img/sl-portada.webp" alt="Portada del notebook Bluzzo: tapa azul con el logo, elástico negro y portalápiz"></button>
+      <button type="button" data-src="/img/sl-contra.webp"><img src="/img/sl-contra.webp" alt="Contraportada del notebook Bluzzo con la frase Todo gran plano empezó como un garabato" loading="lazy"></button>
+      <button type="button" data-src="/img/sl-abierto.webp"><img src="/img/sl-abierto.webp" alt="Notebook Bluzzo abierto con apuntes y planos en tinta blanca sobre hojas azules" loading="lazy"></button>
+      <button type="button" data-src="/img/sl-g2.webp"><img src="/img/sl-g2.webp" alt="Notebook Bluzzo azul con elástico negro" loading="lazy"></button>
       <button type="button" data-src="/img/sl-cafe-matcha.webp"><img src="/img/sl-cafe-matcha.webp" alt="Notebook Bluzzo abierto con planos en tinta blanca sobre una mesa de café" loading="lazy"></button>
       <button type="button" data-src="/img/sl-parque.webp"><img src="/img/sl-parque.webp" alt="Dibujo de árboles en tinta blanca sobre las hojas azules, en un parque" loading="lazy"></button>
       <button type="button" data-src="/img/sl-contratapa.webp"><img src="/img/sl-contratapa.webp" alt="Contratapa del notebook Bluzzo con la frase Todo gran plano empezó como un garabato" loading="lazy"></button>
@@ -161,11 +163,11 @@ a{text-decoration:none;color:inherit}
 
 <section class="sec comunidad hielo" id="comunidad" hidden><div class="wrap"><h2 class="disp">Comunidad Bluzzo.</h2><p class="lead">Así se ve el blu en manos de quienes ya lo usan. Sube tu historia con <b>@bluzzo.pe</b> y aparece aquí.</p><div class="cgal" id="cgal"></div></div></section>
 <section class="sec prueba claro" id="prueba" hidden><div class="wrap"><h2 class="disp">Lo que dicen.</h2><div class="tgrid" id="tgrid"></div></div></section>
-</main><script>(function(){var m=document.getElementById('slMain');if(!m)return;var stage=m.parentNode,t=[].slice.call(document.querySelectorAll('.sl-thumbs button')),i=0,n=document.getElementById('slNum'),EASE='transform .7s cubic-bezier(.22,1,.36,1)';
+</main><script>(function(){var m=document.getElementById('slMain');if(!m)return;var stage=m.parentNode,t=[].slice.call(document.querySelectorAll('.sl-thumbs button')),i=0,n=document.getElementById('slNum'),EASE='transform .7s cubic-bezier(.22,1,.36,1),opacity .7s ease';
 function go(k){var ni=(k+t.length)%t.length;if(ni===i)return;var dir=(k>i||(i===t.length-1&&ni===0))&&!(i===0&&ni===t.length-1)?1:-1;
 [].slice.call(stage.querySelectorAll('img')).forEach(function(x){if(x!==m)x.remove()});
-var old=m,nw=new Image();nw.alt=t[ni].querySelector('img').alt||old.alt;nw.src=t[ni].dataset.src;nw.style.transition='none';nw.style.transform='translateX('+(dir*100)+'%)';stage.appendChild(nw);
-function run(){nw.getBoundingClientRect();nw.style.transition=EASE;old.style.transition=EASE;nw.style.transform='translateX(0)';old.style.transform='translateX('+(-dir*32)+'%)';
+var old=m,nw=new Image();nw.alt=t[ni].querySelector('img').alt||old.alt;nw.src=t[ni].dataset.src;nw.style.transition='none';nw.style.transform='translateX('+(dir*100)+'%)';nw.style.opacity='1';stage.appendChild(nw);
+function run(){nw.getBoundingClientRect();nw.style.transition=EASE;old.style.transition=EASE;nw.style.transform='translateX(0)';old.style.transform='translateX('+(-dir*32)+'%)';old.style.opacity='.45';
 setTimeout(function(){old.remove();nw.id='slMain';nw.style.transition='';nw.style.transform='';m=nw},720)}
 old.removeAttribute('id');i=ni;if(nw.complete)run();else{nw.onload=run;nw.onerror=run}
 t.forEach(function(b,j){b.classList.toggle('on',j===i)});n.textContent=(i+1)+' / '+t.length}

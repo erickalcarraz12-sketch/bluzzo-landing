@@ -48,7 +48,11 @@
       var nm=CFG.precioNormal>CFG.precio?CFG.precioNormal:CFG.precio;
       pk.innerHTML=ops.map(function(n){var s=sub(n),ref=nm*n,pc=ref>s?Math.round((1-s/ref)*100):0,on=n===picker;
         return '<button type="button" role="radio" aria-checked="'+on+'" class="opt'+(on?' on':'')+'" data-pack="'+n+'">'+'<i class="ok"></i><span class="ot"><b>'+n+' notebook'+(n>1?'s':'')+'</b><small>'+(n>=2&&CFG.envioGratisDesde>0&&n>=CFG.envioGratisDesde?'Envío gratis · bolígrafo de regalo en cada uno':'Con bolígrafo de gel blanco de regalo')+'</small></span><span class="op"><b>'+money(s)+'</b>'+(ref>s?'<s>'+money(ref)+'</s>':'')+'</span></button>'}).join('');
-      var bb=$('#packBtn');if(bb)bb.textContent='Agregar al carrito · '+money(sub(picker))}
+      var bb=$('#packBtn');if(bb)bb.textContent='Agregar al carrito · '+money(sub(picker));
+      var tp=$('.sl-p [data-price]'),tn=$('.sl-p [data-normal]'),sp=sub(picker),rp=nm*picker;
+      if(tp&&tp.getAttribute('data-shown')!==String(picker)){var first=tp.getAttribute('data-shown')===null;tp.setAttribute('data-shown',String(picker));tp.textContent=money(sp);if(LOC&&LOC.tasa)tp.setAttribute('data-loc',locTxt(sp));
+        if(tn){if(rp>sp){tn.textContent=money(rp);tn.hidden=false;if(LOC&&LOC.tasa)tn.setAttribute('data-loc',locTxt(rp))}else tn.hidden=true}
+        if(!first){[tp,tn].forEach(function(e){if(!e)return;e.classList.remove('pp');void e.offsetWidth;e.classList.add('pp')})}}}
     var body=$('#cartBody'),foot=$('#cartFoot');if(!body)return;
     if(!qty){body.innerHTML='<div class="empty"><div class="disp" style="font-size:28px;color:#0826AA;font-weight:700">Tu carrito está vacío</div><p>Agrega tu Bluzzo y recibe un bolígrafo blanco de regalo.</p><a href="'+(PAGE?'/':'')+'#producto" class="btn" style="background:#0826AA;color:#fff" data-cart-close>Ver el notebook</a></div>';foot.style.display='none';var pp0=$('.pg-pay');if(pp0)pp0.style.display='none';return}
     foot.style.display='flex';var pp1=$('.pg-pay');if(pp1)pp1.style.display='';

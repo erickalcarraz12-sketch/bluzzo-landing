@@ -359,3 +359,5 @@ body.cart-open .bzck{display:none!important}
 .sl-spec div:nth-child(2),.sl-faq>details:nth-child(2){--i:1}.sl-spec div:nth-child(3),.sl-faq>details:nth-child(3){--i:2}.sl-spec div:nth-child(4),.sl-faq>details:nth-child(4){--i:3}.sl-spec div:nth-child(5),.sl-faq>details:nth-child(5){--i:4}.sl-spec div:nth-child(6){--i:5}.sl-spec div:nth-child(7){--i:6}.sl-spec div:nth-child(8){--i:7}
 @media (max-width:640px){.sl-info .acc>summary{font-size:20px;padding:20px 0}}
 @media (prefers-reduced-motion:reduce){.acc.is-open .sl-spec div,.acc.is-open .sl-faq>details{animation:none}.acc-i,.acc-i::after,.sl-faq summary::after{transition:none}}
+/* galería con 7 fotos: las miniaturas se reparten el ancho */
+.sl-thumbs{overflow-x:auto}.sl-thumbs button{flex:1 1 0;min-width:64px}

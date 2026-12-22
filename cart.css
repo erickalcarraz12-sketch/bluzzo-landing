@@ -74,3 +74,9 @@ html,body{max-width:100%;overflow-x:clip}
 .opt .op>b[data-loc]::after{text-align:right}
 .pg-tot [data-loc]::after,.tt [data-loc]::after{color:#c7d2fe}
 .loc-note{font-size:11px;line-height:1.4;color:#6b7280;margin:8px 0 0}
+/* precio principal sigue al pack elegido */
+.sl-p .pp{animation:ppIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes ppIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sl-p .pp{animation:none}}
+.sl-p s.pp{animation-name:ppInS}
+@keyframes ppInS{from{opacity:0;transform:translateY(8px)}to{opacity:.45;transform:none}}
