@@ -375,3 +375,8 @@ body.cart-open .bzck{display:none!important}
 @keyframes vscroll{to{transform:translateX(calc(-50% - 8px))}}
 @media(prefers-reduced-motion:reduce){.vmarq{overflow-x:auto}.vtrack{animation:none}}
 @media(max-width:900px){.sl-vids{padding:56px 0 52px}.vcard{flex-basis:58vw}.vtrack{animation-duration:55s}}
+/* fotos grandes de lado a lado, como slam.co (solo pantallas de escritorio) */
+@media(min-width:901px){
+ .sl-band{height:min(100vh,56vw);min-height:560px}
+ .sl-close{min-height:min(100vh,56vw)}
+}
