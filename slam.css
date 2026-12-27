@@ -166,7 +166,7 @@ main#top{max-width:none;border:0;background:transparent}
 .sl-prod{max-width:1200px;margin:90px auto 0;border:1px solid var(--sl-line);background:#fafaf8;border-bottom:1px solid var(--sl-line)}
 /* banda oscura */
 .sl-band{position:relative;margin:110px 0 0;height:min(88vh,1000px);overflow:hidden;display:grid;place-items:end center;background:#111}
-.sl-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:.55}
+.sl-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.55}
 .sl-band p{position:relative;max-width:760px;text-align:center;font:400 clamp(28px,3.4vw,46px)/1.25 Georgia,'Times New Roman',serif;color:#fbf7ec;margin:0;padding:0 24px 56px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 /* sobre nosotros */
 .sl-about{padding:120px 0;scroll-margin-top:80px}
@@ -375,8 +375,8 @@ body.cart-open .bzck{display:none!important}
 @keyframes vscroll{to{transform:translateX(calc(-50% - 8px))}}
 @media(prefers-reduced-motion:reduce){.vmarq{overflow-x:auto}.vtrack{animation:none}}
 @media(max-width:900px){.sl-vids{padding:56px 0 52px}.vcard{flex-basis:58vw}.vtrack{animation-duration:55s}}
-/* fotos grandes de lado a lado, como slam.co (solo pantallas de escritorio) */
+/* fotos de lado a lado, altura como slam.co (~28% del ancho) */
 @media(min-width:901px){
- .sl-band{height:min(100vh,56vw);min-height:560px}
- .sl-close{min-height:min(100vh,56vw)}
+ .sl-band{height:28vw;min-height:420px;max-height:760px}
+ .sl-close{min-height:0;height:30vw;max-height:800px}
 }
