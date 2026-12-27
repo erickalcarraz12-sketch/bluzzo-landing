@@ -382,3 +382,7 @@ body.cart-open .bzck{display:none!important}
  .sl-band p{padding:0 24px;text-shadow:0 2px 22px rgba(0,0,0,.7)}
  .sl-close{min-height:0;height:33vw;max-height:880px}
 }
+/* portada azul más compacta en monitores grandes (como slam.co) */
+@media(min-width:901px){
+ .sl-hero2{height:auto;min-height:clamp(560px,31vw,820px);padding:130px 0 80px}
+}
