@@ -386,3 +386,8 @@ body.cart-open .bzck{display:none!important}
 @media(min-width:901px){
  .sl-hero2{height:auto;min-height:clamp(560px,31vw,820px);padding:130px 0 80px}
 }
+/* celular: el texto de la banda también al centro */
+@media(max-width:900px){
+ .sl-band{place-items:center}
+ .sl-band p{padding:0 24px;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+}
