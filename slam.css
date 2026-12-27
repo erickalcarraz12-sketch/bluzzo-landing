@@ -375,8 +375,10 @@ body.cart-open .bzck{display:none!important}
 @keyframes vscroll{to{transform:translateX(calc(-50% - 8px))}}
 @media(prefers-reduced-motion:reduce){.vmarq{overflow-x:auto}.vtrack{animation:none}}
 @media(max-width:900px){.sl-vids{padding:56px 0 52px}.vcard{flex-basis:58vw}.vtrack{animation-duration:55s}}
-/* fotos de lado a lado, altura como slam.co (~28% del ancho) */
+/* fotos de lado a lado, altura como slam.co; texto al centro */
 @media(min-width:901px){
- .sl-band{height:28vw;min-height:420px;max-height:760px}
- .sl-close{min-height:0;height:30vw;max-height:800px}
+ .sl-band{height:30vw;min-height:440px;max-height:800px;place-items:center}
+ .sl-band img{object-position:center 33%}
+ .sl-band p{padding:0 24px;text-shadow:0 2px 22px rgba(0,0,0,.7)}
+ .sl-close{min-height:0;height:33vw;max-height:880px}
 }
