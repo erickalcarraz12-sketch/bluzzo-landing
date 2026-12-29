@@ -99,6 +99,7 @@ details.mas .mm{display:flex;gap:8px;flex-wrap:wrap;width:100%;order:9;margin-to
   <button data-v="precios">Precios y stock</button>
   <button data-v="codigos">Códigos</button>
   <button data-v="clientes">Clientes</button>
+  <button data-v="carritos">Carritos<span class="n" id="nC" hidden></span></button>
   <button data-v="resenas">Reseñas<span class="n" id="nRs" hidden></span></button>
   <button data-v="reclamos">Reclamos<span class="n" id="nR" hidden></span></button>
  </nav>
@@ -110,6 +111,7 @@ details.mas .mm{display:flex;gap:8px;flex-wrap:wrap;width:100%;order:9;margin-to
  <section class="view" id="v-precios"></section>
  <section class="view" id="v-codigos"></section>
  <section class="view" id="v-clientes"></section>
+ <section class="view" id="v-carritos"></section>
  <section class="view" id="v-resenas"></section>
  <section class="view" id="v-reclamos"></section>
 </main></div>
@@ -127,15 +129,16 @@ function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg||'Copiado')}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg||'Copiado')}catch(e){toast('No se pudo copiar')}a.remove()})}
 function csv(name,rows){var s='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 var NS={pagado:'Marcar enviado',enviado:'Marcar entregado'},NX={pagado:'enviado',enviado:'entregado'};
-var TITLES={inicio:['Inicio','Cómo va tu primer drop.'],pedidos:['Pedidos','Gestiona, contacta y envía.'],precios:['Precios y stock','Cupos, precios y nuevos lanzamientos.'],codigos:['Códigos','Descuentos para tus clientes.'],clientes:['Clientes','Suscriptores, lista de espera y correos.'],resenas:['Reseñas','Tú decides cuáles se muestran en la tienda.'],reclamos:['Libro de reclamaciones','Respóndelos dentro de 15 días hábiles.']};
+var TITLES={inicio:['Inicio','Cómo va tu primer drop.'],pedidos:['Pedidos','Gestiona, contacta y envía.'],precios:['Precios y stock','Cupos, precios y nuevos lanzamientos.'],codigos:['Códigos','Descuentos para tus clientes.'],clientes:['Clientes','Suscriptores, lista de espera y correos.'],carritos:['Carritos abandonados','Quien empezó a pagar y no terminó. Escríbele por WhatsApp.'],resenas:['Reseñas','Tú decides cuáles se muestran en la tienda.'],reclamos:['Libro de reclamaciones','Respóndelos dentro de 15 días hábiles.']};
 function go(v){V=v;document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});$('#vt').textContent=TITLES[v][0];$('#vs').textContent=TITLES[v][1];render();window.scrollTo(0,0)}
 function vivos(){return D.pedidos.filter(function(p){return p.estado!=='cancelado'})}
 function badge(id,n){var e=$(id);e.textContent=n||'';e.hidden=!n}
 function render(){if(!D)return;
  badge('#nP',D.pedidos.filter(function(p){return p.estado==='pagado'}).length);
  badge('#nRs',(D.resenas||[]).filter(function(r){return !r.aprobada}).length);
+ badge('#nC',carritosVivos().length);
  badge('#nR',(D.reclamos||[]).filter(function(r){return r.estado==='pendiente'}).length);
- ({inicio:rInicio,pedidos:rPedidos,precios:rPrecios,codigos:rCodigos,clientes:rClientes,resenas:rResenas,reclamos:rReclamos})[V]();if(V==='inicio')setTimeout(pushUi,0)}
+ ({inicio:rInicio,pedidos:rPedidos,precios:rPrecios,codigos:rCodigos,clientes:rClientes,carritos:rCarritos,resenas:rResenas,reclamos:rReclamos})[V]();if(V==='inicio')setTimeout(pushUi,0)}
 
 /* ---------- pedidos ---------- */
 function ordCard(p){var nx=NS[p.estado],dir=esc(p.direccion)+(p.ciudad?', '+esc(p.ciudad):''),cant=p.cantidad+' notebook'+(p.cantidad>1?'s':'');
@@ -209,6 +212,12 @@ function rClientes(){var L=CT==='subs'?D.suscriptores:D.espera,d=D.drop;
 function rResenas(){var L=D.resenas||[];
  $('#v-resenas').innerHTML='<p class="help">Cuando un pedido esté entregado, en Pedidos entra a «Más» y usa «Pedir reseña»: arma un mensaje de WhatsApp con el enlace personal del cliente. Su reseña llega aquí y solo se publica si tú la apruebas.</p>'+
  '<div class="card"><h2>Reseñas ('+L.length+')</h2>'+(L.map(function(r){return '<div class="crow" style="align-items:flex-start;padding:18px 0"><div style="flex:1 1 300px"><b>'+esc(r.nombre)+'</b> <span style="color:#d98a00">'+new Array(r.estrellas+1).join('★')+'</span> <span class="pill '+(r.aprobada?'entregado':'enviado')+'">'+(r.aprobada?'publicada':'pendiente')+'</span><p style="margin:8px 0">'+esc(r.texto)+'</p><small>'+esc(r.ref)+' · '+f(r.created_at)+'</small>'+(r.foto?'<br><img src="'+esc(r.foto)+'" alt="" style="width:120px;margin-top:8px">':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b s '+(r.aprobada?'g':'ok')+'" data-ra="'+esc(r.id)+'" data-ap="'+(r.aprobada?0:1)+'">'+(r.aprobada?'Ocultar':'Publicar')+'</button><button class="b s bad" data-rd="'+esc(r.id)+'">Borrar</button></div></div>'}).join('')||'<div class="empty">Aún no hay reseñas.</div>')+'</div>'}
+function carritosVivos(){var comp={};(D.pedidos||[]).forEach(function(p){if(p.estado!=='cancelado'&&p.email)comp[String(p.email).toLowerCase()]=1});return (D.carritos||[]).filter(function(c){return !comp[String(c.correo).toLowerCase()]})}
+function rCarritos(){var L=carritosVivos();$('#v-carritos').innerHTML='<p class="help">Personas que dejaron sus datos en el pago y no compraron. Escríbeles <b>una sola vez</b>, con amabilidad. Quien compra sale de la lista solo.</p>'+
+ '<div class="card">'+(L.map(function(c){var h=Math.floor((Date.now()-new Date(c.actualizado))/36e5),cuando=h<1?'hace menos de 1 h':h<48?'hace '+h+' h':'hace '+Math.floor(h/24)+' días',nom=String(c.nombre||'').trim(),pn=nom.split(/\s+/)[0]||'';
+  var msg='Hola'+(pn?' '+pn:'')+', soy de Bluzzo 💙 Vi que dejaste '+(c.cantidad>1?c.cantidad+' notebooks':'tu notebook')+' en el carrito. ¿Te ayudo a terminar tu pedido o tienes alguna duda? Con el código BIENVENIDO10 tienes 10% de descuento.';
+  return '<div class="crow"><div><b>'+esc(nom||'Sin nombre')+'</b> <span class="pill n">'+c.cantidad+' × notebook</span>'+(c.recordado_en?' <span class="pill entregado">recordatorio enviado</span>':'')+'<br><small>'+esc(c.correo)+(c.celular?' · '+esc(c.celular):' · sin celular')+' · '+cuando+(c.zona?' · '+esc(c.zona):'')+'</small></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+(c.celular?'<a class="b s ok" target="_blank" rel="noopener" href="'+wa(c.celular,msg)+'">WhatsApp</a>':'')+'<a class="b s g" href="mailto:'+esc(c.correo)+'">Correo</a></div></div>'}).join('')||'<div class="empty">Aún no hay carritos abandonados.</div>')+'</div>'}
 function rReclamos(){var L=D.reclamos||[];$('#v-reclamos').innerHTML='<p class="help">Por ley debes responder cada hoja en un máximo de <b>15 días hábiles</b>. Escribe la respuesta, márcala como respondida y envíala por correo o WhatsApp.</p>'+
  '<div class="card">'+(L.map(function(r){var dias=Math.floor((Date.now()-new Date(r.created_at))/864e5),num=String(r.numero).padStart(6,'0');return '<div class="crow" style="align-items:flex-start;padding:20px 0"><div style="flex:1 1 320px"><b>N.° '+num+' · '+esc(r.nombre)+'</b> <span class="pill '+(r.estado==='respondido'?'entregado':'enviado')+'">'+esc(r.estado)+'</span> <span class="pill n">'+esc(r.tipo)+'</span><br><small>'+f(r.created_at)+(r.estado==='pendiente'?' · hace '+dias+' día'+(dias==1?'':'s'):'')+' · '+esc(r.doc_tipo||'')+' '+esc(r.doc_num||'')+'</small>'+
   '<p style="margin:10px 0 4px"><b>Detalle:</b> '+esc(r.detalle)+'</p><p style="margin:0 0 4px"><b>Pide:</b> '+esc(r.pedido)+'</p><small>'+esc(r.bien||'')+(r.monto?' · '+money(r.monto):'')+(r.ref_pedido?' · pedido '+esc(r.ref_pedido):'')+(r.menor?' · menor de edad, representante: '+esc(r.rep_nombre||''):'')+'</small>'+

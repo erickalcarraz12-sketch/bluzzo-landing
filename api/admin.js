@@ -8,20 +8,21 @@ module.exports = async (req, res) => {
   if (!igual(req.headers['x-admin-key'] || '', pw)) return res.status(401).json({ error: 'clave' });
   try {
     if (req.method === 'GET') {
-      const [pedidos, espera, codigos, subs, reclamos, resenas] = await Promise.all([
+      const [pedidos, espera, codigos, subs, reclamos, resenas, carritos] = await Promise.all([
         db.q('bluzzo_pedidos?select=*&order=created_at.desc&limit=500'),
         db.q('bluzzo_espera?select=*&order=created_at.desc&limit=500'),
         db.q('bluzzo_codigos?select=*&order=created_at.desc'),
         db.q('bluzzo_suscriptores?select=*&order=created_at.desc&limit=1000').catch(() => []),
         db.q('bluzzo_reclamos?select=*&order=created_at.desc&limit=200').catch(() => []),
-        db.q('bluzzo_resenas?select=*&order=created_at.desc&limit=200').catch(() => [])
+        db.q('bluzzo_resenas?select=*&order=created_at.desc&limit=200').catch(() => []),
+        db.q('bluzzo_carritos?select=*&comprado=eq.false&order=actualizado.desc&limit=300').catch(() => [])
       ]);
       const mail = require('./_mail'), base = (cfg.siteUrl || '').replace(/\/$/, '');
       pedidos.forEach((p) => { p.resena_url = base + '/resena?ref=' + encodeURIComponent(p.ref) + '&t=' + mail.firma('resena:' + p.ref); });
       const dr = await db.drop();
       const vivos = pedidos.filter(p => p.estado !== 'cancelado' && (p.drop_n || 1) === dr.n);
       return res.status(200).json({
-        pedidos, espera, codigos, drop: dr, reclamos, resenas, suscriptores: subs,
+        pedidos, espera, codigos, drop: dr, reclamos, resenas, carritos, suscriptores: subs,
         resumen: { pedidos: vivos.length, libros: vivos.reduce((a, p) => a + p.cantidad, 0), total: vivos.reduce((a, p) => a + Number(p.total), 0), cupos: dr.cupos }
       });
     }
