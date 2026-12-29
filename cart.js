@@ -76,7 +76,7 @@
       '<label class="chk"><input type="checkbox" name="boletin"><span>Quiero recibir novedades y nuevos drops por correo.</span></label>'+
       '<small class="rec">Si no terminas tu compra, te escribiremos un solo recordatorio.</small></fieldset>'+
       '<fieldset><legend><i class="sn">2</i>Entrega</legend>'+z+
-      '<div class="row2">'+FLD('nombre1','Primer nombre','text','given-name',' required')+FLD('nombre2','Segundo nombre (opcional)','text','additional-name')+'</div>'+
+      FLD('nombre1','Nombre','text','given-name',' required')+
       FLD('apellidos','Apellidos','text','family-name',' required')+
       FLD('celular','Celular','tel','tel',' required inputmode="tel"')+
       '<label class="f"><input type="text" name="direccion" autocomplete="street-address" required placeholder=" "><span>'+(zona==='agencia'?'Agencia Shalom donde recogerás':'Dirección de entrega')+'</span>'+(zona==='agencia'?'<a class="ver-ag" href="https://shalom.com.pe/agencias" target="_blank" rel="noopener">Ver mi agencia más cercana<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>':'')+'</label>'+
@@ -108,7 +108,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
   function valid(f){bad='';
     function no(n,m){bad=n;return m}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return no('email','Escribe un correo válido para tu comprobante.');
-    if(!f.nombre1)return no('nombre1','Escribe tu primer nombre.');
+    if(!f.nombre1)return no('nombre1','Escribe tu nombre.');
     if(!f.apellidos)return no('apellidos','Escribe tus apellidos.');
     if(VR.celular(f.celular||''))return no('celular','Escribe un celular válido (9 dígitos, empieza con 9).');
     if(!f.direccion)return no('direccion',zona==='agencia'?'Escribe la agencia Shalom donde recogerás.':'Escribe tu dirección de entrega.');
@@ -122,7 +122,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
   function domSug(dom){dom=dom.toLowerCase();if(DOM.indexOf(dom)>-1)return '';var best='',bd=9;DOM.forEach(function(k){var x=lev(dom,k);if(x<bd){bd=x;best=k}});if(bd<=2&&bd>0&&Math.abs(dom.length-best.length)<=2)return best;if(/\.(con|cmo|vom|comm|coom|ocm)$/.test(dom))return dom.replace(/\.[a-z]+$/,'.com');return ''}
   var VR={
     email:function(v){if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return 'Revisa tu correo, por ejemplo: nombre@gmail.com';var u=v.split('@')[0],sg=domSug(v.split('@')[1]);return sg?'¿Quisiste decir '+u+'@'+sg+'?':''},
-    nombre1:function(v){return NM.test(v)?'':'Escribe tu primer nombre'},
+    nombre1:function(v){return NM.test(v)?'':'Escribe tu nombre'},
     nombre2:function(v){return !v||NM.test(v)?'':'Revisa este nombre'},
     apellidos:function(v){return NM.test(v)?'':'Escribe tus apellidos'},
     celular:function(v){var d=v.replace(/\D/g,'');if(d.length===11&&d.slice(0,2)==='51')d=d.slice(2);return d.length===9&&d[0]==='9'?'':'Debe tener 9 dígitos y empezar con 9'},
