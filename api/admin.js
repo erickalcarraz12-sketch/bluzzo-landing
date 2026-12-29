@@ -28,10 +28,6 @@ module.exports = async (req, res) => {
     }
     if (req.method === 'POST') {
       const b = db.body(req);
-      if (b.accion === 'meta_prueba') { // PRUEBA TEMPORAL de la API de Conversiones (se borra al terminar): un Purchase de prueba, sin tocar base de datos, stock, correos ni avisos
-        const r = await require('./_meta').compra({ ref: 'PRUEBA-' + Date.now().toString(36).toUpperCase(), total: 99, valor: 99, qty: 1, email: 'prueba@bluzzo.shop', nombre: 'Prueba Bluzzo', celular: '', ciudad: 'Lima', ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(), ua: String(req.headers['user-agent'] || '').slice(0, 300), testCode: 'TEST17273' });
-        return res.status(200).json(r === false ? { ok: false, motivo: 'falta META_CAPI_TOKEN o el pixel' } : r);
-      }
       if (b.accion === 'estado') {
         if (!['pagado', 'enviado', 'entregado', 'cancelado'].includes(b.estado)) return res.status(400).json({ error: 'estado' });
         await db.q('bluzzo_pedidos?id=eq.' + encodeURIComponent(db.txt(b.id, 50)), { method: 'PATCH', prefer: 'return=minimal', body: { estado: b.estado } });
