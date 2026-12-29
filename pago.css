@@ -210,3 +210,28 @@ body.pago .sl-foot2{margin-top:0}
 
 /* rótulo siempre centrado en la caja de 58px, aunque debajo haya un botón o un mensaje de error */
 .pg-l .f>span{top:29px}
+
+/* Dirección con Google: sugerencias + mapa con punto */
+.pg-l .gsug{list-style:none;margin:0;padding:6px;position:absolute;left:0;right:0;top:64px;z-index:60;background:#fff;border:1.5px solid #D6DEF5;border-radius:18px;box-shadow:0 22px 48px rgba(8,38,170,.18),0 4px 12px rgba(8,38,170,.08)}
+.pg-l .gsug[hidden]{display:none}
+.pg-l .gsug li{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px;border-radius:12px;cursor:pointer}
+.pg-l .gsug li.hl,.pg-l .gsug li:hover{background:#EEF2FF}
+.pg-l .gsug li svg{width:20px;height:20px;flex:none;color:var(--az)}
+.pg-l .gsug li span{display:block;min-width:0}
+.pg-l .gsug li b{display:block;font:600 15px Figtree,sans-serif;color:var(--noche);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-l .gsug li small{display:block;font:500 13px Figtree,sans-serif;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-l .gsug li.gg{min-height:0;padding:6px 12px 2px;justify-content:flex-end;font:500 11px Figtree,sans-serif;color:#7482AD;cursor:default}
+.pg-l .gsug li.gg:hover{background:transparent}
+.pg-l .gmap{margin:-2px 0 14px}
+.pg-l .gmap[hidden]{display:none}
+.pg-l .gm-w{position:relative;height:200px;border-radius:16px;overflow:hidden;border:1.5px solid #D6DEF5;background:#EEF2FF}
+.pg-l .gm-m{position:absolute;inset:0}
+.pg-l .gm-p{position:absolute;left:50%;top:50%;width:34px;height:44px;margin:-44px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(8,38,170,.35))}
+.pg-l .gm-p svg{display:block;width:100%;height:100%}
+.pg-l .gm-h{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(6,16,64,.78);color:#fff;font:600 12px Figtree,sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.pg-l .gm-h.off{opacity:0}
+.pg-l .gm-s{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font:600 14px Figtree,sans-serif}
+.pg-l .gm-s:empty{display:none}
+.pg-l .gm-s.ok{color:#0F8A4B}
+.pg-l .gm-s.no{color:#C0392B}
+.pg-l .gm-s button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;background:var(--az);color:#fff;font:700 13px Figtree,sans-serif}

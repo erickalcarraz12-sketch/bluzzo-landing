@@ -91,7 +91,7 @@
     var ci=$('#codeIn');if(ci&&cod){ci.value=cod.codigo}
     var pb=$('#cartPay');if(pb&&!busy)pb.textContent=payTxt();var bt=$('#barTot');if(bt){bt.textContent=money(total());var bw=$('#pgBar');if(bw)bw.hidden=!qty}
   }
-  var _r=render;render=function(){_r.apply(this,arguments);addLoc();vfAll();enhanceDD()};
+  var _r=render;render=function(){_r.apply(this,arguments);addLoc();vfAll();enhanceDD();enhanceMap()};
   function setQty(n){qty=Math.max(0,Math.min(CFG.maxPorPedido,n));save();render()}
   function applyCode(){var i=$('#codeIn'),m=$('#codeMsg'),v=(i.value||'').trim();if(!v){cod=null;render();m.textContent='';return}
     m.textContent='Validando…';m.className='cm';
@@ -103,7 +103,7 @@
   function lockPay(){var h=document.documentElement;h.classList.add('pay-lock');var seen=0,miss=0,n=0,t=setInterval(function(){n++;var fr=[].slice.call(document.querySelectorAll('iframe')).some(function(i){var r=i.getBoundingClientRect();return /culqi/i.test(i.src||i.id||i.name||'')&&r.width>50&&r.height>50});if(fr){seen=1;miss=0}else if(seen||n>24){miss++}if(miss>=3||n>1500){clearInterval(t);unlockPay()}},400)}
 function unlockPay(){document.documentElement.classList.remove('pay-lock')}
 function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
-  function data(){var f={};$$('#cartForm [name]').forEach(function(i){if(i.type==='checkbox')f[i.name]=i.checked?'1':'';else if(i.type!=='radio')f[i.name]=i.value.trim()});f.nombre=[f.nombre1,f.nombre2,f.apellidos].filter(Boolean).join(' ');f.notas=[f.referencia?'Ref: '+f.referencia:'',f.notas||''].filter(Boolean).join(' | ');return f}
+  function data(){var f={};$$('#cartForm [name]').forEach(function(i){if(i.type==='checkbox')f[i.name]=i.checked?'1':'';else if(i.type!=='radio')f[i.name]=i.value.trim()});f.nombre=[f.nombre1,f.nombre2,f.apellidos].filter(Boolean).join(' ');f.notas=[zona==='domicilio'&&geo&&!geo.no?'Mapa: https://www.google.com/maps?q='+geo.lat.toFixed(6)+','+geo.lng.toFixed(6):'',f.referencia?'Ref: '+f.referencia:'',f.notas||''].filter(Boolean).join(' | ');return f}
   var bad='';
   function valid(f){bad='';
     function no(n,m){bad=n;return m}
@@ -111,6 +111,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     if(!f.nombre1)return no('nombre1','Escribe tu nombre.');
     if(!f.apellidos)return no('apellidos','Escribe tus apellidos.');
     if(VR.celular(f.celular||''))return no('celular','Escribe un celular válido (9 dígitos, empieza con 9).');
+    if(zona==='domicilio'&&geo&&geo.no)return no('direccion','A domicilio no llegamos a '+geo.no+'. Elige recojo en agencia Shalom.');
     if(!f.direccion)return no('direccion',zona==='agencia'?'Escribe la agencia Shalom donde recogerás.':'Escribe tu dirección de entrega.');
     if(!f.ciudad)return no('ciudad',zona==='agencia'?'Escribe la ciudad y departamento donde recogerás.':'Elige tu distrito de Lima.');
     return ''}
@@ -166,6 +167,96 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     no.addEventListener('click',function(){close();var r=$('#cartForm input[name="zona"][value="agencia"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});
     pn.addEventListener('keydown',function(e){var n=ul.children.length;if(e.key==='Escape'){close();hit.focus({preventScroll:true})}else if(e.key==='ArrowDown'&&n){e.preventDefault();act=(act+1)%n;mark()}else if(e.key==='ArrowUp'&&n){e.preventDefault();act=(act-1+n)%n;mark()}else if(e.key==='Enter'&&act>=0&&ul.children[act]){e.preventDefault();pick(ul.children[act].getAttribute('data-v'))}});
     document.addEventListener('mousedown',function(e){if(!pn.hidden&&!f.contains(e.target))close()});
+  }
+
+  /* Dirección con Google: sugerencias al escribir + mapa con punto movible (solo domicilio en la página de pago).
+     Sin clave en CFG.mapsKey, o si Google falla, no se activa y todo sigue como antes (lista de distritos). */
+  var geo=null,GMp=null,GMdead=false;
+  var LIMA={north:-11.70,south:-12.50,west:-77.20,east:-76.62};
+  var ALIAS={'surco':'Santiago de Surco','magdalena':'Magdalena del Mar','sjl':'San Juan de Lurigancho','el rimac':'Rímac','rimac':'Rímac'};
+  var PIN='<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43S2 28.5 2 16.5a15 15 0 0 1 30 0C32 28.5 17 43 17 43z" fill="#0826AA" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16.5" r="5.5" fill="#fff"/></svg>';
+  function gLoad(){
+    if(GMp)return GMp;
+    GMp=new Promise(function(ok,ko){
+      if(window.google&&google.maps&&google.maps.importLibrary){ok();return}
+      window.gm_authFailure=function(){ko(new Error('auth'))};
+      var s=document.createElement('script');s.async=true;s.onload=ok;s.onerror=function(){ko(new Error('load'))};
+      s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(CFG.mapsKey)+'&v=weekly&loading=async&language=es&region=PE';document.head.appendChild(s)});
+    return GMp}
+  function gDead(e){GMdead=true;try{console.warn('Mapa no disponible:',e&&e.message||e)}catch(x){}[].slice.call(document.querySelectorAll('.gsug,.gmap')).forEach(function(n){n.remove()})}
+  /* distrito a partir de los componentes de una dirección de Google → {ok: distrito de tu lista, visto: nombre detectado fuera de la lista} */
+  function distOf(c){
+    var pri=['sublocality_level_1','sublocality','locality','administrative_area_level_3','neighborhood'],lst=CFG.domicilioDistritos||[],found='',seen='',lima=false;
+    c.forEach(function(x){
+      if(!x.t.some(function(t){return pri.indexOf(t)>-1}))return;
+      var n=String(x.n||'').replace(/^distrito de /i,''),k=nrm(n);
+      if(k==='lima'){lima=true;return}
+      if(found)return;
+      var al=ALIAS[k],hit=lst.filter(function(d){return nrm(d)===k||(al&&d===al)})[0];
+      if(hit)found=hit;else if(!seen)seen=n});
+    if(!found&&!seen&&lima&&lst.indexOf('Cercado de Lima')>-1)found='Cercado de Lima';
+    return{ok:found,visto:seen}}
+  function enhanceMap(){
+    if(!PAGE||!CFG.mapsKey||GMdead||zona!=='domicilio')return;
+    var inp=$('#cartForm input[name="direccion"]');if(!inp||inp.getAttribute('data-gm'))return;
+    var f=inp.closest('.f'),sel=$('#cartForm select[name="ciudad"]');if(!f||!sel)return;
+    inp.setAttribute('data-gm','1');inp.setAttribute('autocomplete','off');
+    var ul=document.createElement('ul');ul.className='gsug';ul.hidden=true;ul.setAttribute('role','listbox');f.appendChild(ul);
+    var box=document.createElement('div');box.className='gmap';box.hidden=true;
+    box.innerHTML='<div class="gm-w"><div class="gm-m"></div><span class="gm-p">'+PIN+'</span><span class="gm-h">Mueve el mapa para ajustar el punto</span></div><div class="gm-s" role="status"></div>';
+    f.parentNode.insertBefore(box,f.nextSibling);
+    var mEl=box.querySelector('.gm-m'),st=box.querySelector('.gm-s'),hint=box.querySelector('.gm-h'),map=null,tok=null,seq=0,act=-1,items=[],tm=null,gs=0;
+    function say(kind,txt,btn){st.className='gm-s'+(kind?' '+kind:'');st.innerHTML='';if(!txt)return;var i=document.createElement('span');i.textContent=txt;st.appendChild(i);
+      if(btn){var b=document.createElement('button');b.type='button';b.textContent='Recoger en agencia Shalom';b.addEventListener('click',function(){var r=$('#cartForm input[name="zona"][value="agencia"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});st.appendChild(b)}}
+    function setDist(r){
+      if(r.ok){geo.no='';sel.value=r.ok;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));say('ok','Llegamos a '+r.ok)}
+      else if(r.visto){geo.no=r.visto;sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));say('no','A domicilio no llegamos a '+r.visto+'. Elige recojo en agencia Shalom: llega a todo el Perú.',true)}
+      else{geo.no='';say('','')}}
+    function showMap(){
+      box.hidden=false;
+      return google.maps.importLibrary('maps').then(function(L){
+        if(!map){map=new L.Map(mEl,{center:{lat:geo.lat,lng:geo.lng},zoom:17,disableDefaultUI:true,zoomControl:true,gestureHandling:'greedy',clickableIcons:false,keyboardShortcuts:false});
+          map.addListener('dragend',moved);map.addListener('zoom_changed',function(){hint.classList.add('off')})}
+        else map.setCenter({lat:geo.lat,lng:geo.lng})})}
+    function moved(){
+      hint.classList.add('off');if(!geo||!map)return;var c=map.getCenter(),n=++gs;geo.lat=c.lat();geo.lng=c.lng();
+      google.maps.importLibrary('geocoding').then(function(L){return new L.Geocoder().geocode({location:{lat:geo.lat,lng:geo.lng}})}).then(function(r){
+        if(n!==gs||!r||!r.results||!r.results[0])return;
+        setDist(distOf(r.results[0].address_components.map(function(a){return{n:a.long_name,t:a.types}})))}).catch(function(){})}
+    function hide(){ul.hidden=true;ul.innerHTML='';items=[];act=-1}
+    function draw(list){
+      items=list;act=-1;if(!list.length){hide();return}
+      ul.innerHTML=list.map(function(s,i){var p=s.placePrediction;return '<li role="option" data-i="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b></b><small></small></span></li>'}).join('')+'<li class="gg" aria-hidden="true">Google Maps</li>';
+      list.forEach(function(s,i){var p=s.placePrediction,li=ul.children[i];li.querySelector('b').textContent=p.mainText.text;li.querySelector('small').textContent=p.secondaryText?p.secondaryText.text:''});
+      ul.hidden=false}
+    function mark(){[].slice.call(ul.children).forEach(function(x,i){x.classList.toggle('hl',i===act)})}
+    function pick(i){
+      var s=items[i];if(!s)return;var p=s.placePrediction;hide();
+      inp.value=String(p.text.text).replace(/,\s*Per[úu]\s*$/i,'');vf(inp,true);
+      var place=p.toPlace();tok=null;
+      place.fetchFields({fields:['location','addressComponents']}).then(function(){
+        geo={lat:place.location.lat(),lng:place.location.lng(),no:''};
+        setDist(distOf((place.addressComponents||[]).map(function(a){return{n:a.longText,t:a.types}})));
+        return showMap()}).catch(function(e){geo=null;box.hidden=true})}
+    function ask(){
+      var q=inp.value.trim();if(q.length<4){hide();return}
+      var n=++seq;
+      google.maps.importLibrary('places').then(function(L){
+        if(!tok)tok=new L.AutocompleteSessionToken();
+        return L.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,sessionToken:tok,includedRegionCodes:['pe'],locationRestriction:LIMA,language:'es',region:'pe'})})
+      .then(function(r){if(n===seq&&document.activeElement===inp)draw((r.suggestions||[]).filter(function(s){return s.placePrediction}).slice(0,5))})
+      .catch(gDead)}
+    inp.addEventListener('input',function(){
+      if(geo||!box.hidden){geo=null;box.hidden=true;say('','')}
+      clearTimeout(tm);tm=setTimeout(ask,300)});
+    inp.addEventListener('focus',function(){if(items.length)ul.hidden=false});
+    inp.addEventListener('blur',function(){setTimeout(function(){ul.hidden=true},150)});
+    inp.addEventListener('keydown',function(e){var n=items.length;if(ul.hidden||!n)return;
+      if(e.key==='ArrowDown'){e.preventDefault();act=(act+1)%n;mark()}else if(e.key==='ArrowUp'){e.preventDefault();act=(act-1+n)%n;mark()}else if(e.key==='Enter'&&act>=0){e.preventDefault();pick(act)}else if(e.key==='Escape')hide()});
+    ul.addEventListener('mousedown',function(e){e.preventDefault()});
+    ul.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)pick(+li.getAttribute('data-i'))});
+    gLoad().catch(gDead);
+    if(geo&&inp.value.trim()){gLoad().then(function(){setDist({ok:sel.value,visto:geo.no});return showMap()}).catch(function(){})}
   }
   var vt={};
   document.addEventListener('input',function(ev){var i=ev.target;if(!PAGE||!i.closest||!i.closest('#cartForm')||!VR[i.name])return;

@@ -28,5 +28,6 @@ module.exports = async (req, res) => {
   let d = null; try { d = await db.drop(); } catch (e) { /* config.json */ }
   const o = Object.assign({}, cfg);
   if (d) Object.assign(o, { precio: d.precio, precioNormal: d.precioNormal, precioPar: d.precioPar, precioPack5: d.precioPack5, entrega: d.entrega, maxPorPedido: d.maxPorPedido, drop: d.n });
+  if (process.env.GOOGLE_MAPS_KEY) o.mapsKey = process.env.GOOGLE_MAPS_KEY; // clave pública del navegador (limitada a bluzzo.shop en Google Cloud)
   res.status(200).json(o);
 };
