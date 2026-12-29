@@ -89,7 +89,7 @@
     var ci=$('#codeIn');if(ci&&cod){ci.value=cod.codigo}
     var pb=$('#cartPay');if(pb&&!busy)pb.textContent=payTxt();var bt=$('#barTot');if(bt){bt.textContent=money(total());var bw=$('#pgBar');if(bw)bw.hidden=!qty}
   }
-  var _r=render;render=function(){_r.apply(this,arguments);addLoc()};
+  var _r=render;render=function(){_r.apply(this,arguments);addLoc();vfAll()};
   function setQty(n){qty=Math.max(0,Math.min(CFG.maxPorPedido,n));save();render()}
   function applyCode(){var i=$('#codeIn'),m=$('#codeMsg'),v=(i.value||'').trim();if(!v){cod=null;render();m.textContent='';return}
     m.textContent='Validando…';m.className='cm';
@@ -113,6 +113,30 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     if(!f.ciudad)return no('ciudad',zona==='agencia'?'Escribe la ciudad y departamento donde recogerás.':'Escribe tu distrito y ciudad.');
     return ''}
   function markBad(){$$('#cartForm .f.err').forEach(function(l){l.classList.remove('err')});var i=bad&&$('#cartForm [name="'+bad+'"]');if(!i)return;var l=i.closest('.f');if(l)l.classList.add('err');i.focus({preventScroll:true});i.scrollIntoView({behavior:'smooth',block:'center'})}
+  /* Validación en vivo: check verde si el campo está bien, X roja con mensaje si no (solo en la página de pago) */
+  var NM=/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/,TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmil.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com'};
+  var VR={
+    email:function(v){if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return 'Revisa tu correo, por ejemplo: nombre@gmail.com';var d=v.split('@')[1].toLowerCase();return TYPO[d]?'¿Quisiste decir '+v.split('@')[0]+'@'+TYPO[d]+'?':''},
+    nombre1:function(v){return NM.test(v)?'':'Escribe tu primer nombre'},
+    nombre2:function(v){return !v||NM.test(v)?'':'Revisa este nombre'},
+    apellidos:function(v){return NM.test(v)?'':'Escribe tus apellidos'},
+    celular:function(v){var d=v.replace(/\D/g,'');return d.length>=9&&d.length<=13?'':'Debe tener 9 dígitos'},
+    direccion:function(v){return v.length>=4?'':(zona==='agencia'?'Escribe la agencia Shalom donde recogerás':'Escribe tu dirección de entrega')},
+    ciudad:function(v){return v.length>=3?'':(zona==='agencia'?'Escribe la ciudad y departamento':'Escribe tu distrito y ciudad')}
+  };
+  function vf(i,fin){
+    if(!PAGE||!i||!VR[i.name])return;var l=i.closest('.f');if(!l)return;
+    var v=i.value.trim(),m=VR[i.name](v),vm=l.querySelector('.vm');
+    if(!vm){vm=document.createElement('em');vm.className='vm';vm.setAttribute('role','alert');l.appendChild(vm)}
+    var was=l.classList.contains('err');
+    if(!v&&i.name==='nombre2'){l.classList.remove('ok','err');vm.textContent='';return}
+    if(!m){l.classList.remove('err');l.classList.add('ok');vm.textContent='';return}
+    l.classList.remove('ok');
+    if(fin||was){l.classList.add('err');vm.textContent=m}
+  }
+  function vfAll(){if(!PAGE)return;$$('#cartForm input[name]').forEach(function(i){if(VR[i.name]&&i.value.trim())vf(i,false)})}
+  document.addEventListener('input',function(ev){if(PAGE&&ev.target.closest&&ev.target.closest('#cartForm'))vf(ev.target,false)});
+  document.addEventListener('focusout',function(ev){if(PAGE&&ev.target.closest&&ev.target.closest('#cartForm'))vf(ev.target,true)});
   document.addEventListener('input',function(ev){var l=ev.target.closest&&ev.target.closest('.f.err');if(l)l.classList.remove('err')});
   function waText(f){var t=CFG.envio[zona],tot=total();
     return 'Hola, quiero separar mi Bluzzo.\n\n• '+qty+' × '+CFG.producto+' (bolígrafo blanco de regalo)\n• Envío '+(shipCost()>0?money(shipCost()):'gratis')+': '+t.nombre+'\n• '+(cod?'Código '+cod.codigo+' (− '+money(disc())+')\n• ':'')+(fee()>0?'Cargo por pago en línea: '+money(fee())+'\n• ':'')+'Total: '+money(tot)+'\n\nNombre: '+(f.nombre||'')+'\nCelular: '+(f.celular||'')+'\nDirección: '+(f.direccion||'')+(f.ciudad?', '+f.ciudad:'')+(f.notas?'\nNotas: '+f.notas:'')}
