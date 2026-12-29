@@ -22,7 +22,7 @@
   "precioNormal": 129,
   "entrega": "Mediados de enero de 2027",
   "envioGratisDesde": 2,
-  "domicilioDistritos": ["San Juan de Lurigancho", "El Agustino", "Santa Anita", "Ate", "San Luis", "Cercado de Lima", "La Victoria", "Rímac", "Breña", "Jesús María", "Lince", "Miraflores", "San Isidro", "Surquillo", "San Borja"],
+  "domicilioDistritos": ["Ate", "Barranco", "Breña", "Cercado de Lima", "El Agustino", "Jesús María", "La Victoria", "Lince", "Magdalena del Mar", "Miraflores", "Pueblo Libre", "Rímac", "San Borja", "San Isidro", "San Juan de Lurigancho", "San Luis", "San Miguel", "Santa Anita", "Santiago de Surco", "Surquillo"],
   "proveedor": {
     "nombre": "Bluzzo",
     "ruc": "",
