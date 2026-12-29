@@ -224,7 +224,9 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
         if(n!==gs||!r||!r.results||!r.results[0])return;
         var pr=['sublocality_level_1','sublocality','locality','administrative_area_level_3'],res=r.results.filter(function(x){return x.address_components.some(function(a){return a.types.some(function(t){return pr.indexOf(t)>-1})})})[0];
         if(!res){geo.no='';sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));say('','Elige tu distrito en la lista');return}
-        setDist(distOf(res.address_components.map(function(a){return{n:a.long_name,t:a.types}})))}).catch(function(){})}
+        setDist(distOf(res.address_components.map(function(a){return{n:a.long_name,t:a.types}})));
+        var ad=String(res.formatted_address||'').replace(/,\s*Per[úu]\s*$/i,'').replace(/\s\d{5}(?=,|$)/,'').replace(/^[A-Z0-9]{4,8}\+[A-Z0-9]{2,3},?\s*/,'');
+        if(ad){inp.value=ad;vf(inp,true)}}).catch(function(){})}
     function hide(){ul.hidden=true;ul.innerHTML='';items=[];act=-1}
     function draw(list){
       items=list;act=-1;if(!list.length){hide();return}
