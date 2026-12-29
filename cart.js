@@ -281,16 +281,61 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
   function resetBtn(){busy=false;var b=$('#cartPay');if(b){b.disabled=false;b.textContent=payTxt()}}
   function fallback(f,t){resetBtn();msg(t||'El pago en línea todavía no está activo. Te abrimos WhatsApp con tu pedido para coordinar el pago.',true);toWA(f)}
   var pending=null;
+  // ---- 3D Secure: verificación que a veces pide el banco de la tarjeta ----
+  var p3=null;
+  function load3DS(){
+    if(!p3)p3=new Promise(function(ok,ko){
+      if(window.Culqi3DS)return ok();
+      var sc=document.createElement('script');sc.src='https://3ds.culqi.com';
+      sc.onload=function(){window.Culqi3DS?ok():ko(new Error('3ds'))};sc.onerror=function(){p3=null;sc.remove();ko(new Error('3ds'))};
+      document.head.appendChild(sc);
+    });
+    return p3;
+  }
+  function deviceId(){ // huella del dispositivo; si falla o tarda, se cobra sin ella
+    return Promise.race([load3DS().then(function(){Culqi3DS.publicKey=CFG.culqiPublicKey;return Culqi3DS.generateDevice()}),new Promise(function(ok){setTimeout(ok,4000)})]).then(function(d){return d||''}).catch(function(){return''});
+  }
+  function verify3DS(tokenId,email,monto){
+    return load3DS().then(function(){return new Promise(function(ok,ko){
+      var t;
+      function end(err,p){clearTimeout(t);window.removeEventListener('message',on);try{Culqi3DS.reset()}catch(e){}err?ko(err):ok(p)}
+      function on(ev){
+        if(ev.origin!==window.location.origin)return;
+        var d=ev.data||{};
+        if(d.parameters3DS)end(null,d.parameters3DS);else if(d.error)end(new Error(String(d.error)));
+      }
+      window.addEventListener('message',on);
+      t=setTimeout(function(){end(new Error('tiempo'))},300000);
+      try{
+        Culqi3DS.publicKey=CFG.culqiPublicKey;
+        Culqi3DS.settings={charge:{totalAmount:monto,currency:'PEN',returnUrl:window.location.href},card:{email:email}};
+        Culqi3DS.options={showModal:true,showLoading:true,showIcon:true,closeModalAction:function(){end(new Error('cerrado'))},style:{btnColor:'#0826AA',btnTextColor:'#FFFFFF'}};
+        Promise.resolve(Culqi3DS.initAuthentication(tokenId)).catch(function(e){end(e||new Error('3ds'))});
+      }catch(e){end(e)}
+    })});
+  }
+  function charge(body){
+    return fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})});
+  }
   window.culqi=function(){
     if(!window.Culqi)return;
     if(Culqi.token){
       var tk=Culqi.token,f=pending||data();
       msg('Confirmando tu pago…',true);try{Culqi.close()}catch(e){}unlockPay();
-      fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk.id,email:tk.email||f.email,qty:qty,zona:zona,codigo:cod?cod.codigo:'',cliente:f,ck:(function(){try{return localStorage.getItem('bzc')==='1'?'1':'0'}catch(e){return'0'}})(),fbp:ck('_fbp'),fbc:ck('_fbc')})})
-      .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+      busy=true;var bp=$('#cartPay');if(bp){bp.disabled=true;bp.textContent='Procesando…'} // evita un segundo cobro mientras se verifica
+      var body={token:tk.id,email:tk.email||f.email,qty:qty,zona:zona,codigo:cod?cod.codigo:'',cliente:f,ck:(function(){try{return localStorage.getItem('bzc')==='1'?'1':'0'}catch(e){return'0'}})(),fbp:ck('_fbp'),fbc:ck('_fbc')};
+      var sinVerificar=false;
+      (pending&&pending._dfp||Promise.resolve('')).then(function(dfp){body.dfp=dfp;return charge(body)})
+      .then(function(x){
+        if(x.ok||!x.d||x.d.error!=='requiere_verificacion'||!x.d.monto)return x;
+        msg('Tu banco pide confirmar la compra…',true);
+        return verify3DS(body.token,body.email,x.d.monto).then(function(p){msg('Confirmando tu pago…',true);body.auth3ds=p;return charge(body)},function(){sinVerificar=true;return x});
+      })
       .then(function(x){
         if(x.ok&&x.d.ok){var r=x.d;qty=0;cod=null;save();render();close();location.href='/gracias?ref='+encodeURIComponent(r.ref)+'&n='+r.cantidad+'&t='+encodeURIComponent(r.total)+'&v='+encodeURIComponent(r.valor!=null?r.valor:'')+'&b='+encodeURIComponent(r.b||'');return}
         resetBtn();
+        if(sinVerificar){msg('No se completó la verificación de tu banco. No se hizo ningún cobro. Intenta de nuevo, usa Yape o escríbenos por WhatsApp.');return}
         if(x.d&&x.d.error==='pago_no_configurado'){fallback(f);return}
         if(x.d&&x.d.error==='agotado'){msg((x.d.mensaje||'Este drop se agotó.')+' Déjanos tu correo y te avisamos del próximo.');setTimeout(function(){close();if($('#espera'))$('#espera').scrollIntoView({behavior:'smooth',block:'center'});else location.href='/#espera'},1400);return}
         msg((x.d&&x.d.mensaje)||'No pudimos procesar el pago. Revisa tus datos o escríbenos por WhatsApp.')})
@@ -303,6 +348,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     if(busy||!qty)return;var f=data(),e=valid(f);if(e){msg(e);markBad();return}
     if(!CFG.culqiPublicKey){fallback(f);return}
     if(window.bzTrack)bzTrack('InitiateCheckout',{currency:'PEN',value:total(),num_items:qty});busy=true;var b=$('#cartPay');b.disabled=true;b.textContent='Abriendo pago…';msg('');pending=f;
+    var huella=deviceId();Object.defineProperty(f,'_dfp',{value:huella,enumerable:false});
     loadCulqi(function(err){
       if(err||!window.Culqi){resetBtn();msg('No se pudo cargar la ventana de pago de Culqi. Si usas Brave u otro bloqueador, desactívalo para este sitio y vuelve a intentar, o usa «Prefiero coordinar por WhatsApp».');return}
       Culqi.publicKey=CFG.culqiPublicKey;

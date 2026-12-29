@@ -48,6 +48,10 @@ module.exports = async (req, res) => {
   const valorProducto = Math.round((subtotal - descuento) * 100) / 100; // valor para Meta: producto con descuento, sin envío ni comisión
   const comision = fee.calc(base);                       // comisión de Culqi trasladada al cliente
   const total = Math.round((base + comision) * 100) / 100; // soles
+  // 3D Secure: huella del dispositivo (va en el primer intento y en el reintento) y resultado de la verificación del banco
+  const dfp = txt(b.dfp, 100);
+  const a3 = b.auth3ds && typeof b.auth3ds === 'object' ? b.auth3ds : null;
+  const auth3ds = a3 ? ['eci', 'xid', 'cavv', 'protocolVersion', 'directoryServerTransactionId'].reduce((o, k) => { if (a3[k]) o[k] = txt(a3[k], 200); return o; }, {}) : null;
   const ref = 'BLZ-' + Date.now().toString(36).toUpperCase();
   const partes = nombre.split(/\s+/);
   const body = {
@@ -70,6 +74,8 @@ module.exports = async (req, res) => {
       phone_number: cel.slice(0, 15)
     }
   };
+  if (dfp) body.antifraud_details.device_finger_print_id = dfp;
+  if (auth3ds) body.authentication_3DS = auth3ds;
   try {
     const r = await fetch('https://api.culqi.com/v2/charges', {
       method: 'POST',
@@ -113,8 +119,9 @@ module.exports = async (req, res) => {
       } catch (e) { /* ignorar */ }
       return res.status(200).json({ ok: true, ref, id: d.id, total, valor: valorProducto, comision, descuento, cantidad: qty, b: mail.firma('boleta:' + ref) });
     }
-    // 3D Secure u otra acción adicional: aún no soportada en esta versión
-    if (d && d.action_code) return res.status(402).json({ error: 'requiere_verificacion', mensaje: 'Tu banco pide una verificación adicional. Escríbenos por WhatsApp y te ayudamos.' });
+    // El banco pide 3D Secure: el navegador hace la verificación y reenvía el mismo token con el resultado
+    if (d && d.action_code === 'REVIEW' && !auth3ds) return res.status(402).json({ error: 'requiere_verificacion', monto: body.amount, mensaje: 'Tu banco pide una verificación adicional. Escríbenos por WhatsApp y te ayudamos.' });
+    if (d && d.action_code) return res.status(402).json({ error: 'rechazado', mensaje: d.user_message || 'Tu banco no aprobó la verificación. Prueba con otra tarjeta o con Yape.' });
     return res.status(402).json({ error: 'rechazado', mensaje: (d && (d.user_message || d.merchant_message)) || 'No pudimos procesar el pago.' });
   } catch (e) {
     return res.status(502).json({ error: 'pasarela' });
