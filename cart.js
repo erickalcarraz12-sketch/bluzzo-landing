@@ -91,7 +91,7 @@
     var ci=$('#codeIn');if(ci&&cod){ci.value=cod.codigo}
     var pb=$('#cartPay');if(pb&&!busy)pb.textContent=payTxt();var bt=$('#barTot');if(bt){bt.textContent=money(total());var bw=$('#pgBar');if(bw)bw.hidden=!qty}
   }
-  var _r=render;render=function(){_r.apply(this,arguments);addLoc();vfAll()};
+  var _r=render;render=function(){_r.apply(this,arguments);addLoc();vfAll();enhanceDD()};
   function setQty(n){qty=Math.max(0,Math.min(CFG.maxPorPedido,n));save();render()}
   function applyCode(){var i=$('#codeIn'),m=$('#codeMsg'),v=(i.value||'').trim();if(!v){cod=null;render();m.textContent='';return}
     m.textContent='Validando…';m.className='cm';
@@ -140,6 +140,33 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     if(fin||was){l.classList.add('err');vm.textContent=m}
   }
   function vfAll(){if(!PAGE)return;$$('#cartForm input[name]').forEach(function(i){if(VR[i.name]&&i.value.trim())vf(i,false)})}
+  /* Lista de distritos con buscador (reemplaza el desplegable nativo); el <select> queda debajo y guarda el valor */
+  function nrm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  function enhanceDD(){
+    if(!PAGE)return;var sel=$('#cartForm select[name="ciudad"]');if(!sel)return;var f=sel.closest('.f');if(!f||f.querySelector('.ddhit'))return;
+    var opts=[].slice.call(sel.options).filter(function(o){return o.value}).map(function(o){return o.value});
+    var CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var hit=document.createElement('button');hit.type='button';hit.className='ddhit';hit.setAttribute('aria-haspopup','listbox');hit.setAttribute('aria-expanded','false');hit.setAttribute('aria-label','Elegir distrito');
+    var bk=document.createElement('div');bk.className='ddbk';bk.hidden=true;
+    var pn=document.createElement('div');pn.className='ddp';pn.hidden=true;pn.setAttribute('role','dialog');
+    pn.innerHTML='<div class="ddh"><b>Elige tu distrito</b><button type="button" class="ddx" aria-label="Cerrar">×</button></div><label class="dds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" placeholder="Buscar distrito" autocomplete="off" aria-label="Buscar distrito"></label><ul role="listbox"></ul><button type="button" class="ddno" hidden><span>No veo mi distrito</span><small>Elige Recojo en agencia Shalom: llega a todo el Perú</small></button>';
+    f.appendChild(hit);f.appendChild(bk);f.appendChild(pn);sel.style.pointerEvents='none';sel.tabIndex=-1;
+    var ul=pn.querySelector('ul'),q=pn.querySelector('input'),no=pn.querySelector('.ddno'),act=-1;
+    function draw(){var t=nrm(q.value.trim()),cur=sel.value,h='';opts.forEach(function(d){if(t&&nrm(d).indexOf(t)<0)return;h+='<li role="option" data-v="'+d+'" aria-selected="'+(d===cur)+'"'+(d===cur?' class="on"':'')+'><span>'+d+'</span>'+(d===cur?CK:'')+'</li>'});ul.innerHTML=h;no.hidden=!!h;ul.hidden=!h;act=-1}
+    function open(){draw();pn.hidden=false;bk.hidden=false;hit.setAttribute('aria-expanded','true');f.classList.add('abierto');document.documentElement.classList.add('dd-lock');var on=ul.querySelector('.on');if(on)on.scrollIntoView({block:'center'});if(window.matchMedia&&matchMedia('(hover:hover)').matches)q.focus({preventScroll:true})}
+    function close(){if(pn.hidden)return;pn.hidden=true;bk.hidden=true;hit.setAttribute('aria-expanded','false');f.classList.remove('abierto');document.documentElement.classList.remove('dd-lock');q.value=''}
+    function pick(v){sel.value=v;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));close();hit.focus({preventScroll:true})}
+    function mark(){var li=[].slice.call(ul.children);li.forEach(function(x,i){x.classList.toggle('hl',i===act)});if(li[act])li[act].scrollIntoView({block:'nearest'})}
+    [pn,bk].forEach(function(x){x.addEventListener('click',function(e){if(e.target.tagName!=='INPUT')e.preventDefault()})}); // el panel está dentro del <label>: evita que el clic reactive el desplegable nativo
+    hit.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pn.hidden?open():close()});
+    bk.addEventListener('click',close);pn.querySelector('.ddx').addEventListener('click',close);
+    q.addEventListener('input',draw);
+    ul.addEventListener('click',function(e){var li=e.target.closest('li');if(li)pick(li.getAttribute('data-v'))});
+    ul.addEventListener('mousemove',function(e){var li=e.target.closest('li');if(li){act=[].indexOf.call(ul.children,li);mark()}});
+    no.addEventListener('click',function(){close();var r=$('#cartForm input[name="zona"][value="agencia"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});
+    pn.addEventListener('keydown',function(e){var n=ul.children.length;if(e.key==='Escape'){close();hit.focus({preventScroll:true})}else if(e.key==='ArrowDown'&&n){e.preventDefault();act=(act+1)%n;mark()}else if(e.key==='ArrowUp'&&n){e.preventDefault();act=(act-1+n)%n;mark()}else if(e.key==='Enter'&&act>=0&&ul.children[act]){e.preventDefault();pick(ul.children[act].getAttribute('data-v'))}});
+    document.addEventListener('mousedown',function(e){if(!pn.hidden&&!f.contains(e.target))close()});
+  }
   var vt={};
   document.addEventListener('input',function(ev){var i=ev.target;if(!PAGE||!i.closest||!i.closest('#cartForm')||!VR[i.name])return;
     var l=i.closest('.f');if(l)l.classList.remove('ok','err');clearTimeout(vt[i.name]);
