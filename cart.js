@@ -222,7 +222,9 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
       hint.classList.add('off');if(!geo||!map)return;var c=map.getCenter(),n=++gs;geo.lat=c.lat();geo.lng=c.lng();
       google.maps.importLibrary('geocoding').then(function(L){return new L.Geocoder().geocode({location:{lat:geo.lat,lng:geo.lng}})}).then(function(r){
         if(n!==gs||!r||!r.results||!r.results[0])return;
-        setDist(distOf(r.results[0].address_components.map(function(a){return{n:a.long_name,t:a.types}})))}).catch(function(){})}
+        var pr=['sublocality_level_1','sublocality','locality','administrative_area_level_3'],res=r.results.filter(function(x){return x.address_components.some(function(a){return a.types.some(function(t){return pr.indexOf(t)>-1})})})[0];
+        if(!res){geo.no='';sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));say('','Elige tu distrito en la lista');return}
+        setDist(distOf(res.address_components.map(function(a){return{n:a.long_name,t:a.types}})))}).catch(function(){})}
     function hide(){ul.hidden=true;ul.innerHTML='';items=[];act=-1}
     function draw(list){
       items=list;act=-1;if(!list.length){hide();return}
