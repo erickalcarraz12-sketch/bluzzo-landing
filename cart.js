@@ -134,7 +134,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     var v=i.value.trim(),m=VR[i.name](v),vm=l.querySelector('.vm');
     if(!vm){vm=document.createElement('em');vm.className='vm';vm.setAttribute('role','alert');l.appendChild(vm)}
     var was=l.classList.contains('err');
-    if(!v&&i.name==='nombre2'){l.classList.remove('ok','err');vm.textContent='';return}
+    if(!v){if(!was)l.classList.remove('ok','err');return} // campo vacío: sin error (solo se marca si escribió algo mal o al intentar pagar)
     if(!m){l.classList.remove('err');l.classList.add('ok');vm.textContent='';return}
     l.classList.remove('ok');
     if(fin||was){l.classList.add('err');vm.textContent=m}
