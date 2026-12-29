@@ -12,8 +12,11 @@ module.exports = async (req, res) => {
   try {
     const baja = await db.q('bluzzo_bajas?select=correo&correo=eq.' + encodeURIComponent(correo));
     if (baja && baja.length) return res.status(200).json({ ok: true });
-    await db.q('bluzzo_carritos?on_conflict=correo', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: {
-      correo, nombre: db.txt(b.nombre, 80) || null, cantidad: qty, zona: db.txt(b.zona, 20) || null, actualizado: new Date().toISOString(), comprado: false } });
+    let cel = String(b.celular || '').replace(/\D/g, ''); if (cel.length === 9) cel = '51' + cel; if (cel.length < 9 || cel.length > 15) cel = '';
+    const fila = { correo, cantidad: qty, zona: db.txt(b.zona, 20) || null, actualizado: new Date().toISOString(), comprado: false };
+    const nom = db.txt(b.nombre, 80); if (nom) fila.nombre = nom;     // no pisa con vacío lo ya guardado
+    if (cel) fila.celular = cel;                                       // WhatsApp para recuperar el carrito
+    await db.q('bluzzo_carritos?on_conflict=correo', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: fila });
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(200).json({ ok: false }); }
 };
