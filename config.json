@@ -5,11 +5,11 @@
   "envio": {
     "agencia": {
       "nombre": "Recojo en agencia Shalom",
-      "costo": 15
+      "costo": 18
     },
     "domicilio": {
       "nombre": "Envío a domicilio",
-      "costo": 30
+      "costo": 12
     }
   },
   "whatsapp": "51926410751",
@@ -28,10 +28,5 @@
     "ruc": "",
     "direccion": "Lima, Perú"
   },
-  "siteUrl": "https://bluzzo.shop",
-  "comision": {
-    "pct": 4.2,
-    "fijo": 0.3,
-    "igv": 18
-  }
+  "siteUrl": "https://bluzzo.shop"
 }

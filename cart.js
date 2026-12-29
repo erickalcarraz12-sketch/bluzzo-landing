@@ -1,7 +1,7 @@
 (function(){
   var CFG={producto:'Bluzzo Blueprint Notebook A5',precio:119,precioPar:219,precioPack5:0,precioNormal:139,envioGratisDesde:2,maxPorPedido:5,
-    envio:{agencia:{nombre:'Recojo en agencia Shalom',costo:15},domicilio:{nombre:'Envío a domicilio',costo:30}},
-    whatsapp:'51926410751',culqiPublicKey:'',comision:{pct:4.2,fijo:0.3,igv:18}};
+    envio:{agencia:{nombre:'Recojo en agencia Shalom',costo:18},domicilio:{nombre:'Envío a domicilio',costo:12}},
+    whatsapp:'51926410751',culqiPublicKey:''};
   var PAGE=document.body.classList.contains('pago');var KEY='bluzzo_cart_v1',qty=0,zona='agencia',busy=false,cod=null,dist='',resetCity=false;
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');qty=Math.max(0,Math.min(CFG.maxPorPedido,parseInt(d.qty,10)||0));if(CFG.envio[d.zona])zona=d.zona;dist=typeof d.dist==='string'?d.dist:''}catch(e){}}
