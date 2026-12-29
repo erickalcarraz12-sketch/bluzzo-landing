@@ -41,6 +41,7 @@ module.exports = async (req, res) => {
     } catch (e) { /* si la base falla no bloqueamos la venta */ }
   }
   const base = Math.round((subtotal - descuento + envioCosto) * 100) / 100;
+  const valorProducto = Math.round((subtotal - descuento) * 100) / 100; // valor para Meta: producto con descuento, sin envío ni comisión
   const comision = fee.calc(base);                       // comisión de Culqi trasladada al cliente
   const total = Math.round((base + comision) * 100) / 100; // soles
   const ref = 'BLZ-' + Date.now().toString(36).toUpperCase();
@@ -92,7 +93,7 @@ module.exports = async (req, res) => {
       }
       if (b.ck === '1') { // API de Conversiones: solo si aceptó las cookies de medición
         const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-        await require('./_meta').compra({ ref, total, qty, email, nombre, celular: cel, ciudad: txt(c.ciudad, 60), ip, ua: txt(req.headers['user-agent'], 300), fbp: txt(b.fbp, 100), fbc: txt(b.fbc, 200) });
+        await require('./_meta').compra({ ref, total, valor: valorProducto, qty, email, nombre, celular: cel, ciudad: txt(c.ciudad, 60), ip, ua: txt(req.headers['user-agent'], 300), fbp: txt(b.fbp, 100), fbc: txt(b.fbc, 200) });
       }
       try { // aviso de poco stock
         if (vend === null) throw new Error('sin dato');
@@ -106,7 +107,7 @@ module.exports = async (req, res) => {
         const m = mail.confirmacionPedido({ ref, nombre, celular: cel, direccion: dir, ciudad: txt(c.ciudad, 60), cantidad: qty, zona: zona.nombre, envio: envioCosto, descuento, comision, total });
         await mail.send({ to: email, subject: m.subject, html: m.html, bcc: process.env.MAIL_BCC });
       } catch (e) { /* ignorar */ }
-      return res.status(200).json({ ok: true, ref, id: d.id, total, comision, descuento, cantidad: qty, b: mail.firma('boleta:' + ref) });
+      return res.status(200).json({ ok: true, ref, id: d.id, total, valor: valorProducto, comision, descuento, cantidad: qty, b: mail.firma('boleta:' + ref) });
     }
     // 3D Secure u otra acción adicional: aún no soportada en esta versión
     if (d && d.action_code) return res.status(402).json({ error: 'requiere_verificacion', mensaje: 'Tu banco pide una verificación adicional. Escríbenos por WhatsApp y te ayudamos.' });

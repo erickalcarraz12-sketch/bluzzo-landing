@@ -32,10 +32,10 @@ h1{font:700 clamp(54px,12vw,96px)/.92 'Barlow Condensed',sans-serif;text-transfo
 <script src="/track.js" defer></script>
 <script>
 document.getElementById('subF').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('subE'),m=document.getElementById('subM'),v=i.value.trim(),b=e.target.querySelector('button');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent='Escribe un correo válido.';return}b.disabled=true;m.textContent='Guardando…';fetch('/api/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:v,origen:'gracias'})}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(x){b.disabled=false;if(x.ok){m.textContent='¡Listo! Ya estás en la lista.';i.value='';if(window.bzTrack)bzTrack('Lead',{})}else m.textContent=(x.d&&x.d.mensaje)||'No pudimos guardarlo.'}).catch(function(){b.disabled=false;m.textContent='No pudimos guardarlo. Inténtalo otra vez.'})});
-var q=new URLSearchParams(location.search),ref=q.get('ref')||'',n=q.get('n')||'',t=q.get('t')||'';
+var q=new URLSearchParams(location.search),ref=q.get('ref')||'',n=q.get('n')||'',t=q.get('t')||'',v=q.get('v');
 function s(i,v){document.getElementById(i).textContent=v}
 s('ref',ref||'—');var bb=q.get('b')||'';if(ref&&bb){var dl=document.getElementById('dl');dl.href='/api/boleta?ref='+encodeURIComponent(ref)+'&t='+encodeURIComponent(bb);dl.hidden=false}
-try{if(ref&&!sessionStorage.getItem('bz_p_'+ref)){sessionStorage.setItem('bz_p_'+ref,'1');var tv=Number(t)||0;(function w(i){if(window.bzTrack)bzTrack('Purchase',{value:tv,currency:'PEN',num_items:Number(n)||1},ref);else if(i<20)setTimeout(function(){w(i+1)},150)})(0)}}catch(e){}
+try{if(ref&&!sessionStorage.getItem('bz_p_'+ref)){sessionStorage.setItem('bz_p_'+ref,'1');var tv=Number(v!==null&&v!==''?v:t)||0;(function w(i){if(window.bzTrack)bzTrack('Purchase',{value:tv,currency:'PEN',num_items:Number(n)||1},ref);else if(i<20)setTimeout(function(){w(i+1)},150)})(0)}}catch(e){}
 s('n',n||'—');s('t',t?'S/ '+Number(t).toFixed(2):'—');
 fetch('/api/config').then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch('/config.json')}).then(function(r){return r.json()}).then(function(c){
 }).catch(function(){});
