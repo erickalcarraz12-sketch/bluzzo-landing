@@ -213,7 +213,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
       else if(r.visto){geo.no=r.visto;sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));say('no','A domicilio no llegamos a '+r.visto+'. Elige recojo en agencia Shalom: llega a todo el Perú.',true)}
       else{geo.no='';say('','')}}
     function showMap(){
-      box.hidden=false;
+      box.hidden=false;box.querySelector('.gm-w').style.display='';
       return google.maps.importLibrary('maps').then(function(L){
         if(!map){map=new L.Map(mEl,{center:{lat:geo.lat,lng:geo.lng},zoom:17,disableDefaultUI:true,zoomControl:true,gestureHandling:'greedy',clickableIcons:false,keyboardShortcuts:false});
           map.addListener('dragend',moved);map.addListener('zoom_changed',function(){hint.classList.add('off')})}
@@ -239,7 +239,7 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
       place.fetchFields({fields:['location','addressComponents']}).then(function(){
         geo={lat:place.location.lat(),lng:place.location.lng(),no:''};
         setDist(distOf((place.addressComponents||[]).map(function(a){return{n:a.longText,t:a.types}})));
-        return showMap()}).catch(function(e){geo=null;box.hidden=true})}
+        return showMap()}).catch(function(e){var m=String(e&&(e.message||e)).slice(0,90);try{console.warn('Mapa:',e)}catch(x){}geo=null;box.hidden=false;box.querySelector('.gm-w').style.display='none';say('no','No pudimos mostrar el mapa ('+m+'). Elige tu distrito en la lista.')})}
     function ask(){
       var q=inp.value.trim();if(q.length<4){hide();return}
       var n=++seq;
