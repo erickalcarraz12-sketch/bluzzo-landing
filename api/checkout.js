@@ -26,6 +26,10 @@ module.exports = async (req, res) => {
   const dir = txt(c.direccion, 100);
   if (!token || !email || !(qty >= 1 && qty <= dr.maxPorPedido) || !zona) return res.status(400).json({ error: 'pedido_invalido' });
   if (!nombre || cel.length < 9 || !dir) return res.status(400).json({ error: 'datos_incompletos' });
+  if (b.zona === 'domicilio' && Array.isArray(cfg.domicilioDistritos) && cfg.domicilioDistritos.length) { // domicilio solo en los distritos elegidos (config.json)
+    const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+    if (!cfg.domicilioDistritos.some(d => norm(d) === norm(c.ciudad))) return res.status(400).json({ error: 'distrito_no_disponible', mensaje: 'Por ahora el envío a domicilio solo llega a algunos distritos de Lima. Elige recojo en agencia Shalom.' });
+  }
   const envioCosto = (cfg.envioGratisDesde > 0 && qty >= cfg.envioGratisDesde) ? 0 : zona.costo; // sale siempre de config.json, no del navegador
 
   const subtotal = db.subtotalD(dr, qty);

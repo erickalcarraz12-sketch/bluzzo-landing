@@ -158,3 +158,13 @@ body.pago .sl-foot2{margin-top:0}
 @keyframes vpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @media(max-width:560px){.pg-l .f:has(.ver-ag).ok::after,.pg-l .f:has(.ver-ag).err::after{right:16px}.pg-l .f:has(.ver-ag).ok input,.pg-l .f:has(.ver-ag).err input{padding-right:50px}}
 @media(prefers-reduced-motion:reduce){.pg-l .f.ok::after,.pg-l .f.err::after{animation:none}}
+
+/* distrito (domicilio): lista */
+.pg-l .f select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:72px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237482AD' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:14px}
+.pg-l .f select:hover{border-color:#B9C6F0}
+.pg-l .f select:focus{outline:0;border-color:var(--az);box-shadow:0 0 0 4px rgba(8,38,170,.12)}
+.pg-l .f select:focus+span,.pg-l .f select:required:valid+span{top:19px;font-size:12px;font-weight:600;color:var(--suave)}
+.pg-l .f select:focus+span{color:var(--az)}
+.pg-l .f.err select{border-color:#C62828;background-color:#FFF8F7;box-shadow:0 0 0 4px rgba(198,40,40,.1)}
+.pg-l .f.ok select:not(:focus){border-color:#9ED9BC}
+.pg-l .f:has(select).ok::after,.pg-l .f:has(select).err::after{right:46px}
