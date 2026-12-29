@@ -19,7 +19,9 @@ async function compra(o) {
     if (o.fbp) ud.fbp = String(o.fbp).slice(0, 100);
     if (o.fbc) ud.fbc = String(o.fbc).slice(0, 200);
     const body = { data: [{ event_name: 'Purchase', event_time: Math.floor(Date.now() / 1000), event_id: o.ref, action_source: 'website', event_source_url: (cfg.siteUrl || '') + '/gracias', user_data: ud, custom_data: { value: Number(o.valor) || 0, currency: 'PEN', num_items: Number(o.qty) || 1 } }] };
-    if (process.env.META_TEST_CODE) body.test_event_code = process.env.META_TEST_CODE;
+    // Código de "Probar eventos": solo en despliegues de vista previa, nunca en producción.
+    const prueba = process.env.VERCEL_ENV === 'preview' ? (process.env.META_TEST_CODE || 'TEST17273') : '';
+    if (prueba) body.test_event_code = prueba;
     const r = await fetch('https://graph.facebook.com/v21.0/' + id + '/events?access_token=' + encodeURIComponent(token), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     return r.ok;
   } catch (e) { return false; }
