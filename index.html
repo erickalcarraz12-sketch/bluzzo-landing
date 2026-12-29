@@ -201,14 +201,28 @@ var x0=null;stage.addEventListener('touchstart',function(e){x0=e.touches[0].clie
     <span class="pm pm-c" aria-label="Medios de pago aceptados"><i class="pv"><img src="/img/pay-visa.webp" alt="Visa" height="14" loading="lazy"></i><i class="pc"><img src="/img/pay-mc.webp" alt="Mastercard" height="20" loading="lazy"></i><i class="py"><img src="/img/pay-yape.webp" alt="Yape" height="22" loading="lazy"></i><i class="pd"><img src="/img/pay-diners.webp" alt="Diners Club" height="22" loading="lazy"></i><i class="pa"><img src="/img/pay-amex.webp" alt="American Express" height="12" loading="lazy"></i></span>
   </footer>
 </aside>
-<script>(function(){var s=document.getElementById('videos');if(!s)return;var tr=s.querySelector('.vtrack'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script>(function(){var s=document.getElementById('videos');if(!s)return;var tr=s.querySelector('.vtrack'),mar=s.querySelector('.vmarq'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,mob=window.matchMedia&&matchMedia('(max-width:900px)').matches;
 if(!rm){[].slice.call(tr.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');tr.appendChild(k)})}
 var vs=[].slice.call(s.querySelectorAll('video'));
-function load(v){if(!v.dataset.src)return;v.src=v.dataset.src;v.removeAttribute('data-src');v.preload='metadata'}
+function load(v){if(!v.dataset.src)return;v.muted=true;v.defaultMuted=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.src=v.dataset.src;v.removeAttribute('data-src');v.preload='auto';try{v.load()}catch(e){}}
+function play(v){if(rm)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+vs.forEach(function(v){v.addEventListener('canplay',function(){if(v.__vis)play(v)});v.addEventListener('loadeddata',function(){v.classList.add('lista')})});
 if('IntersectionObserver' in window){
 var lo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);lo.unobserve(e.target)}})},{rootMargin:'300px 500px'});
-var po=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(rm)return;if(e.isIntersecting){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.1});
+var po=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(rm)return;v.__vis=e.isIntersecting;if(e.isIntersecting){load(v);play(v)}else v.pause()})},{threshold:.1});
 vs.forEach(function(v){lo.observe(v);po.observe(v)})}else{vs.forEach(load)}
+/* celular: desplazamiento nativo (deslizable) con avance automático; evita la animación CSS que en iPhone deja la tira en blanco */
+if(mob&&!rm){var pos=0,last=0,hold=false,vis=true,tm=0;
+function half(){return tr.scrollWidth/2}
+function step(t){if(!last)last=t;var dt=Math.min(t-last,64);last=t;if(!hold&&vis&&half()>0){pos+=dt*.035;if(pos>=half())pos-=half();mar.scrollLeft=pos}requestAnimationFrame(step)}
+function stop(){hold=true;clearTimeout(tm)}
+function go(){clearTimeout(tm);tm=setTimeout(function(){pos=mar.scrollLeft;hold=false},1800)}
+['touchstart','pointerdown','wheel'].forEach(function(ev){mar.addEventListener(ev,stop,{passive:true})});
+['touchend','touchcancel','pointerup','pointercancel'].forEach(function(ev){mar.addEventListener(ev,go,{passive:true})});
+mar.addEventListener('wheel',go,{passive:true});
+mar.addEventListener('scroll',function(){if(hold){var h=half();if(h>0&&mar.scrollLeft>=h)mar.scrollLeft-=h}},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(s);
+requestAnimationFrame(step)}
 })()</script>
 <script src="track.js" defer></script>
 <script src="cart.js"></script>

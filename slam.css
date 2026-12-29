@@ -374,7 +374,7 @@ body.cart-open .bzck{display:none!important}
 .vfoot{margin-top:30px}
 @keyframes vscroll{to{transform:translateX(calc(-50% - 8px))}}
 @media(prefers-reduced-motion:reduce){.vmarq{overflow-x:auto}.vtrack{animation:none}}
-@media(max-width:900px){.sl-vids{padding:56px 0 52px}.vcard{flex-basis:58vw}.vtrack{animation-duration:55s}}
+@media(max-width:900px){.sl-vids{padding:56px 0 52px}.vcard{flex-basis:58vw}.vmarq{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}.vmarq::-webkit-scrollbar{display:none}.vtrack{animation:none;will-change:auto;padding:0 16px;width:max-content}.vcard{position:relative}}
 /* fotos de lado a lado, altura como slam.co; texto al centro */
 @media(min-width:901px){
  .sl-band{height:30vw;min-height:440px;max-height:800px;place-items:center}
