@@ -207,3 +207,6 @@ body.pago .sl-foot2{margin-top:0}
 @media(prefers-reduced-motion:reduce){.pg-l .ddp{animation:none}}
 
 .pg-l .f .dds input,.pg-l .f .dds input:hover,.pg-l .f .dds input:focus{border:0;background:transparent;box-shadow:none;outline:0;height:100%;padding:0;border-radius:0;width:auto;flex:1;font:500 15px Figtree,sans-serif;color:var(--noche)}
+
+/* rótulo siempre centrado en la caja de 58px, aunque debajo haya un botón o un mensaje de error */
+.pg-l .f>span{top:29px}
