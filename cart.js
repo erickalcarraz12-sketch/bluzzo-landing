@@ -108,19 +108,22 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return no('email','Escribe un correo válido para tu comprobante.');
     if(!f.nombre1)return no('nombre1','Escribe tu primer nombre.');
     if(!f.apellidos)return no('apellidos','Escribe tus apellidos.');
-    if((f.celular||'').replace(/\D/g,'').length<9)return no('celular','Escribe un celular válido (9 dígitos).');
+    if(VR.celular(f.celular||''))return no('celular','Escribe un celular válido (9 dígitos, empieza con 9).');
     if(!f.direccion)return no('direccion',zona==='agencia'?'Escribe la agencia Shalom donde recogerás.':'Escribe tu dirección de entrega.');
     if(!f.ciudad)return no('ciudad',zona==='agencia'?'Escribe la ciudad y departamento donde recogerás.':'Escribe tu distrito y ciudad.');
     return ''}
   function markBad(){$$('#cartForm .f.err').forEach(function(l){l.classList.remove('err')});var i=bad&&$('#cartForm [name="'+bad+'"]');if(!i)return;var l=i.closest('.f');if(l)l.classList.add('err');i.focus({preventScroll:true});i.scrollIntoView({behavior:'smooth',block:'center'})}
   /* Validación en vivo: check verde si el campo está bien, X roja con mensaje si no (solo en la página de pago) */
-  var NM=/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/,TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmil.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com'};
+  var NM=/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/;
+  var DOM=['gmail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','live.com','msn.com','mail.com','gmx.com','aol.com','me.com','proton.me','protonmail.com','upc.edu.pe','pucp.edu.pe','unmsm.edu.pe','uni.pe'];
+  function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+  function domSug(dom){dom=dom.toLowerCase();if(DOM.indexOf(dom)>-1)return '';var best='',bd=9;DOM.forEach(function(k){var x=lev(dom,k);if(x<bd){bd=x;best=k}});if(bd<=2&&bd>0&&Math.abs(dom.length-best.length)<=2)return best;if(/\.(con|cmo|vom|comm|coom|ocm)$/.test(dom))return dom.replace(/\.[a-z]+$/,'.com');return ''}
   var VR={
-    email:function(v){if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return 'Revisa tu correo, por ejemplo: nombre@gmail.com';var d=v.split('@')[1].toLowerCase();return TYPO[d]?'¿Quisiste decir '+v.split('@')[0]+'@'+TYPO[d]+'?':''},
+    email:function(v){if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return 'Revisa tu correo, por ejemplo: nombre@gmail.com';var u=v.split('@')[0],sg=domSug(v.split('@')[1]);return sg?'¿Quisiste decir '+u+'@'+sg+'?':''},
     nombre1:function(v){return NM.test(v)?'':'Escribe tu primer nombre'},
     nombre2:function(v){return !v||NM.test(v)?'':'Revisa este nombre'},
     apellidos:function(v){return NM.test(v)?'':'Escribe tus apellidos'},
-    celular:function(v){var d=v.replace(/\D/g,'');return d.length>=9&&d.length<=13?'':'Debe tener 9 dígitos'},
+    celular:function(v){var d=v.replace(/\D/g,'');if(d.length===11&&d.slice(0,2)==='51')d=d.slice(2);return d.length===9&&d[0]==='9'?'':'Debe tener 9 dígitos y empezar con 9'},
     direccion:function(v){return v.length>=4?'':(zona==='agencia'?'Escribe la agencia Shalom donde recogerás':'Escribe tu dirección de entrega')},
     ciudad:function(v){return v.length>=3?'':(zona==='agencia'?'Escribe la ciudad y departamento':'Escribe tu distrito y ciudad')}
   };
@@ -135,8 +138,11 @@ function msg(t,ok){var m=$('#cartMsg');m.textContent=t||'';m.className='msg'+(ok
     if(fin||was){l.classList.add('err');vm.textContent=m}
   }
   function vfAll(){if(!PAGE)return;$$('#cartForm input[name]').forEach(function(i){if(VR[i.name]&&i.value.trim())vf(i,false)})}
-  document.addEventListener('input',function(ev){if(PAGE&&ev.target.closest&&ev.target.closest('#cartForm'))vf(ev.target,false)});
-  document.addEventListener('focusout',function(ev){if(PAGE&&ev.target.closest&&ev.target.closest('#cartForm'))vf(ev.target,true)});
+  var vt={};
+  document.addEventListener('input',function(ev){var i=ev.target;if(!PAGE||!i.closest||!i.closest('#cartForm')||!VR[i.name])return;
+    var l=i.closest('.f');if(l)l.classList.remove('ok','err');clearTimeout(vt[i.name]);
+    if(i.value.trim())vt[i.name]=setTimeout(function(){vf(i,true)},800)});
+  document.addEventListener('focusout',function(ev){var i=ev.target;if(PAGE&&i.closest&&i.closest('#cartForm')){clearTimeout(vt[i.name]);vf(i,true)}});
   document.addEventListener('input',function(ev){var l=ev.target.closest&&ev.target.closest('.f.err');if(l)l.classList.remove('err')});
   function waText(f){var t=CFG.envio[zona],tot=total();
     return 'Hola, quiero separar mi Bluzzo.\n\n• '+qty+' × '+CFG.producto+' (bolígrafo blanco de regalo)\n• Envío '+(shipCost()>0?money(shipCost()):'gratis')+': '+t.nombre+'\n• '+(cod?'Código '+cod.codigo+' (− '+money(disc())+')\n• ':'')+(fee()>0?'Cargo por pago en línea: '+money(fee())+'\n• ':'')+'Total: '+money(tot)+'\n\nNombre: '+(f.nombre||'')+'\nCelular: '+(f.celular||'')+'\nDirección: '+(f.direccion||'')+(f.ciudad?', '+f.ciudad:'')+(f.notas?'\nNotas: '+f.notas:'')}
